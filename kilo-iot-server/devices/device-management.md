@@ -53,7 +53,6 @@ The Device info tab contains the device's identity and visual reference:
 * **Device name** — Update the display name at any time. A consistent naming convention (e.g., including location or device type) helps when managing large fleets.
 * **Application** — Choose the solution this device belongs to, or **Default** for no named application.
 
-
 **Photo controls:** Use **Add photo** or drag PNG/JPG files onto the upload area. You can keep up to three photos; the UI recommends 5 MB per photo. The first photo is the cover. Use the remove control on a photo to remove it from the edited list, then save. The name is required; **Application** assigns the twin to a named setup, or **Default** leaves it outside a named application. Save profile changes before leaving the page.
 
 ## Connection tab
@@ -73,7 +72,7 @@ Follow [LoRaWAN Devices](lorawan-devices.md) for every identity, profile, codec 
 ### For vehicle trackers (Tracker connector)
 
 * **Unique ID** — The tracker's device identifier. Locked once bound.
-* **Device model** — Search and select from the tracker model library.
+* **Device model** — Type part of the model name to search Kilo's device model catalog, then pick the model. The **Manufacturer documents** panel under it shows the model and, when available, links to the manufacturer's documents. See [LoRaWAN Devices](lorawan-devices.md#what-does-the-manufacturer-documents-panel-show) for how the panel works.
 * **Url for GPS tracker** — The endpoint URL displayed after selecting a model. Copy this URL and configure the physical tracker to send data to it.
 
 ## Mapping tab {#metrics-tab}

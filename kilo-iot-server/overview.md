@@ -4,11 +4,11 @@ description: Read the Overview page in Kilo IoT Server — device and gateway su
 
 # Overview
 
-The Overview page is the first screen you see after logging into the Kilo IoT Server. It provides a high-level summary of your deployment — device counts, gateway health, and recent notifications — so you can assess operational status at a glance without navigating into any specific section.
+The Overview page is your home page in the Kilo IoT Server. It provides a high-level summary of your deployment — device counts, gateway health, and recent notifications — so you can assess operational status at a glance without navigating into any specific section.
 
 ## Where to find it
 
-Click **Overview** in the sidebar. The `/overview` route loads automatically when you log in or navigate to the server root.
+Click **Overview** in the sidebar. When you sign in, Kilo opens on **Applications → Solutions** instead, so Overview is one click away in the sidebar. The **Back to home** button on a page that doesn't exist also brings you here.
 
 ## Page layout
 

@@ -1,5 +1,5 @@
 ---
-description: Set immediate or delayed trigger conditions, understand interrupted waits and clearing, and combine Kilo triggers with rule schedules.
+description: Set immediate or delayed trigger conditions, understand interrupted waits and clearing, and combine Kilo triggers with a rule's active hours.
 ---
 
 # Trigger Timing
@@ -56,30 +56,30 @@ Clearing can request resolution of associated trigger alarms through connected r
 
 ## Can an active trigger run a rule again?
 
-Yes. Further readings can signal the same active occurrence again. Connected rules may run again, subject to execution-rate limits and their schedules. A device command in the rule may therefore be sent more than once.
+Yes. Further readings can signal the same active occurrence again. Connected rules may run again, subject to execution-rate limits and their active hours. A device command in the rule may therefore be sent more than once.
 
 This is separate from alarm notification intervals, which belong to the alarm definition. Trigger duration controls how long a condition must qualify; it is not an interval between rule executions or notifications.
 
 For expressions, `vars.timestamp` retains the original activation time on repeated signals for the same occurrence. Use rule execution history to see when a particular run happened.
 
-## Combine timing with a rule schedule
+## Combine timing with a rule's active hours
 
-The trigger monitors the condition. The Start Event's **Enable Schedule** limits when the connected rule may respond.
+The trigger monitors the condition. The Start Event's **Active hours** limit when the connected rule may respond.
 
 1. Open the rule's Start Event properties.
-2. Turn on **Enable Schedule**.
+2. Turn on **Active hours** (caption: "The rule acts only during these hours, including scheduled runs").
 3. Use **Change schedule** to set the days and **From**/**To** hours, and select the **Time Zone**.
-4. Save the rule and build and deploy the updated version. See [Node Reference](../node-reference.md) for the schedule fields.
+4. Save the rule and build and deploy the updated version. See [Node Reference](../node-reference.md) for the **Active hours** fields.
 
-Monitoring and waits continue outside those hours. The rule checks its schedule when it processes a trigger signal; an out-of-window attempt is skipped and recorded in its history. The configured duration is not an exact wall-clock guarantee of when a response will finish.
+Monitoring and waits continue outside those hours. The rule checks its active hours when it processes a trigger signal; an out-of-window attempt is skipped and recorded in its history. The configured duration is not an exact wall-clock guarantee of when a response will finish.
 
 For a 22:00–06:00 rule, a condition beginning at 21:55 and qualifying at 22:05 can lead to an allowed run. A signal processed at 06:05 is outside the window. Merely reaching 22:00 does not start the rule: a later signal is needed, which may come from another qualifying reading while the trigger remains active.
 
 ## Practical examples
 
 - **Cold-room door:** watch the mapped open state for ten minutes, then raise an alarm for the site team. A brief opening is filtered when the closed report arrives before the period qualifies.
-- **Loading-bay movement:** use a sustained-motion condition with an after-hours rule schedule. Verify that the sensor reports no motion as well as motion. The result indicates reported movement, not who caused it or whether a crime occurred.
-- **Equipment temperature:** leave the rule schedule off when the response is needed at any hour. Configure the response and supported commands for the equipment; duration alone does not guarantee safe operation or prevent damage.
+- **Loading-bay movement:** use a sustained-motion condition with after-hours **Active hours** on the rule. Verify that the sensor reports no motion as well as motion. The result indicates reported movement, not who caused it or whether a crime occurred.
+- **Equipment temperature:** leave **Active hours** off when the response is needed at any hour. Configure the response and supported commands for the equipment; duration alone does not guarantee safe operation or prevent damage.
 
 ## See also
 

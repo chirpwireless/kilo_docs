@@ -26,15 +26,16 @@ This split describes the day-to-day work. It does not change your contract or mo
 4. **Decide what the AI assistant may see.** Choose the AI provider, keep passwords and unnecessary personal details out of prompts, and check an answer before acting on it. See [AI Privacy and Security](../kilo-iot-server/ai-assistant/privacy.md).
 5. **Test each alarm all the way to a person.** Trigger it with a safe test value, confirm the right person receives it and knows what to do. See [Your First Alert](../kilo-iot-server/alarm/first-operational-alert.md). If a missed alarm could injure someone or stop essential operations, keep an independent safeguard as well.
 6. **Collect only the data you need.** A device name, location or activity pattern can identify a person. Before monitoring employees, residents or visitors, settle the legal basis and tell the people affected. See [How Does Kilo Handle Personal Data?](privacy-and-data-protection.md)
-7. **Know which activity records you have.** The [Audit Trail](../kilo-iot-server/reports/audit-trail.md) lists the recorded actions. Check that the events and retention cover your needs before you rely on them for an investigation.
+7. **Know which activity records you have.** The [Audit Trail](../kilo-iot-server/reports/audit-trail.md) records about 200 kinds of actions, including refused attempts and actions taken by AI, and keeps them for 12 months. Give the **Audit Trail** permission to the people who review it, and check that the recorded actions and retention cover your needs before you rely on them for an investigation.
 
 ## What do I do when someone leaves?
 
-1. Remove them from the organization. See [Managing Access](../kilo-iot-server/account/managing-access.md).
-2. Revoke the API keys they created or used. See [Revoking a key](../kilo-iot-server/settings/api-keys.md#revoking-a-key).
+1. Remove them from the organization. See [Managing Access](../kilo-iot-server/account/managing-access.md). Kilo revokes every API key they created in the organization at the same moment.
+2. Find integrations that ran on their keys and give them a new key created under an active member. Revoke any other key they knew but did not create. See [Who owns a key?](../kilo-iot-server/settings/api-keys.md#who-owns-a-key)
 3. Change any device, gateway or integration passwords they knew.
 4. Replace them as an alarm recipient and in escalation chains.
-5. Check that their access really fails. If it still works, email **info [at] kiloiot.de** (replace `[at]` with `@`) right away.
+5. If they knew your password or shared a device with you, change your password: this signs out every other session.
+6. Check that their access really fails. If it still works, email **info [at] kiloiot.de** (replace `[at]` with `@`) right away.
 
 Review alarm recipients after shift changes too, and review what data you collect whenever its purpose changes.
 

@@ -4,7 +4,7 @@ description: Connect OBD2, CAN bus, and GPS vehicle trackers to Kilo IoT Server 
 
 # Tracker Connector
 
-The Tracker connector enables the Kilo IoT Server to accept data from vehicle trackers — OBD2, CAN bus, and standalone GPS vehicle tracking devices. The server includes preconfigured templates for over 2,000 vehicle tracker models.
+The Tracker connector enables the Kilo IoT Server to accept data from vehicle trackers — OBD2, CAN bus, and standalone GPS vehicle tracking devices. When you add a tracker, you pick its model from Kilo's device model catalog of nearly 1,500 vehicle tracker models, searchable by name.
 
 <figure><img src="../../.gitbook/assets/tracker-connector.jpg" alt="Add connector dialog with Tracker selected as the connector type"><figcaption></figcaption></figure>
 

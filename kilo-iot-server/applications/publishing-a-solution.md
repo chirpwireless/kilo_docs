@@ -30,7 +30,7 @@ The dialog is titled **Publish application** the first time and **Update publica
 Everyone who can publish sees these fields:
 
 * **Application name.** Up to 70 characters; the placeholder reads *Write application name*. This is the title users see on the card. An empty name shows *Application name is required*, and a name that is too long shows *Application name is too long*.
-* **Description.** Up to 300 characters; the placeholder reads *Write application description*, and a longer text shows *Description is too long*. Write the problem it solves, not the equipment it uses.
+* **Description.** Up to 300 characters; the placeholder reads *Write application description*, and a longer text shows *Description is too long*. Write the problem it solves, not the equipment it uses. To link to a page, write the full address starting with `https://`: it becomes a clickable link on the card, in the preview, on the install screen and on installed applications. Punctuation right after the address stays outside the link.
 * **Add application preview photo.** A PNG or JPG, about 5 MB recommended. It appears on the card and in the **Photo** column. A trash icon removes a chosen photo.
 
 Kilo's own organization also sees:
@@ -52,7 +52,15 @@ Alarm recipients are not copied from the source application. The person who inst
 
 ## How do I update a published solution?
 
-Change your application, then open the publish dialog again from the gear icon, or select **Update publication** on the application's page. Saving republishes the current content of the application as a new version of the solution. Users who already installed an earlier version keep what they have; new installs get the new version.
+While an application is published, its content is locked, so the solution in the catalog can't change by accident. If you try to edit it, Kilo says *The application is published as a solution. Unpublish it to make changes.*
+
+1. Open the application and select **Unpublish** (see below).
+2. Change the devices, rules, alarms or dashboard.
+3. Select **Publish application** again. Saving publishes the current content of the application as a new version of the solution.
+
+To change only the card (name, description, photo), open the publish dialog from the gear icon, or select **Update publication** on the application's page, and save.
+
+Users who already installed an earlier version keep what they have; new installs get the new version. Each installed application has its own copies of the solution's pictures and floor-plan backgrounds, so changing or removing the published solution never touches it.
 
 <figure><img src="../../.gitbook/assets/kilo-solutions-application-detail.jpg" alt="The page of a published Building Monitoring application with Unpublish and Update publication buttons, a pencil icon, and a trash icon in the top-right corner"><figcaption><p>A published application. The publisher sees Unpublish and Update publication next to the pencil and trash icons.</p></figcaption></figure>
 

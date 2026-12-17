@@ -1,5 +1,5 @@
 ---
-description: "Step through the Kilo install screen, choose the 24-hour history option, and open your new application with devices, rules, and alarms running."
+description: "Step through the Kilo install screen, check that the solution fits your plan, upgrade if needed, and open your new application with devices, rules, and alarms running."
 ---
 
 # How do I install a solution?
@@ -18,6 +18,7 @@ The page title becomes **Install** followed by the solution name, with the solut
 
 ## What does each card on the install screen mean?
 
+* **The plan check.** Before anything else, Kilo checks that the solution fits your organization's plan. While it works, the card reads **Checking your plan…** and "Checking that this solution fits your organization's plan." When there is room, it says **Your current plan has enough capacity** and "Installing this Solution will create an application in your organization." When there isn't, see [What if the solution does not fit my plan?](#what-if-the-solution-does-not-fit-my-plan)
 * **What will be created.** Four tiles count what you will get: **Virtual devices** (the emulator devices that send sample readings), **rules** (instructions that react to readings), **alarm rules** (the alarms; with escalation, so if nobody reacts the alarm can repeat or go to someone else), and **widgets** (the charts and controls on the dashboard). Nothing is a surprise.
 * **Devices.** The heading says: to run this application on real data later, you will need these devices. It lists each virtual device by name, so you can see which real devices you need to buy.
 * **Data source: Emulator connector.** Explains that the emulator devices send realistic readings, so the dashboard goes live instantly with no hardware, and that you can swap any device to a real connector later.
@@ -27,6 +28,38 @@ The page title becomes **Install** followed by the solution name, with the solut
 ### Should I leave the Backfill switch on?
 
 Usually yes. The emulator devices send readings the moment they exist. With the switch on, Kilo also creates a day of made-up past readings, so trend charts have something to show on your first visit. Switch it off if you prefer charts that start from now. If the history cannot be generated, the install still succeeds; only the past readings are missing.
+
+## What if the solution does not fit my plan?
+
+A solution counts toward your plan's devices, dashboards and rules, just like things you create by hand. If it needs more than your organization has left, the install screen tells you before anything is created, and shows the way forward.
+
+1. The plan card reads **This solution does not fit your current plan** and "You need more available capacity to install" followed by the solution name.
+2. A table compares what the solution needs with what you have, with the columns **Resource**, **Needed** and **Available**, and a row each for **Devices**, **Dashboards** and **Rules**. "Available capacity accounts for resources already used by this organization", so devices you already run are subtracted. If the solution uses a feature your plan doesn't include, the row says **Not available on** followed by your plan name.
+3. Below the table, Kilo offers the smallest plan that fits, as an offer card with the plan name and its price, billed at the same interval as your current plan. Only plans above your current one are offered.
+4. Click **Go to payment**. If your organization has no paid subscription yet, a secure checkout opens with that plan already selected. Review the amount and pay.
+5. If your organization already has a subscription, a card **Upgrade to** followed by the plan name opens first, with "The new plan will renew automatically" and the note "The solution will remain uninstalled until you return and click Install." Click **Review plan change** to continue to the payment page, or **Keep current plan** to stay where you are. If a cancellation was scheduled for your subscription, the card also says **Your scheduled cancellation will be removed**.
+6. After paying, you come back to the install screen. **Your plan has been updated** confirms the change: "The solution is not installed yet. Click Install solution when you are ready." Click **Install solution**.
+
+<figure><img src="../../.gitbook/assets/kilo-solutions-install-plan-check.jpg" alt="The install screen for a solution that does not fit the plan: This solution does not fit your current plan, a Resource, Needed and Available table for Dashboards and Rules, and an offer card for the Starter plan with a Go to payment button"><figcaption><p>When a solution needs more than your plan has left, Kilo shows the numbers and the plan that fits.</p></figcaption></figure>
+
+Other states you can meet on the way back from payment:
+
+| What you see | What it means and what to do |
+| --- | --- |
+| **Payment is processing** | The payment is not confirmed yet. Wait a moment, then click **Check payment status**. |
+| **Payment wasn't completed** | "Your plan has not changed and the Solution has not been installed." Start again with **Go to payment** when you are ready. |
+| **Couldn't open secure checkout** | The payment page did not open. Click **Try again**. |
+| **This organization pays by invoice** | Your organization is billed by invoice: "The difference for the rest of the current period will arrive as a separate invoice." |
+
+Who can upgrade, and what can block it:
+
+* **Only an owner or administrator can change the plan.** Other members see **A plan change is required** and "Ask an organization owner or administrator to update the subscription. You can return to this setup after the plan changes."
+* **Resolve your open invoice first.** An unpaid invoice blocks plan changes. Click **View open invoice**, pay it, then come back.
+* **Resolve your outstanding payment first.** A past-due payment blocks plan changes. Click **Go to subscription**, pay it, then come back.
+* **This Solution exceeds all available plans.** No plan is large enough: "Contact support to discuss a suitable plan, or choose a smaller Solution." Use **Contact support** or **Back to Solutions**.
+* **Couldn't check available capacity.** "We couldn't verify your organization's plan. Your setup is unchanged." Click **Check again**.
+
+To compare plans, see [Subscription](../settings/subscription.md).
 
 ## What happens when I select Install solution?
 
@@ -62,13 +95,13 @@ You do. Whatever recipients the solution was prepared with, the alarms in your c
 
 Kilo checks the installation against your plan before it creates anything, and it tells you what went wrong.
 
-* **A plan limit.** A solution counts toward your devices, dashboards, and rules limits, just like things you create by hand. If the solution would exceed one, the install is refused with a message that names the limit, shown as **Installation failed** followed by the reason. Nothing is created. To check your limits, open **Settings → Subscription** in the sidebar ([Subscription](../settings/subscription.md)). Remove something you no longer need or upgrade your plan, then try again. Emulator devices count as devices, so a solution with many of them needs room for all of them.
+* **A plan limit.** Kilo checks your plan on the install screen before you install, and shows the upgrade path if the solution does not fit (see [What if the solution does not fit my plan?](#what-if-the-solution-does-not-fit-my-plan)). If the numbers change in between, for example a colleague adds devices while you are on the install screen, the install can still be refused with **Installation failed** followed by the limit it hit. Nothing is created. Remove something you no longer need or upgrade your plan, then try again. Emulator devices count as devices, so a solution with many of them needs room for all of them.
 * **Missing permissions.** You need permission to create each kind of item the solution contains (devices, dashboards, rules, alarms). The message names the missing one.
 * **Another install is already running.** If the same solution is being installed in your organization, or an earlier attempt needs cleanup, you will see this message (the "operator" in it means Kilo support): *Another installation of this solution is already running in your organization, or a failed one needs an operator to clean it up before you can retry.* Use **Go to my applications** to check. If the message keeps showing up, contact Kilo support.
 * **The catalog is being updated.** *The catalog is being updated — please retry in a minute.*
 * **The install was canceled.** *Installation cancelled* followed by the reason, with a retry button.
 
-If something fails halfway, Kilo removes what it had created, so you are not left with half an application. In the rare case that it cannot clean up, you will see *Installation failed and needs manual cleanup — contact Kilo support. This solution cannot be reinstalled from here.*
+If something fails halfway, Kilo removes what it had created, so you are not left with half an application. In the rare case that it cannot clean up, you will see *Installation failed and needs manual cleanup — contact support. This solution cannot be reinstalled from here.*
 
 ## What should I do after installing?
 

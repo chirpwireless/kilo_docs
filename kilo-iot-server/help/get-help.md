@@ -42,4 +42,5 @@ The support dialog is inside Kilo, so it needs you signed in. If you can't get i
 
 * **The verification email didn't arrive.** Check your spam or quarantine folder and the spelling of the address you entered, then request the email again from the sign-in screen.
 * **You forgot your password.** Use the password-reset option on the sign-in screen. The reset link is sent to your email and expires after a short time; request a new one if it no longer works.
+* **The page says "too many attempts, try again later".** After 5 wrong passwords within 15 minutes, Kilo pauses password sign-in for that account, which stops automated password guessing. Wait 15 minutes or reset your password. See [How Do I Sign In to Kilo?](../account/signing-in.md)
 * **Neither helps.** Email **info [at] kiloiot.de** (replace `[at]` with `@`) from the address you signed up with, and say what you tried.

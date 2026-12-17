@@ -41,17 +41,41 @@ For example, a refrigeration operator can keep **Refrigerator 1** as the lasting
 
 A **device profile** supplies radio settings and a **codec**, the JavaScript that translates the sensor's binary uplinks into named readings. It does not create the measurement mappings for you.
 
+The brands and models come from Kilo's shared **device model catalog**: the same catalog of LoRaWAN, tracker and MIOTY models that Kilo AI, the built-in AI assistant, searches when it adds a device for you, so the model you pick in the form is the model the assistant would pick in chat. Picking a model fills the form in one step:
+
+1. Tick **Use device profile templates**. Two search fields appear side by side.
+2. Click **Brand** (**Select brand**) and start typing the manufacturer's name, for example `drag` for Dragino. The list filters as you type and contains only manufacturers with LoRaWAN models.
+3. Click **Model** (**Select model**) and pick the hardware model. The list shows that brand's LoRaWAN models by their readable names, such as **AQS01-L**.
+4. Review what the pick filled in:
+   - **Brand** and **Model** text fields get the manufacturer and model name;
+   - **Code functions** gets the model's codec, when the catalog has one;
+   - **Band** switches to the model's first supported band if your current band is not one the model supports, and the **Band** list now shows only the bands this model supports;
+   - the **Manufacturer documents** panel appears under the pickers.
+5. Choose **Class A / Class C**, enter the **AppKey**, check **Data sending interval**, and click **Save**.
+
 | Control | Configuration |
 | --- | --- |
-| **Use device profile templates** | Enable to select a known profile. Disable to enter the profile manually. Review the populated fields before saving, especially if firmware or regional variants differ. |
-| **Brand** (template selector) | Choose the manufacturer. This determines which models are available. |
-| **Model** (template selector) | Choose the hardware model. This determines the available regional profiles. |
-| **Profile** | Choose the matching regional profile. Selection loads the profile's class, band and codec into the form; it can replace values you previously entered. |
+| **Use device profile templates** | Tick to pick a model from the catalog. Untick to enter the profile by hand. Review the filled-in fields before saving, especially if firmware or regional variants differ. |
+| **Brand** (search) | Type to search the manufacturers that have LoRaWAN models. Choosing one loads its models. |
+| **Model** (search) | Choose the hardware model. Picking it fills Brand, Model, Code functions and, when needed, Band, and links the device to that catalog model. There is no separate regional profile to choose. |
 | **Class A / Class C** | Required. Choose the class actually supported/configured on the sensor. Class A receives downlinks in windows following uplinks; Class C listens between transmissions. Selecting Class C here does not convert Class A hardware into a continuously listening device. Both classes may have command definitions; delivery timing differs. |
-| **Brand / Model** (text fields) | Required manufacturer and model names for the saved profile. These remain available for review/editing after template selection. |
-| **Band** | Required regional radio plan. Options include EU868, US915, AU915, AS923, KR920, IN865, RU864, CN470, CN779, EU433 and ISM2400. Use the plan matching the sensor and gateway. |
+| **Brand / Model** (text fields) | Required manufacturer and model names, **Enter brand** and **Enter model**. They stay editable after a pick; text you type by hand is kept. |
+| **Band** | Required regional radio plan, shown as, for example, **EU868 — Europe**. With a model picked, the list shows only the bands that model supports; without a model it shows every plan: EU868, US915, AU915, AS923, AS923_2, AS923_3, AS923_4, KR920, IN865, RU864, CN470, CN779, EU433 and ISM2400. Use the plan matching the sensor and gateway. |
 | **Code functions** | Review or paste the manufacturer's compatible JavaScript codec. Without a suitable decoder, receiving a radio message does not guarantee usable measurement fields. Changes take effect for subsequent messages after saving; they do not decode old history again. |
 | **Data sending interval** | A positive whole-number interval with **minute**, **hour**, **day**, **week**, or **month** units. The initial value is **1 hour**. Match the hardware's actual schedule. This tells reception diagnostics when data is expected; it does not reconfigure the physical sensor's transmission schedule. |
+
+**Your model is not in the catalog?** Untick **Use device profile templates** and fill in **Brand**, **Model**, **Band** and **Code functions** by hand. To reuse the same settings for more sensors of that model, clone a configured device.
+
+### What does the Manufacturer documents panel show?
+
+Under the chosen model, the **Manufacturer documents** panel names the manufacturer and model as **Vendor · Model**. When the manufacturer's documents are available for that model, the panel also links to the **Quick start guide**, **User manual** and **Datasheet**, in that order; each opens in a new tab. A model without documents on file shows only the vendor and model line. When the panel has at least one document link, the **AppKey** tip points you to it as well.
+
+### What happens to devices I already saved?
+
+- **The codec stays as you saved it.** The catalog codec is copied only at the moment you pick a model. Reopening and saving a device never swaps its decoder for whatever the catalog holds today, so a running fleet keeps decoding the way you tested it.
+- **The model name comes from the device's own saved copy.** It does not change if the catalog entry is renamed.
+- **A retired model keeps working.** If a model is later retired from the catalog, the device shows **Preset no longer available — <model>** under the picker and keeps receiving and decoding data as before. A retired model cannot be picked again for a new device.
+- **Document links are read live.** When you open a saved device, the **Manufacturer documents** panel shows the documents currently on file for its model.
 
 Use the manufacturer-provided codec for the exact model and payload format. The **Code functions** editor can also contain the codec's downlink encoder. The command guide explains when a command uses that encoder or supplies its own [custom encoder](commands/creating-commands.md).
 

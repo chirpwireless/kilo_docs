@@ -8,6 +8,10 @@ External MQTT connects Kilo IoT Server to an MQTT broker you already operate. A 
 
 Choose this option when equipment already publishes to an existing broker. Have its address and authentication details ready, and ensure it is reachable from Kilo. Then [route the messages](topics-and-device-routing.md) to registered devices and readings. [Cloud MQTT](cloud-mqtt.md) is the alternative when Kilo should provide the broker connection.
 
+{% hint style="info" %}
+If **External MQTT** is not offered when you add an MQTT connector, it is not enabled for your account. [Contact support](../../help/get-help.md) to ask for it, or use [Cloud MQTT](cloud-mqtt.md) instead.
+{% endhint %}
+
 ## When Should I Use External MQTT?
 
 - **An existing broker is already part of operations.** Devices already publish to it; multiple subscribers (historians, dashboards, integration platforms) already consume from it. Adding the platform as one more subscriber is operationally simpler than rerouting publishers.

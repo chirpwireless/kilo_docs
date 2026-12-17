@@ -187,6 +187,7 @@
   * [API Keys](kilo-iot-server/settings/api-keys.md)
 * [Get Help](kilo-iot-server/help/get-help.md)
 * [Account](kilo-iot-server/account/README.md)
+  * [Signing In](kilo-iot-server/account/signing-in.md)
   * [How Organizations Start](kilo-iot-server/account/how-organizations-start.md)
   * [Organization Settings](kilo-iot-server/account/organization-settings.md)
   * [Switching Organizations](kilo-iot-server/account/switching-organizations.md)

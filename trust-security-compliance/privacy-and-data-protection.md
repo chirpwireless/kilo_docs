@@ -19,6 +19,10 @@ Email **info [at] kiloiot.de** (replace `[at]` with `@`) and include:
 
 Where the EU General Data Protection Regulation (GDPR) applies, you get an answer about the action taken without undue delay, normally within one month. If more time is needed, you are told why within that first month. Deletion you are entitled to happens without undue delay; the one-month answer time is not a waiting period. If a request can't be carried out, the answer explains why and where you can complain.
 
+## How do I change my cookie choices?
+
+Kilo's web app asks for your cookie consent in a banner the first time you open it in a browser. To change your choice later, go to **Settings > Profile settings**, and in the **Privacy** section click **Cookie settings**. See [Profile Settings](../kilo-iot-server/settings/profile-settings.md#how-do-i-change-my-cookie-choices).
+
 ## Does closing my account delete my data?
 
 Not completely, on its own. Cancelling a subscription, deleting a conversation, closing your account and asking for your data to be erased are different actions:

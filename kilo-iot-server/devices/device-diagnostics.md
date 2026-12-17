@@ -100,8 +100,6 @@ MQTT integrations have their own reception states, because there are two links t
 | **Broker connected** — *"Your broker is reachable and Kilo is subscribed"* | The connector side is healthy. | Move on to the device side. |
 | **Connecting to your broker…** | The subscription is being established. | Give it a moment. If it persists, verify the connector settings. |
 | **Kilo can't reach your broker** — *"Check the broker URL and credentials in the connector settings."* | The platform cannot establish the subscription, so no device on this connector can deliver data. | Open the connector and correct the broker URL and credentials. See [MQTT Troubleshooting](../connectors/mqtt/troubleshooting.md). |
-| **Kilo hasn't set up this connector on its broker** | The connector was saved, but the platform has not finished creating its subscription. The hint reads *"Re-save the connector to retry the setup."* | Open the connector, click save again, and re-check. |
-| **Kilo can't check this connector's broker link** | The platform could not determine the state of the link. The hint reads *"Re-save the connector to retry the setup, then contact support if it persists."* | Re-save the connector; if the message stays, contact support. |
 | **Waiting for messages from your broker…** | The subscription is live on a connector that uses your own broker; nothing has been delivered yet. The checks listed: your broker is reachable and Kilo is subscribed, the device publishes to the expected topic, the device ID resolves as configured. | Wait one reporting interval, then work through those three checks. |
 | **Waiting for the device to publish to the Kilo broker…** | The subscription is live; this device has not published yet. | Wait one reporting interval, then confirm the device is running and pointed at the right broker. |
 | **A message arrived on a topic this device isn't set up for** — *"Update the topic above, or change where the device publishes."* | A publish reached the platform but its topic does not match this device record. Compare **Published to** against **Expected topic**. | Correct the topic on this tab to match what the device actually publishes, or reconfigure the device to publish to the expected topic. |
@@ -159,6 +157,25 @@ The feed includes its own legend under the heading **What these statuses mean**:
 
 **Skipped is the row that misleads people.** It is not a failure — it is the platform telling you it made a deliberate decision. A `Mapped / Skipped` row means a key arrived that no sensor claims; if that key matters to you, map it. If it does not, the row is correct behavior and you can ignore it. An `Error` row is the opposite: something broke and the message did not complete its step. Expand it with **Details** and act on what it reports.
 
+### Why was a value skipped or dropped?
+
+Two kinds of rows tell you in plain words why a value did not reach history, and take you straight to the fix:
+
+| Row title | What it means | What the row offers |
+|---|---|---|
+| **Key "{key}" is not mapped** | The device sent this key, but no sensor on **Mapping** uses it. The detail reads *Data from this key is not stored until it is mapped on the Mapping tab.* | **→ Open Mapping** |
+| **Value type does not match the mapping** | The key is mapped, but its value does not fit the sensor's type. One line per key shows what was expected and what arrived, for example `state: expected Boolean, received "ON"`, followed by *Pick a metric of the matching type for this key on the Mapping tab.* | **→ Open Mapping** |
+
+To fix either one:
+
+1. On the device's **Connection** tab, scroll to **Event feed** and find the **Skipped** or **Dropped** row.
+2. Click **Details** to read the key and the reason.
+3. Click **→ Open Mapping**. The **Mapping** tab opens.
+4. For an unmapped key, click **Add key**, choose a **Normalized key**, and pick the key in **Device data key**. For a type mismatch, pick a metric whose **Type** matches the value the device sends; for example, `ON`/`OFF` text needs a String metric.
+5. Click **Save** and wait for the next message. Values are stored from that message onward.
+
+The feed for a device shows only that device's own messages. A message on a topic that no device on the connection is set up for appears only on the device most likely to have sent it, so neighbors on the same connector never see each other's stray messages.
+
 <figure><img src="../../.gitbook/assets/device-event-feed.jpg" alt="The event feed listing each stage with its outcome and detail, showing routed and stored measurements"><figcaption></figcaption></figure>
 
 ## Reading the feed to fix a device
@@ -206,6 +223,6 @@ Keep the digital device while resolving the connection. Creating another twin or
 
 ## Readings rejected because of their type
 
-A decoded key can reach the platform without producing a stored value. If its value cannot be converted to the mapped metric's type, the event feed reports the mismatch; an Integer mapping also warns when it truncates decimals. Check the key, the template type, and the latest payload together. See [value conversion](payload-decoding.md#values-keep-the-form-the-device-sent).
+A decoded key can reach the platform without producing a stored value. If its value cannot be converted to the mapped metric's type, the event feed reports **Value type does not match the mapping** with an **→ Open Mapping** button ([details](#why-was-a-value-skipped-or-dropped)); an Integer mapping also warns when it truncates decimals. Check the key, the template type, and the latest payload together. See [value conversion](payload-decoding.md#values-keep-the-form-the-device-sent).
 
 Reception diagnostics uses the configured interval, or one hour when no valid interval is set. It is separate from the command screen's 30-minute last-seen check. A device with no last-seen time is waiting for data rather than proven offline.

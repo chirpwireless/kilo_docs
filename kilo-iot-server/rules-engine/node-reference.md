@@ -35,7 +35,7 @@ Select the Start Event on the canvas — a pencil and a bin icon appear beneath 
 | Option | What the rule starts from |
 |---|---|
 | **Sensor reading** | One device's readings. The rule fires each time that sensor reports. |
-| **Trigger condition** | A saved [trigger](triggers.md). Its condition can act immediately or after a duration and can evaluate one or more devices independently. The trigger signals the rule when the condition qualifies and can signal again while it remains active. The rule must be running, and its schedule and execution-rate limits still apply. |
+| **Trigger condition** | A saved [trigger](triggers.md). Its condition can act immediately or after a duration and can evaluate one or more devices independently. The trigger signals the rule when the condition qualifies and can signal again while it remains active. The rule must be running, and its active hours and execution-rate limits still apply. |
 
 **Event filter** — Shown when **Start source** is **Sensor reading**. A section headed "Define which devices can initiate this rule." containing two fields:
 
@@ -44,15 +44,13 @@ Select the Start Event on the canvas — a pencil and a bin icon appear beneath 
 | **Device** | Searchable autocomplete dropdown. Placeholder: *Select device*. Lists the devices in your organization. The list loads the first 200 devices; when your organization has more, a gray note under the field reads **Showing the first N devices — search to find one further down the list.** Type part of the name to find the others. |
 | **Sensor** | Autocomplete dropdown. Placeholder: *Select sensor*. Disabled until a device is chosen. Shows only sensors belonging to the selected device. |
 
-**Trigger condition** — Shown instead of the Event filter when **Start source** is **Trigger condition**. A single autocomplete, placeholder *Select trigger*, listing the triggers defined on the **Triggers** tab.
+**Trigger condition** — Shown instead of the Event filter when **Start source** is **Trigger condition**. A single autocomplete, placeholder *Select trigger*, listing every trigger defined on the **Triggers** tab. Type part of a name to narrow the list. If the trigger you need is missing, create it first — see [Triggers](triggers.md).
 
-> Only the first page of triggers is loaded, and the field says so when there are more. If the trigger you need is not in the list, that is why — see [Triggers](triggers.md).
-
-**Enable Schedule** — A toggle switch (Off by default). When turned On, the following fields appear:
+**Active hours** — A toggle switch (Off by default), with the caption *"The rule acts only during these hours, including scheduled runs"*. Turn it on to limit the rule to set days and hours. When turned On, the following fields appear:
 
 | Field | Description |
 |---|---|
-| **Time Range** | Appears when Schedule is On, headed *"Time Range. Rule is only active during this period:"*. A **Change schedule** button opens the editor, where you pick the days of the week the rule may run and the **From** and **To** times. Outside that window, the rule does not run. For a trigger source, monitoring and countdowns continue; only the attempted rule run is skipped. |
+| **Time Range** | Appears when **Active hours** is On, headed *"Time Range. Rule is only active during this period:"*. A **Change schedule** button opens the editor, where you pick the days of the week the rule may run and the **From** and **To** times. Outside that window, the rule does not run. For a trigger source, monitoring and countdowns continue; only the attempted rule run is skipped. |
 | **Time Zone** | A dropdown listing standard time zones, so the window means the same thing regardless of where the viewer is. |
 
 **Inputs** — Optional. A list of advanced CEL expressions for data preparation. Most rules leave this empty and read the incoming reading directly. Each input has:
@@ -97,7 +95,7 @@ The Start Event can also reshape incoming data before the rest of the rule runs:
 
 ### Example
 
-A cold-storage compliance rule for a pharmaceutical warehouse binds the Start Event to a temperature probe inside the storage unit. Schedule is left off, since the probe is worth watching around the clock; were it a rule that should only run out of hours, **Change schedule** would set those days and times against the facility's local time zone. No inputs are needed — the raw temperature value is enough for the downstream gateway to evaluate.
+A cold-storage compliance rule for a pharmaceutical warehouse binds the Start Event to a temperature probe inside the storage unit. **Active hours** is left off, since the probe is worth watching around the clock; were it a rule that should only run out of hours, **Change schedule** would set those days and times against the facility's local time zone. No inputs are needed — the raw temperature value is enough for the downstream gateway to evaluate.
 
 ---
 
@@ -412,6 +410,8 @@ The panel header reads **"Data Enrichment"** with the subtext: *"Attach relevant
 | **Device** | Searchable autocomplete dropdown. Lists the devices in your organization — the same selector pattern as the Start Event. The list loads the first 200 devices; when your organization has more, a gray note under the field reads **Showing the first N devices — search to find one further down the list.** Type part of the name to find the others. |
 | **Sensor** | Filtered dropdown. Disabled until a device is selected. Shows only sensors belonging to the chosen device. |
 | **Output variable** | A text field for the variable name under which the fetched data is stored. Placeholder: *User metadata*. After the node executes, the result is available as `vars.<output_variable>`. |
+
+**Historical data** — A block under the sensor fields, headed **Historical data** with the subtext *"Choose the time period to use and how the value is calculated from that period."* Under **Value**, select **Latest value** (*"Use the most recent value available when the rule runs."*). The node then fetches the sensor's most recent reading. Rules created before this option existed open with **Latest value** already selected and need no change.
 
 **Inputs** — A list of input parameters. Each entry has a name, a type indicator (locked to "Expression"), and a CEL expression field. Add entries with **+ Add input**. Remove with the delete button.
 

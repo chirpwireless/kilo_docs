@@ -16,7 +16,7 @@ The sidebar can be collapsed to show only icons — hover over the logo area at 
 
 ### Main sections
 
-- **Overview** — Your landing page after login. Summary cards showing device and gateway counts with status indicators, and recent alarms.
+- **Overview** — Your home page, labeled **My board**. Summary cards showing device and gateway counts with status indicators, and recent alarms.
 - **Dashboards** — Custom dashboards organized in a folder hierarchy. Create operational views combining widgets from any device and parameter. Dashboards can be grouped by site, building, floor, or any structure that fits your deployment.
 - **Connectors** — Establish protocol-level connections between your infrastructure and the server. Connector types: **LNS** (LoRaWAN), **Tracker** (vehicle trackers — OBD2, CAN bus, standalone GPS), and **MQTT** (direct MQTT device connections using your own broker or the built-in cloud broker). Opening a connector shows what it is and how it is doing — type, creation date, connected device count and when data last arrived; MQTT connectors add **Settings** and **Diagnostics** tabs. Gateways and devices are managed from their own sidebar sections. Devices are registered through the device management dialog.
 - **Devices** — View all registered devices across all connectors. Browse and search. Click any device to view or edit its details.
@@ -59,7 +59,7 @@ Click your **avatar or name** at the bottom-left of the sidebar to open the user
 - **Subscription** — View your current plan, device and rule usage against plan limits, and billing details. Upgrade or manage your subscription through Stripe.
 - **Users** — Manage organization members, invitations, permissions, and access control.
 - **Organization settings** — Configure the current organization's name, transfer ownership, and manage admin contacts.
-- **Logout** — End your session.
+- **Logout** — End your session on Kilo's servers. See [How Do I Sign In to Kilo?](../account/signing-in.md#how-do-i-sign-out)
 
 ### Organization switching
 
@@ -71,7 +71,9 @@ On desktop, a **notification bell icon** appears near your user avatar. It displ
 
 ## The Overview page
 
-The Overview page — labeled **"My board"** in the interface — is your landing page after login.
+The Overview page — labeled **"My board"** in the interface — is your home page. Click **Overview** in the sidebar to open it at any time.
+
+When you sign in, Kilo opens on **Applications → Solutions**, the catalog of ready-made solutions you can install in a click (see [How do I browse and preview solutions?](../applications/browsing-and-previewing-solutions.md)). If you followed a link to a specific page, such as a dashboard or a device, Kilo opens that page instead.
 
 ### Summary cards
 
@@ -108,4 +110,4 @@ Clicking a gateway in the Gateways list opens its detail page with two tabs:
 
 ## Applications and cameras
 
-**Applications** groups the resources behind an operational use case. **Cameras** opens Lens, where compatible IP cameras provide live video and motion readings. Use Lens’s return control to go back to the platform navigation.
+**Applications** groups the resources behind an operational use case. It always opens on the **Solutions** tab, the catalog of ready-made solutions; your installed and self-built applications are on the **My applications** tab next to it. **Cameras** opens Lens, where compatible IP cameras provide live video and motion readings. Use Lens’s return control to go back to the platform navigation.

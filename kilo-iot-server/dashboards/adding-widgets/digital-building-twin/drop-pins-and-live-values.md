@@ -24,6 +24,8 @@ A pinned metric then offers two controls: **Re-pin** to move the marker to a new
 
 Each pin is a teardrop marker with a label floating above it. The label carries the metric's name and its current value with units — for example `Temperature` and `13.4°C`. The device name is dropped from the label when the metric name starts with it. Readings are rounded for display to at most two decimal places, with trailing zeros dropped, so a sensor that reports `15.392933316005998` shows as `15.39°C`; text and other non-numeric readings are shown as they arrive. The marker and label are colored by the metric's conditions, exactly the way bound objects are colored: a reading in the "breach" band makes the pin red, a reading in the "compliant" band makes it green.
 
+When the sensor has sent nothing in the last 24 hours, or its device has been deleted, the pin shows **—** instead of a number and the objects bound to that metric take the default color. That way nobody mistakes yesterday's reading for today's. The pin returns to the live value with the next reading.
+
 So a pin does two jobs at once — it reports the precise number, and it shows status through color without anyone having to read the number at all.
 
 ## How do pins work across floors?

@@ -23,7 +23,7 @@ For industrial protocol adapters, see [MQTT Edge Gateways](../gateways/mqtt-edge
 3. On **Connection**, select your MQTT connection under **Connector type**. Enter **Device ID** as `EM-4492` for this example.
 4. In **MQTT Topic for device ID**, add a **Text segment** containing `meters` and a **Device ID** segment. Keep **Where to get the device ID** set to **Topic**. The device-level pattern is `meters/{{deviceId}}`.
 5. Compare **Resolved preview** with the publisher's actual topic. For Cloud MQTT, the preview includes the locked connector prefix, and the publisher must include that prefix too. For External MQTT, use the publisher's full topic without adding a Cloud prefix.
-6. Leave **Topic Telemetry** empty for the JSON example below. Set **Data sending interval** to the expected reporting cadence, then click **Save**.
+6. Leave **Topic Telemetry** empty for the JSON example below. The device also receives every subtopic below its topic: a message to `meters/EM-4492/battery/level` gives the key `battery.level`, so a gateway (a box that forwards readings from many machines) can publish each value on its own subtopic without extra setup ([subtopics](../connectors/mqtt/topics-and-device-routing.md#subtopics)). Set **Data sending interval** to the expected reporting cadence, then click **Save**.
 7. Let the publisher send a fresh message. Open **Mapping** and select templates and received keys for the measurements you need. Save, then allow another message to arrive.
 8. Open **Logs** and select a date range containing that message. Confirm the mapped measurements have recorded values.
 
@@ -85,6 +85,11 @@ When hardware changes, keep **Workshop Energy Meter** and its existing measureme
 | Broker receives messages but no device keys appear | Compare the resolved topic, Cloud prefix, identifier spelling and payload path with a real message. |
 | Keys appear but Logs is empty | Check saved mapping, compatible types, a fresh message and the selected history range. |
 | Only some readings are missing | Inspect actual payload fields and normalization errors; nested JSON fields use dot-separated names. |
+| Save fails with **Device ID is longer than 128 bytes** | Shorten the identifier. A device ID can be at most 128 bytes. |
+| Save fails with **Device settings exceed 4 KB** | One device's MQTT settings (topics, telemetry rows and payload paths) are limited to 4 KB. Remove unused telemetry rows or shorten long topics. |
+| Save fails with **Devices on this connection exceed 1 MB of settings in total** | All devices on one MQTT connection share 1 MB of settings. Move some devices to another connection. |
+| Save fails with **Another device on this connection is being saved, try again** | Two devices on the same connection were saved at the same moment. Click **Save** again. |
+| Readings are skipped with **Message rejected: …** | The message broke a per-message limit, such as more than 500 values. See [Why was my MQTT message rejected?](../connectors/mqtt/troubleshooting.md#why-was-my-mqtt-message-rejected). |
 | Old buffered readings appear with a recent time | MQTT measurements use arrival time. A `timestamp` payload field is ordinary data, not an instruction to backdate history. |
 
 See [MQTT Troubleshooting](../connectors/mqtt/troubleshooting.md) and [device diagnostics](device-diagnostics.md).
