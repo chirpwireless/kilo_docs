@@ -19,12 +19,13 @@ An **application** is what you have in your workspace after you install a soluti
 Think of a recipe and the dish you cook from it. The solution is the recipe, and the application is your dish. You choose a recipe, press **Install solution**, and get a dish of your own.
 
 * **After you install, they are the same kind of thing.** An application you built by hand and one you installed from a solution work the same way. The installed one was just set up for you, and it keeps its emulator devices until you swap them for real ones.
+* **Your copy is independent.** Installing copies everything into your organization, including the solution's pictures and the floor-plan backgrounds of its dashboards. If the solution is later updated or withdrawn from the catalog, your application stays exactly as you installed it.
 
 ## Where do I find solutions and applications in Kilo?
 
-Everything lives on one page. In the left sidebar, select **Applications**. The page is titled **Applications and solutions**, and a row of tabs sits directly under the title.
+Everything lives on one page. In the left sidebar, select **Applications**. The page is titled **Applications and solutions**, and a row of tabs sits directly under the title. The page always opens on the **Solutions** tab, and Kilo itself opens on it when you sign in.
 
-<figure><img src="../../.gitbook/assets/kilo-solutions-catalog.jpg" alt="The Applications page in Kilo on the Solutions tab, with six solution cards: Fire &amp; Gas Safety, Smart Building, Cold Chain, Water &amp; Leak, Energy monitoring, and Asset tracking below an intro paragraph"><figcaption><p>The Applications and solutions page, opened on the Solutions tab of a demo organization. The left sidebar shows the Applications item selected.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/kilo-solutions-catalog.jpg" alt="The Applications page in Kilo on the Solutions tab, with the Building Monitoring solution card below the introduction text"><figcaption><p>The Applications and solutions page, opened on the Solutions tab of a demo organization. The left sidebar shows the Applications item selected.</p></figcaption></figure>
 
 | Tab | What it is for | Who sees it |
 |---|---|---|
@@ -62,10 +63,9 @@ A **use case** is the label of the problem a solution solves, such as leak prote
 
 ## What happens if a solution is removed or I delete my application?
 
-* **Unpublishing is safe.** If a solution is withdrawn from the catalog, it disappears from the list, but the applications people already installed keep working.
+* **Unpublishing is safe.** If a solution is withdrawn from the catalog, it disappears from the list, but the applications people already installed keep working, with their own copies of its pictures and floor plans.
 * **Deleting your application is safe for the catalog.** It removes only your copy and never the solution in the catalog. It does remove what is inside your copy; see [What happens when I delete an application?](deleting-an-application.md)
 
 If you do not see **Applications** in the sidebar, your plan may not include it; see [Subscription](../settings/subscription.md).
-
 
 Next: [browse and preview solutions](browsing-and-previewing-solutions.md).

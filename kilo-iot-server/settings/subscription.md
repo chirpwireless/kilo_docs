@@ -46,11 +46,18 @@ Once a paid subscription exists, its payment method stays with it. A card-paid s
 
 For the **Enterprise** tier, click **Talk to sales** to reach the Kilo IoT team for custom pricing and terms.
 
+You can also upgrade straight from the install screen of a solution. If a solution needs more devices, dashboards or rules than your plan has left, Kilo shows what it needs, what you have available and the smallest plan that fits, with **Go to payment** one click away. Only an organization owner or administrator can change the plan. See [What if the solution does not fit my plan?](../applications/installing-a-solution.md#what-if-the-solution-does-not-fit-my-plan)
+
 ## Plan limits
 
 Each plan caps how much of the platform you can use — devices, custom dashboards, rules, and history retention. Limits apply from the moment a plan is active, and the platform enforces them as you work rather than at billing time.
 
 **Dashboards are a common limit to hit.** When you reach the number of custom dashboards your plan allows and try to add another, Kilo tells you the **Dashboard limit reached** and explains that your plan allows up to your tier's count. From there you can **Upgrade Plan** to raise the limit, or remove an existing dashboard to free a slot. The same applies to other capped resources — the comparison matrix shows the ceiling for each one, so you can size the right tier before you hit it.
+
+**Why is the Add button disabled?** Hover over a disabled **Add** button to see why:
+
+* **Your plan doesn't allow adding more. Upgrade your plan.** You have reached your plan's limit for that resource. Upgrade, or remove something you no longer need.
+* **You don't have the required permissions. Please contact your organization owner.** Your role doesn't allow creating that resource. Ask the owner or an administrator to change your permissions (see [Roles and Page Access](../account/roles-and-page-access.md)).
 
 ## Managing an Existing Subscription
 

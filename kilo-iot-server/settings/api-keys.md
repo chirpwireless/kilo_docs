@@ -42,6 +42,8 @@ Store the key in a secrets manager or vault immediately. Once you close this dia
 
 Scopes control what the key can access. Each scope has a **Read** variant (retrieve data) and a **Write** variant (create, update, or delete). Grant only the minimum set your integration requires.
 
+The [Public REST API](../api/public-rest-api.md) and the [gRPC API](../api/grpc-api.md) are **read-only**: an integration that calls them needs only **Read** scopes, and a **Write** scope does not unlock any change through them. The **Write** column below describes access inside Kilo features that use a key, such as [Share to TV](../dashboards/sharing-dashboards.md) with device control.
+
 Available scopes may depend on your organization and plan. Sensor **history** and **last-seen** calls use a separate telemetry scope rather than *Devices: Read* — check the [API reference](../api/README.md) for the exact scope each endpoint requires.
 
 | Scope | Read grants access to | Write grants access to |
@@ -79,9 +81,17 @@ Keys are sorted newest first by default. Rotation and revocation icons appear on
 
 ---
 
+## Who owns a key?
+
+Every key belongs to the member who created it, and it works only while that person is a member of the organization:
+
+- **Only the owner can rotate a key.** The table lists every key in the organization, but rotating someone else's key is refused with **"Failed to rotate API key"**. Rotating creates a new secret value, and only the person responsible for the key should receive it. Ask the owner to rotate it, or revoke it and have an active member create a new one.
+- **Revoking someone else's key** requires permission to manage users in the organization.
+- **Removing a member revokes their keys.** When an owner or admin removes a member, every key that member created stops working immediately, so a former colleague's script can't keep running in your account. A key whose owner is no longer a member is refused, including keys of members removed before release 3.12.0. If an integration ran on a former colleague's key, create a new key under an active member and update the integration.
+
 ## Rotating a key
 
-Rotation generates a new key value and immediately deactivates the old one. The old key's status changes to **Rotated** and it can no longer authenticate any request.
+Rotation generates a new key value and immediately deactivates the old one. The old key's status changes to **Rotated** and it can no longer authenticate any request. Only the member who owns the key can rotate it.
 
 Use rotation on a regular schedule, or whenever a key may have been exposed — for example, if it was accidentally logged, committed to a repository, or shared through an insecure channel.
 
@@ -104,7 +114,9 @@ Revocation permanently disables a key. The action cannot be undone.
    > **"Revoke API Key — This will permanently revoke the API key '[name]'. This action cannot be undone."**
 3. Confirm the revocation.
 
-The key status changes to **Revoked** (red) and remains visible in the table. Revoked keys cannot authenticate any request. They appear in the audit trail, so you have a complete history of which keys existed and when they were deactivated.
+The key status changes to **Revoked** (red) and remains visible in the table. Revoked keys cannot authenticate any request. Because revoked and rotated keys stay in the table, you keep a history of which keys existed and when they were deactivated.
+
+You do not need to revoke a departing member's keys by hand: [removing the member](../account/managing-access.md) revokes them automatically.
 
 ---
 
@@ -126,11 +138,15 @@ API key management requires sufficient access rights in your organization. Conta
 **Key was lost before copying:**
 The full key value cannot be retrieved. Click **Rotate** on the key row to generate a new value. Update all integrations with the new key.
 
+**"Failed to rotate API key":**
+Only the member who created a key can rotate it. Ask that member to rotate it, or revoke the key and create a new one under your own account.
+
 **Integration returning authentication errors:**
 - Confirm the key status is **Active** (not Rotated or Revoked).
+- Confirm the member who created the key is still in the organization. Keys of removed members are refused.
 - Check that the key has not passed its expiry date.
 - Verify the integration is using the correct key value — compare the prefix shown in the table against the prefix of the key in use.
-- Confirm the key has the required scope for the operation it is attempting. A *Devices: Read*-only key will fail on write operations.
+- Confirm the key has the required **Read** scope for the operation it is attempting. The Public API is read-only, so a request that tries to create, change or delete something is refused whatever scopes the key has.
 
 **Revoked or rotated key still accepting requests:**
 Changes take effect immediately. If an integration appears to still be authenticating after revocation, confirm it is not using a different key or cached session.
@@ -145,3 +161,4 @@ Changes take effect immediately. If an integration appears to still be authentic
 - **Rotate on a schedule** — Treat rotation as routine maintenance rather than incident response. A quarterly rotation cycle is a reasonable baseline for production keys.
 - **Store in a secrets manager** — Never hardcode keys in source code, configuration files, or environment variables committed to version control. Use a secrets manager or vault and inject at runtime.
 - **One key per integration** — Separate keys mean you can revoke access for one system without disrupting any other. Shared keys multiply the impact of any single compromise.
+- **Create production keys under a long-term member** — A key stops working when the member who created it leaves the organization, so create keys for long-running integrations under an account that stays.

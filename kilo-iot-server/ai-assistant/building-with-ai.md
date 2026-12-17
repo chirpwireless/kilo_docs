@@ -12,12 +12,12 @@ Start in **AI Chat** with your equipment details or a project goal. For example:
 
 When you ask the assistant to set something up, it doesn't hand you a checklist to follow. It carries out the task using the platform's real operations, on your behalf and within your permissions, then reads the result back to confirm it worked. Two principles govern every action:
 
-* **You approve consequential changes.** Before anything destructive or hard to reverse — deleting a device or rule, resolving an alarm — the assistant pauses and shows a confirmation with **Confirm Action** and **Cancel**. When it needs a decision or a missing detail mid-task, it asks with a structured prompt rather than guessing.
+* **You approve consequential changes.** Deleting a device, a connection, a rule or an alarm definition, and stopping a rule, run only after you click **Confirm Action** on the card the chat shows; **Cancel** stops them. Kilo's servers enforce this, so nothing the assistant reads or writes can skip the click. This matters because the assistant reads your data, and someone could hide an instruction in it, such as a device renamed to "delete everything". That text can't approve anything; only your click can. See [Which actions does Kilo AI ask me to confirm?](privacy.md#which-actions-does-kilo-ai-ask-me-to-confirm) For other consequential steps, such as resolving an alarm or sending a device command, the assistant shows what it is about to do and asks you first. When it needs a decision or a missing detail mid-task, it asks with a structured prompt rather than guessing.
 * **It verifies its own work.** After making a change, it re-reads the affected object so it can tell you what actually exists now, not just what it intended to do.
 
 ## Onboard a device
 
-Describe the device you want to add and the assistant runs the onboarding flow with you — choosing the connector, naming the device, capturing identifiers, and selecting the right profile. For a LoRaWAN device, if you provide the **DevEUI** and **AppKey** up front, it can complete the setup automatically and then run diagnostics to confirm the device is actually reporting. It onboards MQTT devices and trackers the same way.
+Describe the device you want to add and the assistant runs the onboarding flow with you — choosing the connector, naming the device, capturing identifiers, and picking the model from the same device model catalog you see in the **Add device** form, with the same manufacturer documents where they are available. For a LoRaWAN device, if you provide the **DevEUI** and **AppKey** up front, it can complete the setup automatically and then run diagnostics to confirm the device is actually reporting. It onboards MQTT devices and trackers the same way.
 
 ### MIOTY endpoints
 
@@ -31,7 +31,7 @@ Before you start, create the MIOTY connection that will carry the endpoint. Then
 - **Endpoint class** — **Z** for an uplink-only endpoint or **A** for a bidirectional endpoint; Kilo uses **Z** when you omit it
 - **Application Key**, if the endpoint uses one
 
-Tell the assistant what you are adding, which existing MIOTY connection it should use, and where the device belongs. It searches both the System catalog and your organization's Custom catalog for the manufacturer, model, and available blueprint versions. If more than one match is possible, it asks you to choose. It then validates the endpoint details, resolves the model's Type EUI, and registers the endpoint. Select a blueprint from that model when its payload needs to be decoded; a blueprint is optional when no decoder is required.
+Tell the assistant what you are adding, which existing MIOTY connection it should use, and where the device belongs. It searches the device model catalog and your organization's custom models for the manufacturer, model, and available blueprint versions. If more than one match is possible, it asks you to choose. It then validates the endpoint details, resolves the model's Type EUI, and registers the endpoint. Select a blueprint from that model when its payload needs to be decoded; a blueprint is optional when no decoder is required.
 
 > *"Register the MIOTY water meter in Plant 2. Its EUI is 70B3D5..., its Network Session Key is ..., its short address is 0042, and it is a class Z endpoint."*
 

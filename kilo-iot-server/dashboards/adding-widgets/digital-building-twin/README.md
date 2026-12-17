@@ -8,7 +8,7 @@ The Digital Building Twin is a 3D model of a real facility — drawn, furnished,
 
 Instead of reading a temperature value in a table and mentally mapping it to "Cold Store 3, north rack," an operator looks at the model and sees the north rack glow red. Instead of scanning a list of parking sensors, a facility manager sees the lot with every occupied bay shaded and every free bay clear. The building twin is the layer that connects the sensor data you already collect to the physical space it describes.
 
-This is a complete building editor built into the platform — no separate modeling tool, no CAD license, no plugin. You draw the structure, place objects from a catalog of 64 ready-made 3D models, bind any of them to a sensor, and define the colors that turn raw readings into an at-a-glance operational view.
+This is a complete building editor built into the platform — no separate modeling tool, no CAD license, no plugin. You draw the structure, place objects from a catalog of 65 ready-made 3D models, bind any of them to a sensor, and define the colors that turn raw readings into an at-a-glance operational view.
 
 <figure><img src="../../../../.gitbook/assets/3d_Scene_Screen.jpg" alt="Digital Building Twin scene with parking bays color-coded by occupancy (A123 red, A124 green), dumpsters indicating fill state, and per-room sensor status markers"><figcaption></figcaption></figure>
 
@@ -19,6 +19,7 @@ This is a complete building editor built into the platform — no separate model
 * **A model traced from the real world** — sketch a building's outline directly on an aerial map. See [Tracing from the map](tracing-from-the-map.md).
 * **A furnished, equipped space** — place desks, racks, AC units, parking spots, vehicles, and more from the object catalog. See [Placing objects](placing-objects.md) and the [Object catalog](object-catalog.md).
 * **A live operational view** — bind sensors to objects and define conditional colors so the model reflects facility state as it changes. See [Binding sensors and colors](binding-sensors-and-colors.md).
+* **A building that moves with your data** — open doors and windows by a door contact or actuator reading, and move a robot, a cart or the Robot Vacuum along a path as its position changes. See [How do I open doors and windows by a sensor value?](binding-sensors-and-colors.md#how-do-i-open-doors-and-windows-by-a-sensor-value) and [How do I move an object along a path by a sensor value?](binding-sensors-and-colors.md#how-do-i-move-an-object-along-a-path-by-a-sensor-value).
 * **Pinned readings in 3D space** — drop labeled value markers at exact points in the model. See [Drop-pins and live values](drop-pins-and-live-values.md).
 * **A geographically anchored model** — tie the building and selected points to real GPS coordinates. See [GPS anchoring](gps-anchoring.md).
 

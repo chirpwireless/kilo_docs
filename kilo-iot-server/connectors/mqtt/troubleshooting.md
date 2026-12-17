@@ -63,6 +63,7 @@ Two causes are common:
 
 - **The device ID topic pattern does not match the publishing topic.** Verify the pattern by comparing it character for character to a topic from the publisher's logs. Common mistakes: leading slash, missing intermediate segments, mismatched case, mismatched plurality (`meter` vs `meters`).
 - **Device ID differs from the publisher’s identifier.** Compare the configured ID with the actual topic segment or payload field, including case and spaces. MQTT IDs preserve both. Keep the existing twin when replacing a bound identity: see [MQTT Devices](../../devices/mqtt-devices.md).
+- **The device is not registered yet.** A message from an identifier that no registered device has is not stored and does not create a device. It shows only on the connector's **Diagnostics** tab, under **Incoming**, as an unmatched topic with its **seen** count. Add the device with that Device ID first; its keys appear with the next message.
 
 To verify what the publisher is actually sending:
 
@@ -101,6 +102,23 @@ After at least one publish arrives post-save, the Logs tab populates and continu
 **Symptom:** An incoming key has a value, but its mapped measurement does not receive a fresh history entry.
 
 Check the template's Type against the actual value. For example, `"ON"`/`"OFF"` need String, not Boolean. Incompatible readings are rejected for that measurement; they are not stored as null values. Check device diagnostics for the reason. If changing a template, review the effect on measurement identity first; replacing a template is not the same as correcting the incoming key.
+
+The device's **Connection** event feed names the reason: **Value type does not match the mapping**, with one line per key such as `temperature: expected Float, received "ON"`, and an **Open Mapping** button that takes you to the row to fix. See [Device Diagnostics](../../devices/device-diagnostics.md#event-feed).
+
+## Why Was My MQTT Message Rejected?
+
+**Symptom:** The publisher sends, the broker accepts the message, but the device's **Connection** event feed shows a row with the outcome **Skipped** or a note that keys were dropped.
+
+Every message is checked against fixed limits before its values are stored. Open the device, go to **Connection**, scroll to **Event feed**, find the row and read its **Details**:
+
+| Event text | Cause | What to do |
+| --- | --- | --- |
+| **Message rejected: more than 500 values** | The message, counting every array element, holds more than 500 values. Nothing from it is stored. | Split the payload into several messages, for example one per subtopic or per group of tags. |
+| **Message rejected: nesting deeper than 32 levels** | The JSON nests more than 32 levels deep. Nothing from it is stored. | Flatten the structure on the gateway, or publish the inner objects separately. |
+| **N keys dropped: key longer than 256 bytes, invalid characters, value longer than 4096 bytes or a repeated key** | Some keys broke a per-key rule; the rest of the message was stored normally. | Shorten long tag names or values, remove invalid characters, and make sure two fields do not end up with the same key. |
+| **N keys not stored: device value limit reached** | The device's list of incoming keys is full of mapped keys. | See [payload decoding](../../devices/payload-decoding.md#when-the-fields-arent-what-you-expected). |
+
+A message whose topic has more than 32 segments or more than 1,024 bytes is refused without a device event. Diagnostics show at most about one event per second per connection, so when many messages break a limit you see a sample. For the full list of limits, see [Cloud MQTT limits](cloud-mqtt.md#message-and-device-limits). For connector-wide activity, open the connector from the Connectors list, select **Diagnostics** and read **Activity**.
 
 ## Why Do Two MQTT Devices Show Each Other's Values?
 

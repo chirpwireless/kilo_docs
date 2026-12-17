@@ -79,4 +79,23 @@ The username and Topic prefix remain stable across rotation. Only the password c
 
 Cloud MQTT connectors are unlimited per organization. Use multiple connectors to scope namespaces by site, vendor, or operational team — each connector has its own Topic prefix and credentials, and access can be managed independently per connector.
 
+### Message and device limits
+
+Every message is checked once against fixed limits before its values reach your devices. The limits keep one malformed or oversized integration from slowing down anyone else's data, and they are the same on every plan. A device on one Cloud MQTT connection also cannot publish into another connection's namespace (its own Topic prefix): the connection a message belongs to is decided by the credentials it was sent with, not by the topic it claims.
+
+| Limit | Value | What happens when it is exceeded |
+| --- | --- | --- |
+| Values in one message, array elements included | 500 | The message is skipped. The device's event feed shows **Message rejected: more than 500 values**. |
+| Nesting depth of a JSON message | 32 levels | The message is skipped: **Message rejected: nesting deeper than 32 levels**. |
+| Topic of an incoming message | 32 segments, 1,024 bytes | The message is refused without a device event. |
+| Key name | 256 bytes | That key is dropped; the other keys of the message are kept. The event feed reports **N keys dropped: key longer than 256 bytes, invalid characters, value longer than 4096 bytes or a repeated key**. |
+| Single value | 4,096 bytes | That value is dropped, reported the same way. |
+| Device ID | 128 bytes | The device cannot be saved: **Device ID is longer than 128 bytes**. |
+| MQTT settings of one device | 4 KB | The device cannot be saved: **Device settings exceed 4 KB**. |
+| MQTT settings of all devices on one connection | 1 MB | The device cannot be saved: **Devices on this connection exceed 1 MB of settings in total**. |
+| Telemetry topics per device | 32, each template up to 896 bytes | The device cannot be saved until you remove rows or shorten the template. |
+| Incoming keys remembered per device | 2,000 | The oldest unmapped key makes room; mapped keys are never removed. See [payload decoding](../../devices/payload-decoding.md). |
+
+The broker also limits how fast and how large each connected client may publish. A client that publishes faster than the limit is slowed down until it catches up, and a client that sends a packet over the size limit is disconnected. Diagnostics show at most about one event per second per connection, so a flood of bad messages appears as a sample rather than every message. To read rejections, see [Why was my MQTT message rejected?](troubleshooting.md#why-was-my-mqtt-message-rejected).
+
 For the device-level setup, follow [MQTT Devices](../../devices/mqtt-devices.md). It covers the physical identifier, connection fields, measurement mapping and checking retained history.

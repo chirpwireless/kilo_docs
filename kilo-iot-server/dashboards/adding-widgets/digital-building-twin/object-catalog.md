@@ -1,10 +1,10 @@
 ---
-description: Browse the Digital Building Twin catalog of 64 scaled 3D objects, from furniture and appliances to outdoor items.
+description: Browse the Digital Building Twin catalog of 65 scaled 3D objects, from furniture and appliances to outdoor items.
 ---
 
 # What Objects Are in the Digital Building Twin Catalog?
 
-The editor includes a built-in catalog of 64 ready-made 3D objects, organized into five categories. This page is the reference inventory — what's in each category and how to think about using it. For the mechanics of dropping objects into a model, see [Placing objects](placing-objects.md).
+The editor includes a built-in catalog of 65 ready-made 3D objects, organized into five categories. This page is the reference inventory — what's in each category and how to think about using it. For the mechanics of dropping objects into a model, see [Placing objects](placing-objects.md).
 
 Every object is a measured, properly-scaled 3D model, so a desk is desk-sized and a parking spot is the size of a real bay. That accuracy matters: a model built from correctly-scaled objects reads true, and an operator trusts what they see.
 
@@ -34,9 +34,9 @@ Toilet, Bathtub, Sink, Faucet, Vessel Sink, Vessel Sink with Faucet.
 
 Equipment and building services — often the objects you most want to monitor:
 
-Ceiling Lamp, Floor Lamp, Table Lamp, TV, Computer, Washer, AC Unit, Smoke Detector, Water Boiler, Gas Water Heater, Water Pump, Water Pump (Heavy Duty), Water Pump Station, Water Softener Cylinder, Water Softener Tank.
+Ceiling Lamp, Floor Lamp, Table Lamp, TV, Computer, Washer, AC Unit, Smoke Detector, Water Boiler, Gas Water Heater, Water Pump, Water Pump (Heavy Duty), Water Pump Station, Water Softener Cylinder, Water Softener Tank, Robot Vacuum.
 
-This category carries the building-services objects that map directly to operational monitoring: **AC Unit** for climate zones, **Smoke Detector** for fire-safety coverage, **Water Boiler** and **Gas Water Heater** for plant rooms, and the **Water Pump** and **Water Softener** objects for water-treatment installations. Bind a sensor to one of these and the equipment itself shows fault or status color in the model.
+This category carries the building-services objects that map directly to operational monitoring: **AC Unit** for climate zones, **Smoke Detector** for fire-safety coverage, **Water Boiler** and **Gas Water Heater** for plant rooms, and the **Water Pump** and **Water Softener** objects for water-treatment installations. Bind a sensor to one of these and the equipment itself shows fault or status color in the model. **Robot Vacuum** is a free-standing object you can move along a path by its position reading, so the model shows where the robot is right now — see [How do I move an object along a path by a sensor value?](binding-sensors-and-colors.md#how-do-i-move-an-object-along-a-path-by-a-sensor-value).
 
 ## Which outdoor objects are in the catalog?
 

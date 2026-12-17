@@ -76,3 +76,4 @@ A floating stack of floor buttons sits to one side. It lists every floor (labele
 * [Drawing your building](drawing-your-building.md) — Walls, doors, windows, and fences
 * [Floors and levels](floors-and-levels.md) — Multi-floor models and the 2D/3D toggle
 * [Placing objects](placing-objects.md) — The object catalog and placement
+* [Binding sensors and colors](binding-sensors-and-colors.md) — Color objects, open doors and move objects by sensor values

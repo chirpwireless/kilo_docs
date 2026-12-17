@@ -4,7 +4,7 @@ description: Kilo IoT Server API overview — REST and gRPC access, scoped keys,
 
 # How Do I Use the Kilo IoT Platform API and MCP?
 
-Kilo's **API** lets your existing applications work with the deployment: read device information, use sensor history in reports, and call the operations exposed by the platform. You can connect business software and custom tools without reproducing the browser workflow.
+Kilo's **API** lets your existing applications read from the deployment: device information, sensor history for reports, connections, dashboards, rules, members and the audit trail. The Public API is read-only, so you can connect business software and custom tools without giving them the power to change anything. To change your deployment from an AI client, use [MCP](mcp-server.md), the open standard that lets AI apps such as Claude or ChatGPT work with your Kilo account.
 
 An **API**, or application programming interface, is the contract your software uses to make those requests. Start with the [Public REST API](public-rest-api.md), which uses HTTP requests and structured responses. The [API reference](https://api.kiloiot.io/) lists the operations and the permission **scopes** each requires. Create an [API key](../settings/api-keys.md), an integration credential, and send it with the matching organization header, choosing only the scopes the integration needs. For conversational setup from an external AI client, use [MCP](mcp-server.md).
 

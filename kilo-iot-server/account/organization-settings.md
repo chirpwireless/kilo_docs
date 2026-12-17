@@ -1,10 +1,10 @@
 ---
-description: "Owner-only Kilo IoT organization settings: rename the organization, transfer ownership, and edit billing details."
+description: "Owner-only Kilo IoT organization settings: rename the organization, set the organization type, transfer ownership, and edit billing details."
 ---
 
 # Organization Settings
 
-Organization settings is where you rename your organization, transfer ownership to another member, and — if your organization is billed by invoice — keep the company details that appear on those invoices. Only the organization owner can open it.
+Organization settings is where you rename your organization, tell Kilo what kind of organization it is, transfer ownership to another member, and — if your organization is billed by invoice — keep the company details that appear on those invoices. Only the organization owner can open it.
 
 ## Where to Find It
 
@@ -24,6 +24,20 @@ If you do not see **Organization settings** in either place, you are not the own
 3. Click **Save changes**.
 
 The new name takes effect immediately and is reflected everywhere the organization name appears — in the user menu, in page headers, and in the audit trail.
+
+## How Do I Set the Organization Type?
+
+The organization type tells Kilo what your organization works with, for example the industry you operate in. Kilo AI, the built-in AI assistant, reads it when you ask it to suggest a solution, a scenario or sensors for your organization, so its suggestions fit your business without you explaining it in every chat. See [Does the assistant know what my organization does?](../ai-assistant/data-sources.md#does-the-assistant-know-what-my-organization-does)
+
+1. Open Organization settings.
+2. Find the section **What do you have?**.
+3. In **Industry**, choose the option that best describes your organization. **Not set** leaves the type empty.
+4. Optionally, narrow it down in **Type within the industry (optional)**. Choose **Industry only** if no narrower option fits.
+5. Click **Save**. A **Saved** confirmation appears.
+
+The section notes: "Members of the organization see this setting. Changing it keeps your installed solutions and data." Only the organization owner can change the type. Changing it later does not remove or alter anything you have already installed or recorded.
+
+<figure><img src="../../.gitbook/assets/kilo-organization-type-field.jpg" alt="Kilo Organization settings with the What do you have? section, the Industry dropdown open and the Type within the industry (optional) field below it"><figcaption><p>Tell Kilo what your organization works with so Kilo AI can tailor its suggestions.</p></figcaption></figure>
 
 ## Billing Details
 
@@ -64,4 +78,3 @@ Once the new owner accepts the transfer (see [Accepting Invitations](accepting-i
 - **Only one active transfer invitation at a time.** If a transfer invitation is already pending, you cannot create another until it expires or is accepted.
 - **No co-ownership.** There is always exactly one owner.
 - **24-hour expiration.** If the new owner does not accept within 24 hours, the invitation expires and you remain the owner.
-

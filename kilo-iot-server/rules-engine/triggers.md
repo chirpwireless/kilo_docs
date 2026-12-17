@@ -33,11 +33,11 @@ A rule can also start directly from a sensor. In its Start Event, choose:
 | **Sensor reading** | You want incoming readings from one sensor to start the rule, with comparisons and decisions inside that rule. No saved trigger is needed. |
 | **Trigger condition** | You want a saved trigger to check the condition and timing first, for one or several devices. |
 
-Selecting a device and sensor under **Sensor reading** does not create a trigger. A rule uses one start source at a time. With either source, the rule must be running, and its schedule and execution-rate limits still apply.
+Selecting a device and sensor under **Sensor reading** does not create a trigger. A rule uses one start source at a time. With either source, the rule must be running, and its active hours and execution-rate limits still apply.
 
 ## What Do I Need Before Creating a Trigger?
 
-- Select the organization containing your devices. You need Rules Engine write access to create or edit a trigger.
+- Select the organization containing your devices. You need Rules Engine write access to create or edit a trigger. Members with view-only access see the **Add trigger** button, and the **Create trigger** button on an empty Triggers tab, grayed out with a hint explaining why; the same applies to **Create Rule** on an empty Rules tab, which is also disabled when your plan's rule limit is reached.
 - Check that the required readings are arriving and mapped. A **normalized key** is the common name Kilo uses for a reading, such as temperature, so the same condition can work across different devices. See [Metrics](../devices/metric-templates.md).
 - Use the reading's actual type, unit, and values. A door might report text such as `open`, a Boolean value, or a number, depending on its mapping.
 - If two sensors on one device answer the same key, resolve the ambiguity on that device's **Mapping** tab. The trigger form links to that tab; it does not offer a selector for choosing between those sensors.
@@ -49,7 +49,7 @@ You do not need an existing rule or alarm definition to save the trigger. Set up
 This example watches a temperature reading above an illustrative limit of **8°C for ten minutes**. Use the unit and operating limit appropriate to your own equipment.
 
 1. Open **Rules Engine → Triggers** and click **Add trigger**.
-2. Enter a **Name**, such as `Cold room too warm`.
+2. Enter a **Name**, such as `Cold room too warm`. A name made only of spaces is not accepted, and **Create trigger** stays disabled until you enter a real name.
 3. Under **What should start the rule?**, click **Add normalized key** and choose the temperature key used by your device.
 4. Under **Is**, choose **is greater than**. Enter `8` under **Value** if the reading is in degrees Celsius and that is your chosen limit.
 5. Under **When should it start?**, choose **Only if it lasts**, enter `10`, and select **minutes**. Choose **Immediately** instead when no wait is needed.
@@ -58,7 +58,7 @@ This example watches a temperature reading above an illustrative limit of **8°C
 8. Review **How this trigger will run**. **Evaluated device** names the device being watched; **Uses** lists its input readings, including any shared readings. Resolve any reported problem before saving.
 9. Click **Create trigger**.
 
-The form closes and returns to the **Triggers** list. Your trigger is saved and can monitor incoming data. It has not created a rule. Continue below to configure the response.
+The form closes and returns to the **Triggers** list, which shows every trigger in your organization. The **Kind** column shows **Condition** for a trigger that watches device readings, like this one. Your trigger is saved and can monitor incoming data. It has not created a rule. Continue below to configure the response.
 
 <figure><img src="../../.gitbook/assets/trigger-time-window.jpg" alt="Kilo trigger form comparing temperature with 8 and waiting ten minutes"><figcaption>The condition and timing are configured together. Devices are selected further down the form.</figcaption></figure>
 
@@ -102,9 +102,20 @@ On **Rules Engine → Triggers**, click **Edit**, change the settings, and click
 
 When removing a watched device, review any active alarm for that device. Removing it stops that trigger from watching it and requests clearing of its associated active trigger alarm.
 
-To delete the trigger, click its trash icon and confirm **Delete**. Monitoring stops, pending waits end, and connected rules stop receiving its signals. The rules remain saved. Trigger deletion cannot be undone through the rules' **Trash** tab, and it does not reverse commands already sent.
+### How Do I Delete a Trigger That a Rule Still Uses?
 
-Clearing an active trigger, removing a watched device, or deleting the trigger can request resolution of associated alarms through connected rules that are still running. If a rule was stopped first, check **Alarm → Inbox** and resolve remaining incidents after confirming the situation.
+A trigger selected in a running rule cannot be deleted, so a rule never loses its start source while it is live. To delete such a trigger:
+
+1. On **Rules Engine → Triggers**, click the trigger's trash icon.
+2. If a running rule uses it, the dialog **Can't delete "‹trigger name›"** opens: "It is selected in these running rules. Stop these rules or pick another trigger in them first." It lists those rules. Click **OK**.
+3. Open each listed rule and either stop it or select a different trigger in its Start Event, then save, build and deploy the change.
+4. Return to **Triggers**, click the trash icon again and confirm **Delete**.
+
+If the check itself fails, Kilo shows **Couldn't check the rules that use this trigger. Try again** and does not delete anything.
+
+Once deleted, monitoring stops, pending waits end, and connected rules stop receiving its signals. The rules remain saved. Trigger deletion cannot be undone through the rules' **Trash** tab, and it does not reverse commands already sent.
+
+Deleting a trigger does not close the alarms it caused. Before you delete one, stop the rules that use it, check **Alarm → Inbox**, and resolve any remaining incidents yourself after confirming the situation. Clearing an active trigger or removing a watched device can still request resolution of associated alarms through connected rules that are running.
 
 ## Why Is My Trigger Not Working?
 
@@ -114,8 +125,11 @@ Clearing an active trigger, removing a watched device, or deleting the trigger c
 | The preview reports a missing or ambiguous input | Every key needs an input. For shared readings, use one provider per shared key or supply that key on every watched device. Review [device selection](triggers/multiple-devices.md). |
 | A warning appears beside a saved trigger | Its telemetry mapping has changed. Review the device's mapping, then edit the trigger and check its readings, devices, and preview before saving. |
 | Saving is disabled | Complete the name, values, duration, and device selection. If the form says the condition cannot be displayed, it cannot safely edit that trigger. |
-| A trigger is missing from the list or Start Event selector | Both currently load only the first page. A notice reads **Showing the first N triggers — a trigger further down the list cannot be picked yet.** in the selector, and **Showing the first N triggers.** on the Triggers tab, when more triggers exist; the selector cannot choose a trigger beyond that page. |
-| The trigger is saved but nothing happens | Connect it to a deployed, running rule. Check incoming readings, the qualifying duration, the rule's schedule, and execution history. Saving a trigger alone sets up no response. |
+| A trigger is missing from the list or Start Event selector | Both show every trigger in the selected organization. Check that you are in the right organization, then type part of the name in the selector. If the Triggers tab shows **Failed to load the triggers. Reload the page to try again.**, reload the page. |
+| Saving says **A device or sensor in this trigger is not available. Check the devices of the trigger** | A watched device was deleted, or a sensor it relied on is no longer available. Remove or replace that device under **Devices**, check its mapping, and save again. |
+| **Delete** says the trigger is selected in running rules | Stop those rules or select another trigger in their Start Event first. See [How Do I Delete a Trigger That a Rule Still Uses?](#how-do-i-delete-a-trigger-that-a-rule-still-uses) |
+| **Add trigger** or **Create trigger** is grayed out | You have view-only access to Rules Engine. Ask an organization owner or administrator for write access. |
+| The trigger is saved but nothing happens | Connect it to a deployed, running rule. Check incoming readings, the qualifying duration, the rule's **Active hours**, and execution history. Saving a trigger alone sets up no response. |
 | The response happens again | Active triggers can signal again on further readings. Account for repeated execution when configuring commands; alarm notification intervals are separate. |
 
 ## What Data Does a Trigger-Started Rule Receive?
@@ -132,6 +146,6 @@ Kilo does not add that name automatically. A trigger-started rule receives devic
 
 ## Where Can I Learn More About Triggers?
 
-- [Trigger Timing](triggers/trigger-timing.md) — waits, clearing, repeated responses, and schedules
+- [Trigger Timing](triggers/trigger-timing.md) — waits, clearing, repeated responses, and active hours
 - [One Trigger for Multiple Devices](triggers/multiple-devices.md) — device selection and shared readings
 - [Creating Rules](creating-rules.md) — design and save the response

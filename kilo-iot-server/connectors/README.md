@@ -15,7 +15,7 @@ Kilo IoT Server supports the following connector types:
 | Type | Protocol | Status | What it connects |
 |------|----------|--------|------------------|
 | **LNS** | LoRaWAN | GA | The server's built-in LoRaWAN Network Server. Manages LoRaWAN device communication automatically. |
-| **Tracker** | OBD2 / CAN bus / GPS | GA | Vehicle trackers — OBD2, CAN bus, and standalone GPS vehicle tracking devices. Includes preconfigured templates for over 2,000 vehicle tracker models. |
+| **Tracker** | OBD2 / CAN bus / GPS | GA | Vehicle trackers — OBD2, CAN bus, and standalone GPS vehicle tracking devices. Pick from nearly 1,500 vehicle tracker models in Kilo's device model catalog. |
 | **MQTT** | MQTT | GA | Direct MQTT device connections. Two variants: **External MQTT** connects to your own broker (up to 10 per organization); **Cloud MQTT** uses a platform-provisioned broker with dedicated credentials per connector (unlimited). |
 | **Mioty** | MIOTY | GA | The MIOTY service center binding for your organization. Provisions a BSSCI address that your MIOTY base stations connect to, and unlocks the MIOTY endpoint fields on the device form. |
 | **Emulator** | — (generated data) | GA | Devices that generate their own telemetry, so you can build and test a deployment before any hardware arrives — then swap the device to a real connector when it does. |

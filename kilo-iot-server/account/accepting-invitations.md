@@ -39,4 +39,4 @@ Ownership transfer invitations are valid for **24 hours**. This shorter window r
 
 For both invitation types, the system creates access policies based on the permissions granted. One rule always applies: even if the invitation assigned write access to the audit trail, it is automatically downgraded to read. The audit trail is read-only for everyone, including the owner.
 
-An **"Invite accepted"** event is recorded in the [Audit Trail](../reports/audit-trail.md), capturing who accepted and when.
+The acceptance is recorded in the [Audit Trail](../reports/audit-trail.md), capturing who accepted and when.

@@ -54,12 +54,24 @@ See [From a trigger to a running rule](triggers.md#how-do-i-connect-a-trigger-to
 
 ### "My trigger is missing from the Start Event"
 
-The **Trigger condition** field appears only after you change the Start Event's **Start source** from **Sensor reading** to **Trigger condition**. It lists saved triggers for the current organization and currently loads only the first page of results.
+The **Trigger condition** field appears only after you change the Start Event's **Start source** from **Sensor reading** to **Trigger condition**. It lists every saved trigger in the current organization.
 
 **What to do:**
 - Confirm that the trigger was created in the same organization as the rule.
 - Confirm that **Trigger condition** is selected as the Start source.
-- If the trigger exists but is beyond the first page, it cannot yet be selected from this field.
+- Type part of the trigger's name in the field to find it in a long list.
+
+### "Saving or deploying says a sensor isn't available"
+
+A rule can only use sensors, devices, alarm definitions and triggers of the organization it belongs to. When you save, build or deploy, Kilo checks every object the rule refers to and refuses the step if one of them is not available. This keeps a rule from reading or acting on another organization's devices, even if someone types in an ID from outside.
+
+| Message | Cause | What to do |
+|---|---|---|
+| **This sensor isn't available in your organization** | The rule refers to a sensor, device, alarm definition or trigger that belongs to another organization, or that was deleted | Open the node named in the message and select a sensor, device, alarm definition or trigger from your own organization. |
+| **Choose a sensor from the list** | A sensor was entered as text or a formula instead of being picked | Open the node and pick the sensor from the dropdown list. |
+| **The rule uses too many sensors or alarms** | One rule can refer to at most 100 sensors, 50 alarm definitions and 50 triggers | Split the logic into several rules, or use one [trigger for multiple devices](triggers/multiple-devices.md) instead of listing each sensor. |
+
+If a save is refused for another reason, for example because an alarm definition the rule uses was deleted, the editor shows an error naming the reason. Fix the node it names and save again.
 
 ### "The rule is locked and I cannot edit it"
 
@@ -179,7 +191,7 @@ A debug session lasts 30 minutes, measured from when it started. Stepping throug
 
 Each subscription plan includes a maximum number of active automation rules. These limits affect several operations:
 
-- **Creating rules:** The **Add Rule** button on the Rules tab is disabled when your organization reaches its rule limit. A message explains that the limit has been reached.
+- **Creating rules:** The **Add Rule** button on the Rules tab, and the **Create Rule** button on an empty Rules tab, are disabled when your organization reaches its rule limit. A message explains that the limit has been reached. Members with view-only access to Rules Engine see the same buttons disabled, with a hint that they lack the permission.
 
 <figure><img src="../../.gitbook/assets/rules-limit-reached.jpg" alt="The Rules tab showing the Rule limit reached banner above the rules list, with Add Rule disabled"><figcaption></figcaption></figure>
 - **Restoring from trash:** Restoring a deleted rule counts as adding an active rule. If you are at the limit, the restore will not proceed.

@@ -100,10 +100,12 @@ The device profile is created and the form switches to edit mode, with the **Dev
 <figure><img src="../../.gitbook/assets/device-connector-type-list.jpg" alt="The Connection tab of a device with the connector type dropdown open, listing the organization's connectors by name and type"><figcaption></figcaption></figure>
 
 8. Under **"Use device profile templates"**, check the box if your device brand and model are in the catalog:
-   - Select the **Brand** (e.g., Dragino, Milesight, Browan).
-   - Select the **Model** — the list filters based on brand.
-   - The **Profile** (band and device class) populates automatically from the template.
-9. If your device is not in the catalog, leave the checkbox unchecked and enter credentials manually:
+   - Type in **Brand** to search for the manufacturer (e.g., Dragino, Milesight, Browan).
+   - Type in **Model** to search that brand's models and pick yours.
+   - The pick fills the **Brand** and **Model** fields and copies the model's codec into **Code functions**. The **Band** list narrows to the bands this model supports, and a **Manufacturer documents** panel names the vendor and model.
+   - Choose **Class A** or **Class C** to match how the sensor is configured.
+   If your device is not in the catalog, leave the checkbox unchecked and enter **Brand**, **Model**, **Band** and **Code functions** manually.
+9. Enter the device credentials:
     - **Device EUI** — 16 hexadecimal characters, typically printed on the device.
     - **AppKey** — 32 hexadecimal characters, provided with the device.
 10. Optionally, click the **Mapping** tab to select sensor templates that define what parameters the device reports.

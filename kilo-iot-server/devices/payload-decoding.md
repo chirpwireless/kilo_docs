@@ -56,6 +56,8 @@ The connector-key view shows incoming values. Before saving measurement history,
 
 A value incompatible with its mapped type is not stored for that measurement. Other valid fields can still be processed. Check the **Connection** event feed for type-mismatch or truncation details, and compare incoming values with **Logs**, which shows stored readings.
 
+**Several readings in the same second are all kept.** Each reading is stored with a time precise to the microsecond, so when a gateway (a box that forwards readings from many machines) sends a burst — for example, replaying its buffer after a lost connection — every value of a sensor is stored in history instead of being collapsed to one per second.
+
 For a relay reporting `ON` and `OFF`, use a String metric or change the decoder to return a Boolean. Set rule conditions and [command verification](commands/verification.md#expected-value) to match the stored measurement type. Unit labels do not convert or rescale values.
 
 ## How keys are built from a JSON message {#how-keys-are-built-from-a-json-message}
@@ -81,6 +83,8 @@ For LoRaWAN, save the codec and inspect the next message. For MQTT, save the ext
 **The keys are not the ones you expected.** The decoder is producing different field names than the sensors on the device are looking for — a common result of a codec written for a different firmware or hardware revision. Compare the names in the connector keys table against your mappings, and either update the mappings or replace the codec.
 
 **Nothing is decoded at all.** Check that the device is transmitting, then check the codec itself. [Device Diagnostics](device-diagnostics.md) shows how many keys were decoded from the most recent messages.
+
+**A new key does not appear in the Device data key list.** The list of incoming keys a device offers for mapping holds up to 2,000 keys and 512 KiB of key data per device, with key names up to 256 bytes. This is the same for every plan and every connector type: MQTT, LoRaWAN codec output and tracker attributes. When the list is full, a new key replaces the **unmapped** key whose value is the oldest, so keys left over from an old codec age out by themselves after you fix it. **Mapped keys are never replaced.** If mapped keys alone fill the list, the new key is not added, and the **Connection** event feed shows *N keys not stored: device value limit reached*. Readings of keys you already mapped keep flowing into history either way. To make room, remove mappings you no longer need, or reduce the fields the device sends.
 
 ## A new probe can use different field names
 

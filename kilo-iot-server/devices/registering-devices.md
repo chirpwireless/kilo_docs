@@ -50,7 +50,7 @@ This tab binds the Digital Twin to the device that feeds it through a connector.
 
 #### For LoRaWAN devices (LNS connector)
 
-Select the LNS connection and configure the sensor's Device EUI, AppKey, profile, codec and reporting interval. Follow [LoRaWAN Devices](lorawan-devices.md) for the complete field reference and commissioning procedure.
+Select the LNS connection and configure the sensor's Device EUI, AppKey, profile, codec and reporting interval. Brands and models come from Kilo's shared device model catalog: tick **Use device profile templates**, type in **Brand** and **Model** to search, and the pick fills the band and codec for you. Follow [LoRaWAN Devices](lorawan-devices.md) for the complete field reference and commissioning procedure.
 
 #### Add to Vault
 
@@ -58,7 +58,7 @@ Store the device's EUI/key pair separately in [Key Vault](../reports/key-vault.m
 
 #### Code functions (codec)
 
-The LoRaWAN codec translates binary uplinks into named fields. Templates can supply it; a custom profile needs a compatible codec. See [Templates and manual profiles](lorawan-devices.md#templates-and-manual-profiles).
+The LoRaWAN codec translates binary uplinks into named fields. Picking a catalog model copies that model's codec into **Code functions** once, at the moment you pick it; saving the device later never replaces it with a newer catalog version. A manually entered profile needs a compatible codec. See [Templates and manual profiles](lorawan-devices.md#templates-and-manual-profiles).
 
 #### Data sending interval
 
@@ -68,8 +68,10 @@ Tell the platform the reporting schedule configured on physical hardware. The in
 
 1. **Connector type** — Select the Tracker connector from the dropdown.
 2. **Unique ID** — Enter the tracker's unique device identifier.
-3. **Device model** — Search and select from the tracker model library. Start typing to filter the list.
+3. **Device model** — Type part of the model name to search Kilo's device model catalog. Every word you type must appear in the model name, in any order, and exact matches are listed first; the first 50 matches are shown. Pick your model. The **Manufacturer documents** panel appears under it, with links to the manufacturer's documents when they are available for that model.
 4. **Url for GPS tracker** — After selecting a model, a panel appears showing the endpoint URL. Click the copy button to copy it, then configure your tracker to send data to this URL.
+
+If your tracker model is not in the catalog, there is no manual entry for trackers; ask [Kilo support](../help/get-help.md) or Kilo AI which listed model uses the same protocol.
 
 #### For MQTT devices (Cloud or External MQTT)
 

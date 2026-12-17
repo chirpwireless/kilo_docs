@@ -29,7 +29,18 @@ The read-only **Resolved preview** includes the Cloud prefix when applicable and
 | Locked prefix | Cloud MQTT's connection prefix; it cannot be edited or removed here. |
 | **Resolved preview** | Shows the resulting topic using the entered identifier. A value placeholder in telemetry patterns is displayed as `value`, not as a real reading. |
 
-Use `{{deviceId}}` as the identifier placeholder when reading a serialized pattern in these examples. It is not a literal device name. Topic templates are case-sensitive; matching requires the expected segments and positions. Each segment of a topic pattern is plain text, `+` (any single segment), `{{deviceId}}` or `{{value}}`. Telemetry templates reject `#`. A placeholder can appear once per pattern. A segment that mixes text with a placeholder or a wildcard, such as `a{{deviceId}}` or `a+b`, is rejected when you save the device.
+Use `{{deviceId}}` as the identifier placeholder when reading a serialized pattern in these examples. It is not a literal device name. Topic templates are case-sensitive; matching requires the expected segments and positions. Each segment of a topic pattern is plain text, `+` (any single segment), `{{deviceId}}` or `{{value}}`. A placeholder can appear once per pattern. A segment that mixes text with a placeholder or a wildcard, such as `a{{deviceId}}` or `a+b`, is rejected when you save the device. The builder doesn't offer `+` or `#`: a pattern typed with them shows one of these messages:
+
+| Message | What to do |
+| --- | --- |
+| **Remove "#": the device receives all subtopics without it.** | Delete the `#` segment. The device already reads every subtopic below its topic; see [subtopics](#subtopics). |
+| **"+" can only be a whole segment.** | Make `+` its own segment, or replace it with text or the Device ID segment. |
+
+Patterns saved earlier with `+` keep working.
+
+Under the builder, the form reminds you how subtopics work: *The device also receives messages from all its subtopics: a message to <device topic>/battery/level gives the key battery.level.* Next to it, **How to configure a gateway** opens [MQTT Edge Gateways](../../gateways/mqtt-edge-gateways/README.md), the guide for gateways, the boxes that collect readings from several machines or devices and forward them over MQTT, often many values at once.
+
+<figure><img src="../../../.gitbook/assets/kilo-mqtt-subtopic-hint-gateway-button.jpg" alt="Kilo device Connection tab with the MQTT Topic for device ID builder, the subtopic caption below it and the How to configure a gateway button"><figcaption><p>The subtopic reminder and the gateway guide button under the topic builder.</p></figcaption></figure>
 
 ## What happens to messages sent to a subtopic of the device topic? {#subtopics}
 

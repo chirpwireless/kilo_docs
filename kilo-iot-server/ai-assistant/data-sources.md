@@ -12,6 +12,12 @@ That context matters when you ask for an outcome rather than a sequence of click
 
 The assistant reads configuration and performs changes through the operations available to your account in the current organization. It can create and update resources such as rules, alarm definitions, dashboards, and devices; see [Building With the Assistant](building-with-ai.md) for the setup workflows.
 
+## Does the assistant know what my organization does?
+
+Yes, once the owner sets the organization type. When you ask Kilo AI to suggest a solution, a scenario or sensors for your organization, or ask "What can I automate?", it reads the **organization type** from [Organization settings](../account/organization-settings.md#how-do-i-set-the-organization-type) and tailors its answer. Requests about your existing setup, such as "Show my devices", run straight away without any question.
+
+If the type is not set, the assistant asks you once per conversation what your organization works with and offers a list of industries plus an "other" choice. If you are allowed to change organization settings, your answer is saved to Organization settings for everyone; otherwise it is used only in that conversation, and the assistant tells you that the owner can set it.
+
 ## Live device data
 
 Check the reading time when interpreting a result: a quiet device may only have an older value, and stored history depends on your retention window.

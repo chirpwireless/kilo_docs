@@ -8,23 +8,33 @@ A solution is a complete answer to one problem. Before you install anything, Kil
 
 ## How do I open the Solutions tab?
 
+You usually don't have to open it: when you sign in, Kilo starts on the Solutions tab. To come back to it from anywhere:
+
 1. In the left sidebar, select **Applications**.
-2. Under the page title **Applications and solutions**, select the **Solutions** tab (it is the first tab).
+2. The page **Applications and solutions** opens on the **Solutions** tab, the first of its two tabs, **Solutions** and **My applications**.
 
-The tab opens with a heading, **Solutions**, and an introduction: ready-made solutions from Kilo, each with emulator devices, rules, alarms, and a ready-made dashboard. The emulator devices send sample readings, so the dashboard is live the moment you install, with no hardware required. Installed solutions land in **Applications**, where you swap the emulator devices for real ones (LoRaWAN, MIOTY, MQTT, or Traccar) to go live.
+The tab opens with a heading, **Solutions**, and a short introduction:
 
-<figure><img src="../../.gitbook/assets/kilo-solutions-catalog.jpg" alt="The Solutions tab with six solution cards: Fire &amp; Gas Safety, Smart Building, Cold Chain, Water &amp; Leak, Energy monitoring, and Asset tracking, each with a photo, counters, and a Preview button"><figcaption><p>Example solution cards on the Solutions tab.</p></figcaption></figure>
+> Solutions are ready-made templates we've prepared for you. They make it easy to get started, show you what the platform can do, and keep the installation simple. Each one solves a specific problem, such as water leaks, parking or energy use.
+>
+> You don't have to learn the platform first. Pick a solution, click install, and everything is set up for you: dashboards, rules, alerts and sample devices with live data.
+>
+> When you're ready to go live, just buy the real devices and ask our AI to swap the sample ones for yours. Because most of the sensors are wireless, no remodeling or wiring is needed, and practically anybody can install them on the property to fix a particular problem. That's it, your solution is up and running.
+
+The sample devices are emulator devices: they send sample readings, so the dashboard is live the moment you install, with no hardware required. Installed solutions land on the **My applications** tab, where you swap the emulator devices for real ones (LoRaWAN, MIOTY, MQTT, or Traccar) to go live.
+
+<figure><img src="../../.gitbook/assets/kilo-solutions-catalog.jpg" alt="The Solutions tab with the introduction text and the Building Monitoring solution card, with its description, counters and a Preview button"><figcaption><p>Example solution cards on the Solutions tab.</p></figcaption></figure>
 
 ## What is on a solution card?
 
 Every card has the same parts, so you can compare solutions at a glance:
 
 * **Photo.** The picture chosen for the solution.
-* **Name and description.** The name is the problem or setting the solution addresses. The description is a one-line summary of the use case.
+* **Name and description.** The name is the problem or setting the solution addresses. The description is a one-line summary of the use case. Web addresses in a description that start with `http://` or `https://` are clickable and open in a new tab, here, in the preview, on the install screen and on your installed application.
 * **Four counters.** **Virtual devices**, **rules**, **widgets**, and **alarms**. They tell you how big the install will be before you open anything. (The card calls them virtual devices; this guide calls them emulator devices.)
 * **Preview.** The button at the bottom of the card. It opens the solution without installing anything.
 
-If no solutions are available yet, the tab says **Your provider has not published any solutions yet**. If the catalog cannot be loaded, you see **Couldn't load the solution catalog**.
+If no solutions are available yet, the tab says **No solutions have been published yet**. If the catalog cannot be loaded, you see **Couldn't load the solution catalog**.
 
 ## How do I preview a solution?
 
