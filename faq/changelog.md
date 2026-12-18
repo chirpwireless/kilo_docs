@@ -10,27 +10,28 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.12.0.jpg" alt="Kilo IoT Server 3.12.0 release banner"><figcaption></figcaption></figure>
 
-Release 3.12.0 brings a full Audit Trail, a whole bunch of security fixes, Kilo Hub for your site, one catalog of device models, better support for MQTT gateways, and 3D buildings that move with your live data.
+Release 3.12.0 is about trust, and we are proud of this one. Security matters more today than ever, so we strengthened it across the entire platform. A full **Audit Trail** now shows who did what, and you decide when your data is deleted. And there is plenty to get excited about: **Kilo Hub** connects everything at your site, gateways just work, and your 3D buildings now move with your live data!
 
 ***
 
 #### What's in This Release
 
-* **Audit Trail** — See who did what across your organization, with the value before and after. Entries are kept for 12 months, and nobody can edit or delete them.
-* **A whole bunch of security fixes** — We shipped a whole bunch of security fixes with this release, across the entire platform.
-* **Connect Claude, ChatGPT, Grok and Cursor** — Grok and Cursor can now sign in to Kilo, ChatGPT gets its own address, and every AI app asks for your permission before it connects.
-* **Kilo Hub** — A free app that runs the cameras, Zigbee devices and LoRaWAN gateway at your site, on a Raspberry Pi or a regular PC.
-* **One catalog of device models** — Search for your sensor's brand and model, and the right settings come with it.
-* **Gateways that just work over MQTT** — Every value an industrial gateway sends now becomes its own reading on the device.
-* **3D buildings that move** — Doors open and robots travel in your Digital Building Twin as your sensor data changes.
-* **Solutions first** — Kilo now opens on ready-made solutions and checks your plan before you install one.
-* **Reliability and interface improvements** — Kilo AI knows today's date, search is better, invitation links work, and more.
+* **Audit Trail** — The whole story, always on record. See who did what across your organization, with the value before and after. Entries are kept for 12 months, and nobody can edit or delete them.
+* **Stronger security across the platform** — Your devices, your data and your buildings deserve serious protection. This is our most extensive security work to date, from sign-in and API keys to permissions and infrastructure.
+* **Delete your account or organization yourself** — Your data, your decision. Schedule the deletion in a few clicks and take seven days to change your mind. Built around the GDPR right to erasure, and rolling out now.
+* **Connect Claude, ChatGPT, Grok and Cursor** — Bring your favorite AI to your real devices. Grok and Cursor can now sign in to Kilo, ChatGPT gets its own address, and nothing connects without your permission.
+* **Kilo Hub** — We are excited about this one! Turn a Raspberry Pi or a regular PC into the hub of your site, with cameras, Zigbee devices and a LoRaWAN gateway in one free app.
+* **One catalog of device models** — No more hunting for decoders. Search for your sensor's brand and model, and the right settings come with it.
+* **Gateways that just work over MQTT** — Point your industrial gateway at Kilo and watch every value it sends become its own reading.
+* **3D buildings that move** — Your Digital Building Twin comes alive! Doors open and robots travel on screen as your sensor data changes.
+* **Solutions first** — Start from something that already works. Kilo now opens on ready-made solutions and checks your plan before you install one.
+* **Reliability and interface improvements** — The details you feel every day: Kilo AI knows today's date, search is smarter, invitation links work, and more.
 
 ***
 
 **Audit Trail**
 
-Open **Records & Reports → Audit Trail** to see about 200 kinds of actions across devices, rules, alarms, members, billing and more. Each entry shows who did it, what changed, whether it came from a person, an API key or an AI agent, and whether it was refused. If you work in a regulated industry, this is the record your auditor asks for.
+Who changed that alarm, and when? Now you know. Open **Records & Reports → Audit Trail** to see about 200 kinds of actions across devices, rules, alarms, members, billing and more. Each entry shows what changed, whether it came from a person, an API key or an AI agent, and whether it was refused. If you work in a regulated industry, this is the record your auditor asks for.
 
 <figure><img src="../.gitbook/assets/audit-trail-v2.jpg" alt="The Audit Trail page with filters above a table of recorded actions showing time, actor, event, object, result and channel"><figcaption><p>The new Audit Trail. This is a demo organization.</p></figcaption></figure>
 
@@ -38,9 +39,9 @@ Open **Records & Reports → Audit Trail** to see about 200 kinds of actions acr
 
 ***
 
-**A whole bunch of security fixes**
+**Stronger security across the platform**
 
-A large part of this release went into security: sign-in, passwords, API keys, permissions, the separation between organizations, our databases and the AI assistant. Here is what you will notice:
+When software controls real buildings and machines, security comes first. We strengthened every layer of Kilo: sign-in, passwords, API keys, permissions, the separation between organizations, our infrastructure and the AI assistant. Most of it works quietly in the background. Here is what you will notice:
 
 * Changing your password signs you out on every other device.
 * Removing a member also cancels their API keys, including members you removed earlier.
@@ -52,9 +53,17 @@ A large part of this release went into security: sign-in, passwords, API keys, p
 
 ***
 
+**Delete your account or organization yourself**
+
+Your data belongs to you, and leaving should be as easy as joining. Delete an organization in **Settings → Organization settings**, or your account in **Profile settings**. You see the exact date and have seven days to cancel. Then your devices, readings, rules, alarms, files and AI chats are erased for good. We keep only what we need for legal and security reasons, such as billing records and the Audit Trail, and backups expire on their own schedule. Camera data in Lens follows in the next release.
+
+<figure><img src="../.gitbook/assets/delete-organization.jpg" alt="The Delete organization window in Kilo showing the deletion date, what is erased, and the Schedule deletion and Cancel buttons"><figcaption><p>You see the exact date, and you can cancel until then.</p></figcaption></figure>
+
+***
+
 **Connect Claude, ChatGPT, Grok and Cursor**
 
-When you connect an AI app, Kilo now shows you which app is asking and what it will be able to do. You choose **Allow** or **Cancel**. ChatGPT connects at its own address, `https://mcp-auth.kiloiot.io/chatgpt/mcp`. All other apps keep using `https://mcp-auth.kiloiot.io/mcp`.
+Ask Claude which freezer is too warm, or let Grok check your fleet. When you connect an AI app, Kilo now shows you which app is asking and what it will be able to do, and you choose **Allow** or **Cancel**. ChatGPT connects at its own address, `https://mcp-auth.kiloiot.io/chatgpt/mcp`. All other apps keep using `https://mcp-auth.kiloiot.io/mcp`.
 
 <figure><img src="../.gitbook/assets/kilo-mcp-consent-page.jpg" alt="The Kilo consent page Connect Claude to Kilo? listing what the app will be able to do, with the Cancel and Allow buttons"><figcaption><p>No AI app connects to Kilo until you click Allow.</p></figcaption></figure>
 
@@ -64,7 +73,7 @@ When you connect an AI app, Kilo now shows you which app is asking and what it w
 
 **Kilo Hub**
 
-Some devices can only be reached from inside your building. Kilo Hub runs there, on a Raspberry Pi or a regular PC, and sets up IP cameras, Zigbee and Thread devices, and a do-it-yourself LoRaWAN gateway for you. A Raspberry Pi covers everything. On a PC, what you can use depends on the system.
+That spare Raspberry Pi in the drawer? It can now run your site! Kilo Hub reaches the devices that only talk inside your building, and sets up IP cameras, Zigbee and Thread devices, and a do-it-yourself LoRaWAN gateway for you. A Raspberry Pi covers everything. On a PC, what you can use depends on the system.
 
 <figure><img src="../.gitbook/assets/kilo-hub-dashboard.jpg" alt="Kilo Hub dashboard showing this device, cameras recording, LoRaWAN, Zigbee and Thread status"><figcaption><p>The Kilo Hub dashboard shows everything running at your site.</p></figcaption></figure>
 
@@ -74,7 +83,7 @@ Some devices can only be reached from inside your building. Kilo Hub runs there,
 
 **One catalog of device models**
 
-LoRaWAN sensors, vehicle trackers and MIOTY devices now share one searchable catalog. Pick the brand and model, and Kilo adds the decoder that turns the sensor's raw message into readings. Devices you already have keep their current decoder.
+Unbox it, find it, connect it. LoRaWAN sensors, vehicle trackers and MIOTY devices now share one searchable catalog. Pick the brand and model, and Kilo adds the decoder that turns the sensor's raw message into readings. Devices you already have keep their current decoder.
 
 <figure><img src="../.gitbook/assets/add-device-catalog-model.jpg" alt="The Connection tab of a MIOTY device with Model from the catalog selected, Sentinum Febris TH picked, Blueprint Version 1.0 current and the Manufacturer documents panel"><figcaption><p>Brand and model come from one shared catalog.</p></figcaption></figure>
 
@@ -84,7 +93,7 @@ LoRaWAN sensors, vehicle trackers and MIOTY devices now share one searchable cat
 
 **Gateways that just work over MQTT**
 
-An industrial gateway collects readings from many machines and often packs them into one message. Point it at Cloud MQTT, and Kilo now separates every value for you, including lists, nested groups and subtopics. If you mapped gateway values before this release, check those mappings once, because some key names have changed.
+One gateway, a whole factory floor of readings. Industrial gateways often pack the values of many machines into one message. Point yours at Cloud MQTT, and Kilo now separates every value for you, including lists, nested groups and subtopics. If you mapped gateway values before this release, check those mappings once, because some key names have changed.
 
 <figure><img src="../.gitbook/assets/mqtt-gateway-keys.jpg" alt="The Connection tab of a Cloud MQTT device with the topic builder, the note that the device also receives messages from all its subtopics, and the How to configure a gateway link"><figcaption><p>A gateway can publish to subtopics of the device topic, and every value becomes its own key.</p></figcaption></figure>
 
@@ -94,7 +103,7 @@ An industrial gateway collects readings from many machines and often packs them 
 
 **3D buildings that move**
 
-Link a door to a sensor, and it opens on screen when the real one does. Robots, carts and the new Robot Vacuum move along a path as their position changes.
+This is the one you will want to show people. Link a door to a sensor, and it opens on screen when the real one does. Robots, carts and the new Robot Vacuum travel through your building as their position changes.
 
 <figure><img src="../.gitbook/assets/dbt-opening-motion.jpg" alt="A furnished office in the Digital Building Twin with its doors open and a robot vacuum partway along its path, next to the binding editor with the new Motion section turned on"><figcaption><p>Doors open and machines move with your live data.</p></figcaption></figure>
 
@@ -104,7 +113,7 @@ Link a door to a sensor, and it opens on screen when the real one does. Robots, 
 
 **Solutions first**
 
-Kilo now opens on **Applications → Solutions**. Before you install a solution, you see whether it fits your plan and, if not, the smallest plan that does.
+Why start from a blank page? Kilo now opens on **Applications → Solutions**, with complete setups ready to install. Before you install one, you see whether it fits your plan and, if not, the smallest plan that does.
 
 <figure><img src="../.gitbook/assets/solution-plan-check.jpg" alt="The install screen for Building Monitoring showing the plan check table with the dashboard and rule it needs against what the Free plan has left, and the Starter plan with Go to payment"><figcaption><p>Kilo checks your plan before you install.</p></figcaption></figure>
 
