@@ -6,6 +6,132 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <details>
 
+<summary>Scale Log. Release 3.12.0</summary>
+
+<figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.12.0.jpg" alt="Kilo IoT Server 3.12.0 release banner"><figcaption></figcaption></figure>
+
+Release 3.12.0 brings a full Audit Trail, a whole bunch of security fixes, Kilo Hub for your site, one catalog of device models, better support for MQTT gateways, and 3D buildings that move with your live data. [kiloiot.io](https://kiloiot.io)
+
+***
+
+#### What's in This Release
+
+* **Audit Trail** — See who did what across your organization, with the value before and after. Entries are kept for 12 months, and nobody can edit or delete them.
+* **A whole bunch of security fixes** — We shipped a whole bunch of security fixes with this release, across the entire platform.
+* **Connect Claude, ChatGPT, Grok and Cursor** — Grok and Cursor can now sign in to Kilo, ChatGPT gets its own address, and every AI app asks for your permission before it connects.
+* **Kilo Hub** — A free app that runs the cameras, Zigbee devices and LoRaWAN gateway at your site, on a Raspberry Pi or a regular PC.
+* **One catalog of device models** — Search for your sensor's brand and model, and the right settings come with it.
+* **Gateways that just work over MQTT** — Every value an industrial gateway sends now becomes its own reading on the device.
+* **3D buildings that move** — Doors open and robots travel in your Digital Building Twin as your sensor data changes.
+* **Solutions first** — Kilo now opens on ready-made solutions and checks your plan before you install one.
+* **Reliability and interface improvements** — Kilo AI knows today's date, search is better, invitation links work, and more.
+
+***
+
+**Audit Trail**
+
+Open **Records & Reports → Audit Trail** to see about 200 kinds of actions across devices, rules, alarms, members, billing and more. Each entry shows who did it, what changed, whether it came from a person, an API key or an AI agent, and whether it was refused. If you work in a regulated industry, this is the record your auditor asks for.
+
+<figure><img src="../.gitbook/assets/audit-trail-v2.jpg" alt="The Audit Trail page with filters above a table of recorded actions showing time, actor, event, object, result and channel"><figcaption><p>The new Audit Trail. This is a demo organization.</p></figcaption></figure>
+
+[→ Audit Trail](../kilo-iot-server/reports/audit-trail.md)
+
+***
+
+**A whole bunch of security fixes**
+
+A large part of this release went into security: sign-in, passwords, API keys, permissions, the separation between organizations, our databases and the AI assistant. Here is what you will notice:
+
+* Changing your password signs you out on every other device.
+* Removing a member also cancels their API keys, including members you removed earlier.
+* Kilo AI asks for your click before it deletes anything or stops a rule.
+
+<figure><img src="../.gitbook/assets/ai-chat-confirm-action.jpg" alt="The Kilo AI chat showing a Delete Device confirmation card with Cancel and Confirm Action buttons"><figcaption><p>Kilo AI waits for your click before it deletes anything.</p></figcaption></figure>
+
+[→ Trust and Security](../trust-security-compliance/README.md)
+
+***
+
+**Connect Claude, ChatGPT, Grok and Cursor**
+
+When you connect an AI app, Kilo now shows you which app is asking and what it will be able to do. You choose **Allow** or **Cancel**. ChatGPT connects at its own address, `https://mcp-auth.kiloiot.io/chatgpt/mcp`. All other apps keep using `https://mcp-auth.kiloiot.io/mcp`.
+
+<figure><img src="../.gitbook/assets/kilo-mcp-consent-page.jpg" alt="The Kilo consent page Connect Claude to Kilo? listing what the app will be able to do, with the Cancel and Allow buttons"><figcaption><p>No AI app connects to Kilo until you click Allow.</p></figcaption></figure>
+
+[→ MCP Server](../kilo-iot-server/api/mcp-server.md)
+
+***
+
+**Kilo Hub**
+
+Some devices can only be reached from inside your building. Kilo Hub runs there, on a Raspberry Pi or a regular PC, and sets up IP cameras, Zigbee and Thread devices, and a do-it-yourself LoRaWAN gateway for you. A Raspberry Pi covers everything. On a PC, what you can use depends on the system.
+
+<figure><img src="../.gitbook/assets/kilo-hub-dashboard.jpg" alt="Kilo Hub dashboard showing this device, cameras recording, LoRaWAN, Zigbee and Thread status"><figcaption><p>The Kilo Hub dashboard shows everything running at your site.</p></figcaption></figure>
+
+[→ Kilo Hub](../kilo-iot-server/kilo-hub/README.md)
+
+***
+
+**One catalog of device models**
+
+LoRaWAN sensors, vehicle trackers and MIOTY devices now share one searchable catalog. Pick the brand and model, and Kilo adds the decoder that turns the sensor's raw message into readings. Devices you already have keep their current decoder.
+
+<figure><img src="../.gitbook/assets/add-device-catalog-model.jpg" alt="The Connection tab of a MIOTY device with Model from the catalog selected, Sentinum Febris TH picked, Blueprint Version 1.0 current and the Manufacturer documents panel"><figcaption><p>Brand and model come from one shared catalog.</p></figcaption></figure>
+
+[→ LoRaWAN Devices](../kilo-iot-server/devices/lorawan-devices.md)
+
+***
+
+**Gateways that just work over MQTT**
+
+An industrial gateway collects readings from many machines and often packs them into one message. Point it at Cloud MQTT, and Kilo now separates every value for you, including lists, nested groups and subtopics. If you mapped gateway values before this release, check those mappings once, because some key names have changed.
+
+<figure><img src="../.gitbook/assets/mqtt-gateway-keys.jpg" alt="The Connection tab of a Cloud MQTT device with the topic builder, the note that the device also receives messages from all its subtopics, and the How to configure a gateway link"><figcaption><p>A gateway can publish to subtopics of the device topic, and every value becomes its own key.</p></figcaption></figure>
+
+[→ MQTT Edge Gateways](../kilo-iot-server/gateways/mqtt-edge-gateways/README.md)
+
+***
+
+**3D buildings that move**
+
+Link a door to a sensor, and it opens on screen when the real one does. Robots, carts and the new Robot Vacuum move along a path as their position changes.
+
+<figure><img src="../.gitbook/assets/dbt-opening-motion.jpg" alt="A furnished office in the Digital Building Twin with its doors open and a robot vacuum partway along its path, next to the binding editor with the new Motion section turned on"><figcaption><p>Doors open and machines move with your live data.</p></figcaption></figure>
+
+[→ How to Bind Sensors to a Digital Building Twin](../kilo-iot-server/dashboards/adding-widgets/digital-building-twin/binding-sensors-and-colors.md)
+
+***
+
+**Solutions first**
+
+Kilo now opens on **Applications → Solutions**. Before you install a solution, you see whether it fits your plan and, if not, the smallest plan that does.
+
+<figure><img src="../.gitbook/assets/solution-plan-check.jpg" alt="The install screen for Building Monitoring showing the plan check table with the dashboard and rule it needs against what the Free plan has left, and the Starter plan with Go to payment"><figcaption><p>Kilo checks your plan before you install.</p></figcaption></figure>
+
+[→ Install a Solution](../kilo-iot-server/applications/installing-a-solution.md)
+
+***
+
+**Reliability and interface improvements**
+
+* Kilo AI knows today's date, so "yesterday" means yesterday.
+* Kilo AI can read Digital Building Twin widgets, and tells you when a plan limit stops it.
+* Alarms created through Kilo AI no longer send duplicates.
+* A 3D pin shows "—" when its sensor has been silent for a day, instead of an old value.
+* Device diagnostics explain why a reading was skipped.
+* Deleting a tracker no longer times out, and deleting a LoRaWAN device no longer affects others of the same type.
+* Search finds names even when the words are not side by side.
+* Invitation and ownership links work when you sign in from them.
+* Organizations in the EU can save billing details without a tax ID.
+* A disabled **Add** button tells you when your plan limit is the reason.
+* Long text in a Text widget scrolls, and links in it are clickable.
+
+<figure><img src="../.gitbook/assets/ai-chat-yesterday-readings.jpg" alt="The Kilo AI chat answering a question about yesterday's readings from a device with a summary table dated 17 December"><figcaption><p>Ask about yesterday and Kilo AI knows which day you mean.</p></figcaption></figure>
+
+</details>
+
+<details>
+
 <summary>Scale Log. Release 3.11.0</summary>
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.11.0.jpg" alt="Kilo IoT Server 3.11.0 release banner"><figcaption></figcaption></figure>
