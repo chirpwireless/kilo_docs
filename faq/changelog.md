@@ -10,7 +10,7 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.12.0.jpg" alt="Kilo IoT Server 3.12.0 release banner"><figcaption></figcaption></figure>
 
-Release 3.12.0 brings a full Audit Trail, a whole bunch of security fixes, Kilo Hub for your site, one catalog of device models, better support for MQTT gateways, and 3D buildings that move with your live data. [kiloiot.io](https://kiloiot.io)
+Release 3.12.0 brings a full Audit Trail, a whole bunch of security fixes, Kilo Hub for your site, one catalog of device models, better support for MQTT gateways, and 3D buildings that move with your live data.
 
 ***
 
