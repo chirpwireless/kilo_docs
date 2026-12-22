@@ -81,7 +81,7 @@ Cloud MQTT connectors are unlimited per organization. Use multiple connectors to
 
 ### Processing ceiling per connection
 
-Each Cloud MQTT connection gets a fixed share of the ingest capacity, so one busy connection cannot slow down anyone else's data. The share is about 160 small messages per second (a few values each) per connection; messages with many values cost more, so fewer of them fit. The ceiling is the same on every plan and is not a setting of the connection.
+Each Cloud MQTT connection gets a limited share of the ingest capacity, so one busy connection cannot slow down anyone else's data. The share is up to about 160 small messages per second (a few values each) per connection; messages with many values cost more, so fewer of them fit. When several connections are overloaded at the same time, they split the available capacity, and each of them may get less. The ceiling is the same on every plan and is not a setting of the connection.
 
 Messages over the ceiling are dropped before they reach a device, and resending them does not help. If one connection carries more than that, lower the publish rate or split the devices across several Cloud MQTT connectors.
 
