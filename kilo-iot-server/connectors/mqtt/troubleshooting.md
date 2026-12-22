@@ -120,6 +120,8 @@ Every message is checked against fixed limits before its values are stored. Open
 
 A message whose topic has more than 32 segments or more than 1,024 bytes is refused without a device event. Diagnostics show at most about one event per second per connection, so when many messages break a limit you see a sample. For the full list of limits, see [Cloud MQTT limits](cloud-mqtt.md#message-and-device-limits). For connector-wide activity, open the connector from the Connectors list, select **Diagnostics** and read **Activity**.
 
+**Readings missing without a rejected row:** if a connection publishes faster than its processing ceiling (about 160 small messages per second, fewer for messages with many values), the extra messages are dropped before they reach a device, so the event feed shows nothing for them and the readings simply have gaps. Resending does not help: lower the publish rate or split the devices across several Cloud MQTT connectors. See [processing ceiling per connection](cloud-mqtt.md#processing-ceiling-per-connection).
+
 ## Why Do Two MQTT Devices Show Each Other's Values?
 
 **Symptom:** two device records appear to receive each other's telemetry, or a single device shows alternating values from different sources.

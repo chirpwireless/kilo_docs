@@ -79,6 +79,12 @@ The username and Topic prefix remain stable across rotation. Only the password c
 
 Cloud MQTT connectors are unlimited per organization. Use multiple connectors to scope namespaces by site, vendor, or operational team — each connector has its own Topic prefix and credentials, and access can be managed independently per connector.
 
+### Processing ceiling per connection
+
+Each Cloud MQTT connection gets a fixed share of the ingest capacity, so one busy connection cannot slow down anyone else's data. The share is about 160 small messages per second (a few values each) per connection; messages with many values cost more, so fewer of them fit. The ceiling is the same on every plan and is not a setting of the connection.
+
+Messages over the ceiling are dropped before they reach a device, and resending them does not help. If one connection carries more than that, lower the publish rate or split the devices across several Cloud MQTT connectors.
+
 ### Message and device limits
 
 Every message is checked once against fixed limits before its values reach your devices. The limits keep one malformed or oversized integration from slowing down anyone else's data, and they are the same on every plan. A device on one Cloud MQTT connection also cannot publish into another connection's namespace (its own Topic prefix): the connection a message belongs to is decided by the credentials it was sent with, not by the topic it claims.
