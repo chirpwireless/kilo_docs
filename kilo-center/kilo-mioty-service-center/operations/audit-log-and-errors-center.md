@@ -84,7 +84,7 @@ The audit events include:
 | `user.registered` | Someone creates their own account; no credential enters the entry |
 | `user.password_changed` | A user changes their own password or an administrator resets it |
 | `api_key.created`, `api_key.deleted` | An API key is created or deleted |
-| `endpoint.keys_revealed` | Someone reveals an end point's network session key or application key |
+| `endpoint.keys_revealed` | Someone revealed an end point's key in a version before 2.2. Since 2.2 no saved key can be read back; older records stay readable |
 | `endpoint.keys_removed` | Someone removes a stored application key |
 | `certificate.private_key_downloaded` | Someone downloads a base station's private key |
 | `downlink.queued`, `downlink.updated`, `downlink.revoke_requested` | An operator queues a downlink, edits a pending one, or asks a base station to revoke one, from the web interface or the API |
@@ -93,7 +93,7 @@ The audit events include:
 | `integration.created`, `integration.updated`, `integration.deleted` | An integration is added, changed or removed |
 | `certificate.server_generated`, `certificate.server_renewed` | The server certificate is generated for the first time or renewed |
 
-Entries about keys name who acted and which key of which end point or station, and never contain the key. KiloCenter writes the audit entry before it hands out a secret. If the event store cannot take the record, the request fails and the secret stays protected, so there is no unrecorded reveal or download.
+Entries about keys name who acted and which key of which end point or station, and never contain the key. KiloCenter writes the audit entry before it hands out a secret. If the event store cannot take the record, the request fails and the secret stays protected, so there is no unrecorded download.
 
 ## Where do I find the same information for one device?
 
