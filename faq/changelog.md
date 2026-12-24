@@ -63,6 +63,7 @@ Deleting your account or organization, which we started rolling out in 3.12.0, i
 
 * We strengthened sign-in and access checks across the platform.
 * The rules engine stays steady even when one rule asks for too much.
+* Readings sent over MQTT keep arriving during database maintenance.
 * If a rule cannot be saved, the editor tells you why.
 * After you create an account, the **Sign in** button takes you straight to the sign-in form.
 * Solution cards show their pictures again.
