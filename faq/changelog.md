@@ -8,6 +8,8 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <summary>Scale Log. Release 3.13.0</summary>
 
+<figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.13.0.jpg" alt="Kilo IoT Server 3.13.0 release banner"><figcaption></figcaption></figure>
+
 Release 3.13.0 is all about your rules. They can now start **on a schedule**, look back **over a period of time**, and they check **every single reading** your devices send. We also made Kilo safer in the places that matter most: handing over an organization, deleting it, and signing in.
 
 ***
