@@ -6,6 +6,65 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <details>
 
+<summary>Scale Log. Release 3.13.0</summary>
+
+Release 3.13.0 is all about your rules. They can now start **on a schedule**, look back **over a period of time**, and they check **every single reading** your devices send. We also made Kilo safer in the places that matter most: handing over an organization, deleting it, and signing in.
+
+***
+
+#### What's in This Release
+
+* **Rules on a schedule** — Every morning at seven, every Monday, every hour: your rule starts on time, even when no sensor has anything new to say.
+* **Rules that look back** — Average, total, lowest, highest: a rule can now decide on a whole period instead of the last reading only.
+* **Every reading counts** — Two readings a few seconds apart? Your rule now checks both, so a short leak or an open door is never skipped.
+* **Safer handover of an organization** — Kilo asks you to sign in again before you pass ownership to someone else.
+* **Delete your account or organization: now available to everyone** — And your paid plan stops on the deletion date.
+* **Security and small improvements** — Stronger sign-in and access checks, clearer messages in the rule editor, pictures back on solution cards, and more.
+
+***
+
+**Rules on a schedule**
+
+Some jobs do not wait for a sensor. Open **Rules engine → Triggers**, add a trigger and choose **Schedule**. Then pick that schedule in the first step of your rule, and it starts on time. Use it for a morning temperature check, a weekly reminder or a pump that runs every night.
+
+***
+
+**Rules that look back**
+
+One reading tells you what is happening now. A period tells you what is really going on. In the **Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, sum, minimum, maximum, change or range. Your rule can react when a room was too warm on average all day, not just for a minute. How far back a rule can look depends on your plan.
+
+***
+
+**Every reading counts**
+
+Until now, a rule ran at most once every 10 seconds, and a reading that came sooner was skipped. Now every new reading is checked. If a sensor reports water two seconds after a normal reading, your alarm goes off. Alarms still respect the quiet period you set, so you will not be flooded with messages.
+
+***
+
+**Safer handover of an organization**
+
+Passing an organization to someone else is a big step, so Kilo now asks you to sign in again first. Kilo AI can no longer change the owner; you do that yourself in the app.
+
+***
+
+**Delete your account or organization: now available to everyone**
+
+Deleting your account or organization, which we started rolling out in 3.12.0, is now available to everyone. When the deletion date comes, your paid plan stops that same day.
+
+***
+
+**Security and small improvements**
+
+* We strengthened sign-in and access checks across the platform.
+* The rules engine stays steady even when one rule asks for too much.
+* If a rule cannot be saved, the editor tells you why.
+* After you create an account, the **Sign in** button takes you straight to the sign-in form.
+* Solution cards show their pictures again.
+
+</details>
+
+<details>
+
 <summary>Scale Log. Release 3.12.0</summary>
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.12.0.jpg" alt="Kilo IoT Server 3.12.0 release banner"><figcaption></figcaption></figure>
