@@ -16,7 +16,7 @@ Release 3.13.0 is all about your rules. They can now start **on a schedule**, lo
 
 #### What's in This Release
 
-* **Rules on a schedule** — Every morning at seven, every Monday, every hour: your rule starts on time, even when no sensor has anything new to say.
+* **Rules on a schedule** — Every morning at seven, every Monday, every first day of the month: your rule starts on time, even when no sensor has anything new to say.
 * **Rules that look back** — Average, total, lowest, highest: a rule can now decide on a whole period instead of the last reading only.
 * **Every reading counts** — Two readings a few seconds apart? Your rule now checks both, so a short leak or an open door is never skipped.
 * **Safer handover of an organization** — Kilo asks you to sign in again before you pass ownership to someone else.
@@ -29,11 +29,15 @@ Release 3.13.0 is all about your rules. They can now start **on a schedule**, lo
 
 Some jobs do not wait for a sensor. Open **Rules engine → Triggers**, add a trigger and choose **Schedule**. Then pick that schedule in the first step of your rule, and it starts on time. Use it for a morning temperature check, a weekly reminder or a pump that runs every night.
 
+<figure><img src="../.gitbook/assets/schedule-trigger.png" alt="The Create schedule trigger window in Kilo: every day at 07:00, Europe/Berlin, with the next three runs"><figcaption><p>Pick the days and the time, and Kilo shows the next runs.</p></figcaption></figure>
+
 ***
 
 **Rules that look back**
 
-One reading tells you what is happening now. A period tells you what is really going on. In the **Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, sum, minimum, maximum, change or range. Your rule can react when a room was too warm on average all day, not just for a minute. How far back a rule can look depends on your plan.
+One reading tells you what is happening now. A period tells you what is really going on. In the **Data Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, total, minimum, maximum, change or range. Your rule can react when a room was too warm on average all day, not just for a minute. How far back a rule can look depends on your plan.
+
+<figure><img src="../.gitbook/assets/data-enrichment-over-time.png" alt="The Data Enrichment step in Kilo with Over time selected, the last 24 hours and the average"><figcaption><p>The average temperature of a cold room over the last 24 hours.</p></figcaption></figure>
 
 ***
 
