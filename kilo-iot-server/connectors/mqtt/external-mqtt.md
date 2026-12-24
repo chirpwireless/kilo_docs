@@ -4,6 +4,10 @@ description: Connect Kilo IoT Server to your own MQTT broker — Mosquitto, AWS 
 
 # How to Connect an External MQTT Broker
 
+{% hint style="info" %}
+External MQTT opens to all accounts soon. Until you see it in the list of connector types, use [Cloud MQTT](cloud-mqtt.md), the broker Kilo provides.
+{% endhint %}
+
 External MQTT connects Kilo IoT Server to an MQTT broker you already operate. A **broker** receives device messages and forwards them to subscribers; Kilo connects to it and subscribes to the named message channels, or **topics**, used by your deployment.
 
 Choose this option when equipment already publishes to an existing broker. Have its address and authentication details ready, and ensure it is reachable from Kilo. Then [route the messages](topics-and-device-routing.md) to registered devices and readings. [Cloud MQTT](cloud-mqtt.md) is the alternative when Kilo should provide the broker connection.
