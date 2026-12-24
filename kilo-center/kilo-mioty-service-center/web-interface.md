@@ -76,7 +76,7 @@ On **End Points**, select **Add End Point** to register a device, or open an end
 
 Keys are never shown by default:
 
-- A stored key appears hidden, with the hint "Stored and hidden. Reveal it, or enter a new key to replace it". Select **Reveal key (recorded in the Audit Log)** to fetch it. Only Endpoint Managers and Admins can, and every reveal is written to the [Audit Log](operations/audit-log-and-errors-center.md). **Copy key** works once the key is revealed or you typed a new one.
+- A stored key appears hidden, with a hint that a key is stored. Nobody can read a saved key back, administrators included. **Copy key** works for a new key while it is in the form.
 - Leave a key field empty to keep the stored key. Type a new key to replace it.
 - To delete a stored **Application Key**, select **Remove key** and confirm "Remove Application Key". The key is deleted when you save, the removal is recorded in the Audit Log, and a removed key cannot be recovered. The network session key is mandatory, so you can replace it but not remove it.
 
@@ -106,7 +106,7 @@ Open **Logs**. It has three tabs, and each user sees only the event categories t
 
 - **Events Log** lists everything that happened, newest first: service starts, database migrations, base stations going online or offline, attaches and detaches. Filter by time range, operation, category, outcome, `opId`, `epEui` and `bsEui`, or search the text. Expand a row for its details.
 - **Errors Center** groups failures. Choose **Control Plane**, **Base Stations**, **End Points** or **Downlinks**, pick a time range, and each failure appears once with its code, message, related object, first and last time seen and how many times it occurred.
-- **Audit Log** is for administrators; it records who did what, such as revealing a key, creating a user or queueing a downlink.
+- **Audit Log** is for administrators; it records who did what, such as removing a key, creating a user or queueing a downlink.
 
 Each Errors Center sub-tab opens only for the roles that cover its event categories, and its time range resets when you switch sub-tabs. [How do I use the Audit Log and Errors Center?](operations/audit-log-and-errors-center.md) explains every filter, column and role rule.
 
