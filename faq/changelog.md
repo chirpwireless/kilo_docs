@@ -6,6 +6,146 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <details>
 
+<summary>Scale Log. Release 3.13.0</summary>
+
+<figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.13.0.jpg" alt="Kilo IoT Server 3.13.0 release banner"><figcaption></figcaption></figure>
+
+Release 3.13.0 helps you notice problems sooner and get fewer false alarms. Your rules can now start at a set time, such as every morning at 7, and use the average of a whole day instead of a single measurement. The Devices page now shows you which devices stopped sending data. And your organization is better protected: it can no longer be handed over to someone else without signing in again.
+
+***
+
+#### What's in This Release
+
+* **Check a measurement at a set time** — Kilo can now look at a measurement at the time you choose, such as the cold room temperature every morning at 7, and send you an alarm if it is too high.
+* **Fewer false alarms** — Someone opens the cold room door and the temperature jumps for a minute. You can now tell Kilo to look at the average of the last 24 hours, so a short jump does not cause an alarm.
+* **Get the alarm even for quick changes** — Until now, Kilo could skip a measurement that came less than 10 seconds after the previous one. Now it checks every measurement, so a sudden water leak is not missed.
+* **See at a glance which devices went silent** — The list of your devices has two new buttons. "Silent" shows devices that stopped sending measurements, for example because the battery is empty. "No data" shows devices that have not sent any yet.
+* **Show only some of your devices** — If you group your devices in Kilo, for example one group per building, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
+* **Easy-to-understand messages** — When you switch on a pump from Kilo, you now see in plain words what happened to your command, instead of a technical code. Kilo also warns you if the device is offline.
+* **Extra protection for your organization** — Your organization in Kilo holds all your devices, data and settings. Before its ownership can go to another person, Kilo now asks the current owner to sign in again.
+* **You can now delete your account yourself** — You can delete your own account. The owner can also delete the whole organization, meaning everything your company has in Kilo. In both cases you have seven days to stop the deletion. When an organization is deleted, all its data is erased and its paid plan ends.
+* **Smaller improvements** — The chat assistant in Kilo can now find your sensors by name, measurements shown inside the 3D picture of a large building are easier to read, and when you invite a colleague you see what they will have access to.
+
+***
+
+**Check a measurement at a set time, for example every morning at 7**
+
+In Kilo you can write rules. A rule is an instruction such as "if the cold room is warmer than 8 °C, send me an alarm". Until now, a rule started only when a sensor sent a new measurement. Now you can also create rules that start at a set time: every day, on certain weekdays, or once a month.
+
+For example, every morning at 7, before your team arrives, Kilo looks at the latest cold room temperature. If it is above 8 °C, you get an alarm.
+
+<figure><img src="../.gitbook/assets/kilo-rule-set-time.jpg" alt="The Kilo window for choosing when a rule starts: every day at 07:00, with the next three start times"><figcaption><p>Choose the days and the time. Kilo shows when the rule will start next.</p></figcaption></figure>
+
+[→ Start a rule at a set time](../kilo-iot-server/rules-engine/triggers.md)
+
+***
+
+**Fewer false alarms: use the average of a day instead of one measurement**
+
+In Kilo, a rule decides when you get an alarm, for example when the cold room is warmer than 8 °C. If someone leaves the door open for a minute, you can get an alarm although the food is fine. Until now, a rule could not calculate an average. Now you can create a rule that takes all measurements of a period, for example the last 24 hours, and uses their average.
+
+You can also use the lowest or highest value, or the sum, for example to add up the water used in a day. Your existing rules do not change by themselves. You can keep one as a fast alarm for emergencies and add a second one for the daily average. How long the period can be depends on your paid plan.
+
+<figure><img src="../.gitbook/assets/kilo-rule-day-average.jpg" alt="A Kilo rule open in the editor, set to use the average of the last 24 hours of a sensor"><figcaption><p>This rule uses the average of the last 24 hours.</p></figcaption></figure>
+
+[→ Calculate an average in a rule](../kilo-iot-server/rules-engine/node-reference.md)
+
+***
+
+**Get the alarm even if a sensor sends two measurements within seconds**
+
+Imagine a water leak sensor. It reports "dry", and two seconds later it reports "water". Until now, Kilo could skip the second report because it came less than 10 seconds after the first, and you got no alarm. Now Kilo checks every report.
+
+If the sensor reports the same leak several times in a row, you still get one alarm, not one for every report.
+
+<figure><img src="../.gitbook/assets/kilo-alarm-list.jpg" alt="The Alarm page in Kilo with a list of alarms and the time of each one"><figcaption><p>The Alarm page shows what happened and when.</p></figcaption></figure>
+
+[→ Rules Engine](../kilo-iot-server/rules-engine/README.md)
+
+***
+
+**See at a glance which devices stopped sending measurements**
+
+The Devices page in Kilo lists all the sensors and other equipment you connected. Two new buttons above the list show you where to look first.
+
+Press **Silent** to see only the devices that used to send measurements and then stopped. Perhaps the battery is empty. Press **No data** to see only the devices from which Kilo has no measurements yet. Perhaps the installation is not finished. The number on each button tells you how many devices are in that group.
+
+<figure><img src="../.gitbook/assets/kilo-devices-silent-no-data.jpg" alt="The Devices page in Kilo with the Silent and No data buttons next to the search field"><figcaption><p>The two new buttons are next to the search field.</p></figcaption></figure>
+
+[→ Devices](../kilo-iot-server/devices/README.md)
+
+***
+
+**Show only some of your devices, for example everything in one building**
+
+If you have many devices, the full list is long. In Kilo you can put everything that belongs together into one group, for example the water sensors, charts and alarms of one building. On the screen, such a group is called an **application**. Now you can choose an application and see only the devices that belong to it.
+
+You can also show only the devices of one product model, for example when you want to replace all sensors of an old type, or only one connection type, for example all devices that use long-range radio (LoRaWAN). And if you know only the ID number of a device and not its name, type the number into the search field.
+
+<figure><img src="../.gitbook/assets/kilo-devices-add-filter.jpg" alt="The Devices page in Kilo with the Add filter menu open: Application, Model and Connection"><figcaption><p>Press Add filter and choose what to show.</p></figcaption></figure>
+
+[→ Devices](../kilo-iot-server/devices/README.md)
+
+***
+
+**Easy-to-understand messages when you control a device from Kilo**
+
+Some devices can be controlled from Kilo. For example, you press a button on the screen to switch on a pump. Until now, Kilo sometimes answered with a technical code. Now it uses plain words:
+
+* **Pending** means the command is still being sent.
+* **Delivered** means it was sent out, but Kilo did not check whether the pump really started.
+* **Failed** means the command did not go through.
+
+If the device has not been in contact for a while, you see the message "Device is offline" before you press the button. You can still send the command, but the device may not get it until it is connected again.
+
+<figure><img src="../.gitbook/assets/kilo-command-status.jpg" alt="A device in Kilo after a command was sent: a green Delivered message and a list of earlier commands"><figcaption><p>The result of the last command is at the top, earlier ones are in the list.</p></figcaption></figure>
+
+[→ Executing Commands](../kilo-iot-server/devices/commands/executing-commands.md)
+
+***
+
+**Extra protection against someone taking over your organization**
+
+Everything your company has in Kilo, such as devices, measurements and alarms, is kept together in one place called an organization. One person is its owner and can make a colleague the new owner. Until now, that needed only a few clicks, so somebody could have done it at the owner's unlocked computer. Now Kilo asks the owner to sign in again first.
+
+The change can be made only in the settings: Kilo AI, the chat assistant inside Kilo, cannot do it for you.
+
+<figure><img src="../.gitbook/assets/kilo-organization-owner.jpg" alt="The Organization settings page in Kilo with the name of the organization and its owner"><figcaption><p>The owner is changed in the organization settings.</p></figcaption></figure>
+
+[→ Organization Settings](../kilo-iot-server/account/organization-settings.md)
+
+***
+
+**You can now delete your account or your organization yourself**
+
+Until now, only some customers could do this. Now everyone can. Deleting your account removes you as a person: your sign-in and your profile. If you are the only person in your organization, the organization is deleted with it. Deleting an organization removes everything your company has in Kilo: devices, measurements, alarms and files. Only its owner can do that.
+
+The deletion happens seven days later. Kilo shows you the exact date, and until then you can stop it. On that date the data is erased for good. If you deleted an organization, its paid plan ends too, and there are no further charges.
+
+<figure><img src="../.gitbook/assets/delete-organization.jpg" alt="The Delete organization window in Kilo showing the deletion date and what will be erased"><figcaption><p>You see the exact date, and you can stop the deletion until then.</p></figcaption></figure>
+
+[→ Deleting your account](../kilo-iot-server/settings/profile-settings.md)
+
+***
+
+**Smaller improvements**
+
+* Ask Kilo AI, the chat assistant inside Kilo, about a sensor by the name you see on the screen, for example "Freezer temperature". Before, it sometimes could not find it.
+* A rule, the instruction that decides when you get an alarm, can be limited to certain hours, for example weekdays from 8:00 to 20:00. If you asked Kilo AI to change something in such a rule, it could remove these hours by mistake. Now Kilo AI leaves such rules unchanged and asks you to edit them yourself.
+* Kilo can show your building as a 3D model with the measurements inside it. In large buildings the numbers were too small to read. Now they are bigger.
+* When you invite a colleague to Kilo, the form now shows every part of Kilo that person will have access to. It also warns you that a colleague who is allowed to manage access can give themselves and others access to everything.
+* If a rule cannot be saved, Kilo now tells you why. Before, there was no message and your changes could get lost.
+* Measurements from devices connected over MQTT, a common technical way to connect equipment, are no longer lost while we do technical work on our database.
+* Kilo offers ready-made solutions: prepared screens with sample devices that you can add with a few clicks. The photos of these solutions are visible again.
+* New customers: after you create an account, the "Sign in" button works. Before, some people saw an error.
+* We improved the protection of sign-in and of your data. You do not need to do anything.
+
+<figure><img src="../.gitbook/assets/kilo-ai-sensor-by-name.jpg" alt="Kilo AI answering a question about a sensor by its name, with the latest value and time"><figcaption><p>Ask about a sensor by its name and get the latest value.</p></figcaption></figure>
+
+</details>
+
+<details>
+
 <summary>Scale Log. Release 3.12.0</summary>
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.12.0.jpg" alt="Kilo IoT Server 3.12.0 release banner"><figcaption></figcaption></figure>

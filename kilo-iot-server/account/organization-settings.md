@@ -1,5 +1,5 @@
 ---
-description: "Owner-only Kilo IoT organization settings: rename the organization, set the organization type, transfer ownership, and edit billing details."
+description: "Owner-only Kilo IoT organization settings: rename the organization, set its type, transfer ownership, edit billing details, or delete it."
 ---
 
 # Organization Settings
@@ -57,9 +57,12 @@ Ownership transfer is a two-step process: the current owner initiates the transf
 
 1. Open Organization settings.
 2. In the **Organization owner** dropdown, select the member you want to transfer ownership to. The dropdown lists all current members of the organization. The helper text reads: *"Only one user can be Organization owner."*
-3. Click **Save changes**.
-4. The system sends an ownership transfer invitation to the selected member. The invitation is valid for **24 hours**.
-5. A success message confirms: *"We sent an invitation letter to the specified email."*
+3. Click **Save changes** and confirm with **Yes, transfer**.
+4. Sign in again. Kilo asks for this so that nobody can hand over your organization from a computer you left unlocked.
+5. The system sends an ownership transfer invitation to the selected member. The invitation is valid for **24 hours**.
+6. A success message confirms: *"We sent an invitation letter to the specified email."*
+
+Ownership can be transferred only here. Kilo AI cannot do it for you in a chat.
 
 Until the new owner accepts the invitation, you remain the owner with full control.
 
@@ -78,3 +81,19 @@ Once the new owner accepts the transfer (see [Accepting Invitations](accepting-i
 - **Only one active transfer invitation at a time.** If a transfer invitation is already pending, you cannot create another until it expires or is accepted.
 - **No co-ownership.** There is always exactly one owner.
 - **24-hour expiration.** If the new owner does not accept within 24 hours, the invitation expires and you remain the owner.
+
+## Deleting an Organization
+
+Only the owner can delete an organization, and there are seven days to change your mind.
+
+1. Open Organization settings and click **Delete organization**.
+2. Read what will be erased and the exact date, then type **DELETE** and click **Schedule deletion**.
+3. Sign in again to confirm that it is really you.
+
+Until that date, everything keeps working and members see a banner with the date. To stop the deletion, click **Cancel deletion** in the banner. On the date, the organization's devices, readings, rules, alarms, files and AI chats are erased for good, and its subscription ends without a refund and without further charges. The data is not exported, so save anything you want to keep first.
+
+Some records stay for legal and security reasons, such as billing records and the Audit Trail, and backups expire on their own schedule. Camera data in Lens is not covered yet; ask for its removal through [Get Help](../help/get-help.md).
+
+<figure><img src="../../.gitbook/assets/delete-organization.jpg" alt="The Delete organization window in Kilo showing the deletion date, what is erased, and the Schedule deletion and Cancel buttons"><figcaption><p>You see the exact date, and you can cancel until then.</p></figcaption></figure>
+
+To delete your own account instead, see [Deleting Your Account](../settings/profile-settings.md#deleting-your-account).

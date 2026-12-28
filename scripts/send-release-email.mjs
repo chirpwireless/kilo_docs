@@ -12,17 +12,29 @@
  * followed by the email body in Markdown.
  *
  * Safety: every image and link must resolve before anything is created; the test copy goes out
- * first; a campaign that has already started, finished or been scheduled is never touched again.
+ * first and TEST_WAIT_MINUTES pass before the real send (delete the draft in listmonk or cancel the
+ * workflow run to stop it; once it is sending, only pausing the campaign in listmonk stops it); a campaign that has already started, finished or been scheduled is never
+ * touched again. While it sends, the share of returned emails is watched: above MAX_BOUNCE_SHARE the
+ * campaign is paused, because Amazon SES reviews the whole account at 5% and the platform's alarm
+ * emails go through the same account.
  *
  * Env: LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND (Kilo|Chirp), TEST_EMAILS (comma list),
- *      FILES (newline list of changed mailing/*.md paths), DRY_RUN=1 to validate only.
+ *      FILES (newline list of changed mailing/*.md paths), DRY_RUN=1 to validate only,
+ *      TEST_WAIT_MINUTES (default 20), WATCH_MINUTES (default 320), POLL_SECONDS (default 60),
+ *      WATCH_ONLY=1 to go on watching a campaign that is already sending; it never starts one.
  */
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 
-const { LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND, TEST_EMAILS = '', FILES = '', DRY_RUN } = process.env;
+const { LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND, TEST_EMAILS = '', FILES = '', DRY_RUN, WATCH_ONLY } = process.env;
+const TEST_WAIT_MINUTES = Number(process.env.TEST_WAIT_MINUTES ?? 20);
+const WATCH_MINUTES = Number(process.env.WATCH_MINUTES ?? 320);
+const POLL_SECONDS = Number(process.env.POLL_SECONDS ?? 60);
+const MAX_BOUNCE_SHARE = 0.04;
+const MIN_SENT_TO_JUDGE = 300;
+const MAX_FAILED_POLLS = 10;
 const DONE_STATES = new Set(['running', 'finished', 'scheduled', 'paused', 'cancelled']);
 
 const fail = (msg) => {
@@ -47,6 +59,19 @@ const extractUrls = (body) => {
   return { images: [...new Set(images)], links: [...new Set(links)] };
 };
 
+const toPlainText = (markdown) =>
+  markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)\n*/g, '')
+    .replace(/\[\*\*([^\]]*)\*\*\]\(([^)]*)\)/g, '$1: $2')
+    .replace(/\[([^\]]*)\]\(([^)]*)\)/g, '$1: $2')
+    .replace(/ →:/g, ':')
+    .replace(/\*\*([^*]*)\*\*/g, '$1')
+    .replace(/^#+\s*/gm, '')
+    .replace(/\\\n/g, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
 const checkUrl = async (url) => {
   for (const method of ['HEAD', 'GET']) {
     try {
@@ -68,6 +93,47 @@ const api = async (method, route, body) => {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`${method} ${route} → ${res.status} ${json.message || ''}`);
   return json.data;
+};
+
+const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+
+/** Follows a running campaign and pauses it when too many emails come back. */
+const watch = async (id, name) => {
+  const deadline = Date.now() + WATCH_MINUTES * 60_000;
+  let printed = '';
+  let failedPolls = 0;
+  while (Date.now() < deadline) {
+    await sleep(POLL_SECONDS);
+    let campaign;
+    try {
+      campaign = await api('GET', `/api/campaigns/${id}`);
+      failedPolls = 0;
+    } catch (e) {
+      if (++failedPolls >= MAX_FAILED_POLLS) throw new Error(`cannot watch ${name}, it may still be sending: ${e.message}`);
+      continue;
+    }
+    const { status, sent = 0, to_send: toSend = 0, bounces = 0 } = campaign;
+    const line = `  ${name}: ${status}, ${sent} of ${toSend} sent, ${bounces} returned`;
+    if (line !== printed) console.log((printed = line));
+
+    if (sent >= MIN_SENT_TO_JUDGE && bounces / sent > MAX_BOUNCE_SHARE) {
+      if (status === 'running') await api('PUT', `/api/campaigns/${id}/status`, { status: 'paused' });
+      throw new Error(`paused: ${bounces} of ${sent} emails came back, more than ${MAX_BOUNCE_SHARE * 100}%`);
+    }
+    if (status === 'finished') return;
+    if (status !== 'running') throw new Error(`${name} is ${status}; ${sent} of ${toSend} were sent`);
+  }
+  console.log(`• ${name} is still sending after ${WATCH_MINUTES} minutes; the next job goes on watching.`);
+};
+
+const findCampaign = async (name) =>
+  (await api('GET', `/api/campaigns?per_page=all&query=${encodeURIComponent(name)}`)).results.find((c) => c.name === name);
+
+const watchFile = async (file) => {
+  const name = `${BRAND} ${path.basename(file, '.md')}`;
+  const campaign = await findCampaign(name);
+  if (campaign?.status !== 'running') return console.log(`• ${name} is not sending; nothing to watch.`);
+  await watch(campaign.id, name);
 };
 
 const processFile = async (file) => {
@@ -99,7 +165,7 @@ const processFile = async (file) => {
     return l.id;
   });
 
-  const existing = (await api('GET', `/api/campaigns?per_page=all&query=${encodeURIComponent(name)}`)).results.find((c) => c.name === name);
+  const existing = await findCampaign(name);
   if (existing && DONE_STATES.has(existing.status)) {
     console.log(`• ${name} is already ${existing.status}; nothing sent again.`);
     return;
@@ -108,7 +174,8 @@ const processFile = async (file) => {
   const preheader = meta.preheader
     ? `<div style="display:none;max-height:0;overflow:hidden;">${meta.preheader}</div>\n\n`
     : '';
-  const payload = { name, subject: meta.subject, lists: listIds, content_type: 'markdown', body: preheader + body, messenger: 'email', type: 'regular', tags: ['release'] };
+  const altbody = `${toPlainText(body)}\n\n--\nUnsubscribe: {{ UnsubscribeURL }}`;
+  const payload = { name, subject: meta.subject, lists: listIds, content_type: 'markdown', body: preheader + body, altbody, messenger: 'email', type: 'regular', tags: ['release'] };
   const campaign = existing ? await api('PUT', `/api/campaigns/${existing.id}`, payload) : await api('POST', '/api/campaigns', payload);
   console.log(`✓ ${existing ? 'updated' : 'created'} campaign "${name}" (id ${campaign.id})`);
 
@@ -125,8 +192,15 @@ const processFile = async (file) => {
     await api('PUT', `/api/campaigns/${campaign.id}/status`, { status: 'scheduled' });
     console.log(`✓ scheduled for ${sendAt.toISOString()}`);
   } else {
+    if (testTo.length && TEST_WAIT_MINUTES > 0) {
+      console.log(`• look at the test copy; sending starts in ${TEST_WAIT_MINUTES} minutes`);
+      await sleep(TEST_WAIT_MINUTES * 60);
+      const now = await api('GET', `/api/campaigns/${campaign.id}`);
+      if (now.status !== 'draft') throw new Error(`stopped: the campaign is ${now.status}, not a draft any more`);
+    }
     await api('PUT', `/api/campaigns/${campaign.id}/status`, { status: 'running' });
     console.log('✓ sending now');
+    await watch(campaign.id, name);
   }
 };
 
@@ -136,7 +210,7 @@ const main = async () => {
   if (!files.length) return console.log('No release email files changed.');
   for (const f of files) {
     try {
-      await processFile(f);
+      await (WATCH_ONLY ? watchFile(f) : processFile(f));
     } catch (e) {
       fail(`${f}: ${e.message}`);
     }

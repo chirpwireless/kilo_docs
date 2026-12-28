@@ -13,6 +13,9 @@ concurrency:
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 358
+    outputs:
+      files: ${{ steps.changed.outputs.files }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +41,34 @@ jobs:
           LISTMONK_URL: ${{ vars.LISTMONK_URL }}
           BRAND: ${{ vars.LISTMONK_BRAND }}
           TEST_EMAILS: ${{ vars.LISTMONK_TEST_EMAILS }}
+          LISTMONK_USER: release-email
+          LISTMONK_TOKEN: ${{ secrets.LISTMONK_TOKEN }}
+        run: node scripts/send-release-email.mjs
+
+  # One job lives at most 6 hours; a long list needs more, so the watch is handed on.
+  watch:
+    needs: send
+    if: ${{ !cancelled() && needs.send.outputs.files != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        part: [2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Go on watching the send
+        env:
+          WATCH_ONLY: '1'
+          FILES: ${{ needs.send.outputs.files }}
+          LISTMONK_URL: ${{ vars.LISTMONK_URL }}
+          BRAND: ${{ vars.LISTMONK_BRAND }}
           LISTMONK_USER: release-email
           LISTMONK_TOKEN: ${{ secrets.LISTMONK_TOKEN }}
         run: node scripts/send-release-email.mjs

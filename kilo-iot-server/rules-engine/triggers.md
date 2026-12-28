@@ -1,5 +1,5 @@
 ---
-description: Learn how triggers watch device readings, detect conditions that need attention, and start Kilo rules that raise alarms or control devices.
+description: Learn how triggers start Kilo rules, either when device readings meet a condition or at a set time, to raise alarms or control devices.
 ---
 
 # How to Create a Trigger in the Rules Engine
@@ -7,6 +7,8 @@ description: Learn how triggers watch device readings, detect conditions that ne
 A **trigger** watches readings from your devices and detects a condition you choose. For example, it can detect that a cold room is too warm or that a loading-bay door has been left open for ten minutes. You choose the devices, the condition to look for, and whether it should be detected immediately or only after it lasts for a set time.
 
 When the condition is met, the trigger can start a **rule**: the steps Kilo carries out in response. For a cold room, the trigger checks the temperature and the wait; the rule might raise an alarm for the operations team. A different rule could send a command to a device that supports it.
+
+A trigger can also be a **schedule**: it then starts the rule at a set time, for example every morning at 7, without waiting for a reading. See [How Do I Start a Rule at a Set Time?](#how-do-i-start-a-rule-at-a-set-time)
 
 You save the trigger and the rule separately, then connect them. You can create a trigger before any rule exists. Saving the trigger alone does not send an alert or control a device.
 
@@ -32,8 +34,9 @@ A rule can also start directly from a sensor. In its Start Event, choose:
 |---|---|
 | **Sensor reading** | You want incoming readings from one sensor to start the rule, with comparisons and decisions inside that rule. No saved trigger is needed. |
 | **Trigger condition** | You want a saved trigger to check the condition and timing first, for one or several devices. |
+| **Trigger schedule** | You want the rule to run at a set time, whether or not a sensor has sent anything. |
 
-Selecting a device and sensor under **Sensor reading** does not create a trigger. A rule uses one start source at a time. With either source, the rule must be running, and its active hours and execution-rate limits still apply.
+Selecting a device and sensor under **Sensor reading** does not create a trigger. A rule uses one start source at a time. With any source, the rule must be running, and its active hours still apply. Kilo checks every reading that arrives, even when two arrive within a few seconds. Only device commands are limited: the same **Execute Command** step sends at most one command every 10 seconds.
 
 ## What Do I Need Before Creating a Trigger?
 
@@ -48,7 +51,7 @@ You do not need an existing rule or alarm definition to save the trigger. Set up
 
 This example watches a temperature reading above an illustrative limit of **8°C for ten minutes**. Use the unit and operating limit appropriate to your own equipment.
 
-1. Open **Rules Engine → Triggers** and click **Add trigger**.
+1. Open **Rules Engine → Triggers**, click **Add trigger** and choose **Condition**.
 2. Enter a **Name**, such as `Cold room too warm`. A name made only of spaces is not accepted, and **Create trigger** stays disabled until you enter a real name.
 3. Under **What should start the rule?**, click **Add normalized key** and choose the temperature key used by your device.
 4. Under **Is**, choose **is greater than**. Enter `8` under **Value** if the reading is in degrees Celsius and that is your chosen limit.
@@ -95,6 +98,23 @@ Use a test device and an alert-only rule before connecting commands that operate
 4. Produce a normal reading and check the expected clearing behavior. Test a brief matching period followed by a normal reading as well.
 
 The trigger uses received data. Silence alone does not cancel its wait. Further qualifying readings can also start the rule again while the condition remains active. [Trigger Timing](triggers/trigger-timing.md) explains both behaviors.
+
+## How Do I Start a Rule at a Set Time?
+
+Use a schedule trigger when something should happen by the clock: a cold room check every morning at 7, a weekly reminder, or a pump that runs every night.
+
+1. Open **Rules Engine → Triggers**, click **Add trigger** and choose **Schedule**.
+2. Enter a **Name**, such as `Cold room check every morning`.
+3. Under **Repeat**, choose **Every day**, **Every week**, **Every 2 weeks**, **Every month**, **Every year** or **Custom range** (every so many days, weeks or months). For weeks, pick the days. For months, enter the day: in a shorter month, the schedule runs on its last day.
+4. Enter the time under **At** and choose the **Time zone**. The schedule follows the clock of that region, including daylight saving time.
+5. Under **If a run is missed**, choose **Run late, within 1 hour** or **Skip**.
+6. Check the dates under **Next run**, then click **Create trigger**.
+
+<figure><img src="../../.gitbook/assets/kilo-rule-set-time.jpg" alt="The Create schedule trigger window in Kilo: every day at 07:00, Europe/Berlin, with the next three runs"><figcaption><p>Kilo shows when the schedule will run next.</p></figcaption></figure>
+
+Now connect it to a rule: in the rule's **Start Event**, set **Start source** to **Trigger schedule** and select the schedule. The panel shows the next run of this rule. Save, build and deploy the rule: it runs only when deployed.
+
+A schedule runs at most once a day and carries no reading, so `vars.value` is not available. To check a sensor, add an [Enrichment](node-reference.md#enrichment) step that reads its latest value, or its [average over a period](node-reference.md#calculate-a-value-over-time). If the rule has **Active hours**, runs outside them are skipped.
 
 ## How Do I Edit or Delete a Trigger?
 

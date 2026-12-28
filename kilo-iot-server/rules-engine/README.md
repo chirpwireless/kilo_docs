@@ -12,7 +12,7 @@ A **trigger** watches device readings for a condition, such as a cold room stayi
 
 ## How it works
 
-The editor uses BPMN 2.0 (Business Process Model and Notation), a standard notation for workflow diagrams. Each step is a **node**, and each connecting arrow is a **flow**. The engine executes a deployed rule when its Start Event receives the selected source: either a reading from one sensor or a signal from a saved trigger condition. The rule must be running; its schedule and execution-rate limits determine whether it can process that input.
+The editor uses BPMN 2.0 (Business Process Model and Notation), a standard notation for workflow diagrams. Each step is a **node**, and each connecting arrow is a **flow**. The engine executes a deployed rule when its Start Event receives the selected source: a reading from one sensor, a signal from a saved trigger condition, or a scheduled time such as every morning at 7. The rule must be running, and its active hours decide whether it may act. Every reading is checked, even when two arrive within a few seconds.
 
 <figure><img src="../../.gitbook/assets/rules.jpg" alt="A rule on the visual editor canvas — a Start event flowing into a Gateway that branches into two paths ending at End events"><figcaption></figcaption></figure>
 

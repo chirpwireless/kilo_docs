@@ -28,6 +28,8 @@ Open the user menu and click **Users**. The organization page opens at `/superIo
 
    The dialog pre-fills defaults for new invitations: Edit on most features, with **Manage users** and **Audit Trail** set to No access. You can adjust any feature before sending.
 
+   The list shows everything the person will have access to, including **Gateways**. Be careful with **Manage Users**: as the note in the form says, a person with Edit there can give anyone any permission, including themselves.
+
    Two surfaces have restricted options:
    - **Audit Trail** — only View or No access (no Edit option, because the audit trail is read-only for everyone)
    - **API Keys** — only Edit or No access (no View option, because API key management is self-service)

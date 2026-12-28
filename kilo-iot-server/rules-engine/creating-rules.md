@@ -40,7 +40,7 @@ Click the three-dot menu (⋮) next to the rule name and select **Edit descripti
 
 The editor opens with a Start event and an End event already on the canvas. A complete rule needs at least:
 
-1. A **Start Event** — the entry point that uses either one sensor's readings or a saved trigger condition
+1. A **Start Event** — the entry point that uses one sensor's readings, a saved trigger condition or a schedule
 2. One or more processing nodes (Script Tasks, Gateways, Enrichment, [Set Alarm](node-reference.md#set-alarm))
 3. An **End Event** — at least one termination point
 
@@ -54,9 +54,9 @@ For a detailed walkthrough of the canvas and available tools, see [Visual Editor
 
 Select the Start Event node and click the **pencil** icon that appears beneath it — that opens its properties panel on the right. First choose what starts the rule:
 
-- **Start source** — **Sensor reading** uses incoming readings from one selected sensor. **Trigger condition** uses signals from a saved [trigger](triggers.md), including further signals while it remains active. The rule must be running; its active hours and execution-rate limits still apply. A trigger can act immediately or after a duration, and it can evaluate one device or several devices independently.
+- **Start source** — **Sensor reading** uses incoming readings from one selected sensor. **Trigger condition** uses signals from a saved [trigger](triggers.md), including further signals while it remains active. **Trigger schedule** starts the rule at a set time, such as every morning at 7. The rule must be running, and its active hours still apply. A trigger can act immediately or after a duration, and it can evaluate one device or several devices independently.
 
-A Start Event uses one source or the other, never both.
+A Start Event uses one source at a time.
 
 **With Start source set to Sensor reading**, configure:
 
@@ -64,6 +64,8 @@ A Start Event uses one source or the other, never both.
 - **Sensor** — Select which sensor on that device to monitor (dropdown, enabled after choosing a device)
 
 **With Start source set to Trigger condition**, the Device and Sensor fields are replaced by a single **Trigger condition** selector. Pick the trigger you built on the [Triggers](triggers.md) tab. This is the path for a condition that must be evaluated before the rule starts, whether that condition is immediate or delayed and whether it watches one device or many. The trigger signal does not contain one sensor-event value, so `vars.value` is unavailable; `vars.device_name` identifies the watched device that met the condition.
+
+**With Start source set to Trigger schedule**, select a saved schedule. The panel shows the next run of this rule. A scheduled run carries no reading, so `vars.value` is unavailable: add an [Enrichment](node-reference.md#enrichment) step to read a sensor. See [How Do I Start a Rule at a Set Time?](triggers.md#how-do-i-start-a-rule-at-a-set-time)
 
 The selector does not create a trigger. If the trigger does not exist yet, save your work before leaving the editor, open **Rules Engine → Triggers**, create it, and then return to this rule. After selecting it, click **Save** at the bottom of the Start Event panel to apply the source to the diagram.
 

@@ -14,7 +14,7 @@ The available types are **Start Event**, **End Event**, **Script Task**, **Exclu
 
 ## Start Event
 
-The Start Event is the entry point of every rule. It decides what sets the rule off — either one device's sensor readings or a saved [trigger](triggers.md) that evaluates a condition for one or more devices. Every rule must have exactly one Start Event.
+The Start Event is the entry point of every rule. It decides what sets the rule off — one device's sensor readings, a saved [trigger](triggers.md) that evaluates a condition for one or more devices, or a schedule. Every rule must have exactly one Start Event.
 
 ### Visual appearance
 
@@ -30,12 +30,13 @@ Select the Start Event on the canvas — a pencil and a bin icon appear beneath 
 
 **Name** — A text field for the node label. Placeholder: *e.g., Fire Alarm*.
 
-**Start source** — A select with two options that decides what the rest of the panel asks for. A Start Event names one source or the other; markup naming both, or neither, is rejected.
+**Start source** — A select with three options that decides what the rest of the panel asks for. A Start Event names exactly one source.
 
 | Option | What the rule starts from |
 |---|---|
-| **Sensor reading** | One device's readings. The rule fires each time that sensor reports. |
-| **Trigger condition** | A saved [trigger](triggers.md). Its condition can act immediately or after a duration and can evaluate one or more devices independently. The trigger signals the rule when the condition qualifies and can signal again while it remains active. The rule must be running, and its active hours and execution-rate limits still apply. |
+| **Sensor reading** | One device's readings. The rule fires each time that sensor reports, even when two readings arrive within a few seconds. |
+| **Trigger condition** | A saved [trigger](triggers.md). Its condition can act immediately or after a duration and can evaluate one or more devices independently. The trigger signals the rule when the condition qualifies and can signal again while it remains active. The rule must be running, and its active hours still apply. |
+| **Trigger schedule** | A saved schedule, such as every morning at 7. The run carries no reading, so `vars.value` is not available; `vars.timestamp` is. See [How Do I Start a Rule at a Set Time?](triggers.md#how-do-i-start-a-rule-at-a-set-time) |
 
 **Event filter** — Shown when **Start source** is **Sensor reading**. A section headed "Define which devices can initiate this rule." containing two fields:
 
@@ -387,7 +388,7 @@ A leak-detection rule binds its Start Event to a leak sensor. An Exclusive Gatew
 
 ## Enrichment
 
-The Enrichment node fetches the most recent reading from another sensor. This lets you make decisions based on data from multiple sensors within a single rule, without needing to create separate rules for each one.
+The Enrichment node reads another sensor: its most recent value, or a value calculated over a period, such as the average of the last 24 hours. This lets you make decisions based on data from multiple sensors within a single rule, without needing to create separate rules for each one.
 
 ### Visual appearance
 
@@ -399,6 +400,7 @@ A rounded rectangle with a download icon in the upper-left corner.
 - Check a humidity sensor before deciding whether a temperature spike is concerning
 - Correlate a CO2 reading with an occupancy sensor to determine if elevated levels are expected
 - Verify a reference sensor before triggering an alarm
+- Decide on the average of a whole day, so one short jump does not cause an alarm
 
 ### Properties panel
 
@@ -411,13 +413,46 @@ The panel header reads **"Data Enrichment"** with the subtext: *"Attach relevant
 | **Sensor** | Filtered dropdown. Disabled until a device is selected. Shows only sensors belonging to the chosen device. |
 | **Output variable** | A text field for the variable name under which the fetched data is stored. Placeholder: *User metadata*. After the node executes, the result is available as `vars.<output_variable>`. |
 
-**Historical data** — A block under the sensor fields, headed **Historical data** with the subtext *"Choose the time period to use and how the value is calculated from that period."* Under **Value**, select **Latest value** (*"Use the most recent value available when the rule runs."*). The node then fetches the sensor's most recent reading. Rules created before this option existed open with **Latest value** already selected and need no change.
+**Historical data** — A block under the sensor fields, headed **Historical data** with the subtext *"Choose the time period to use and how the value is calculated from that period."* Under **Value**, select **Latest value** (*"Use the most recent value available when the rule runs."*). The node then fetches the sensor's most recent reading. Rules created before this option existed open with **Latest value** already selected and need no change. Select **Over time** to calculate a value from all readings of a period; see [Calculate a value over time](#calculate-a-value-over-time).
 
 **Inputs** — A list of input parameters. Each entry has a name, a type indicator (locked to "Expression"), and a CEL expression field. Add entries with **+ Add input**. Remove with the delete button.
 
 **Outputs** — Same structure as Inputs, with its own **+ Add output** button.
 
 **Save / Cancel** — At the bottom of the panel.
+
+### Calculate a value over time
+
+A single reading can mislead: someone leaves the cold room door open for a minute and the temperature jumps. With **Over time**, the rule uses all readings of a period instead.
+
+1. Under **Value**, select **Over time**. It is available for sensors that report numbers.
+2. Choose the **Time range**:
+
+| Time range | What it covers |
+|---|---|
+| **Last 24 hours** | The 24 hours before the rule runs |
+| **Last 7 days** | The 7 days before the rule runs |
+| **Last month** | From the same date and time last month until the rule runs |
+| **Rolling range** | The last days, weeks or months; you enter how many |
+| **Recurring range** | Part of a calendar day, week, month or year, such as the whole of yesterday or the first 5 days of every month. Uses the rule's time zone; weeks start on Monday |
+
+3. Choose the **Calculation method**:
+
+| Method | Result |
+|---|---|
+| **Average** | The average of the readings. Frequent readings weigh more than rare ones |
+| **Total** | The sum of the readings. Not for meters that already count up |
+| **Minimum** / **Maximum** | The lowest or the highest reading |
+| **Change during period** | The last reading minus the first. Use it for meters that count up, such as water or energy |
+| **Range** | The highest reading minus the lowest |
+
+<figure><img src="../../.gitbook/assets/kilo-rule-day-average.jpg" alt="The Data Enrichment panel in Kilo with Over time selected, Last 24 hours and Average"><figcaption><p>This step gives the rule the average of the last 24 hours.</p></figcaption></figure>
+
+The result is available as `vars.<variable_name>.value`. `from_ms` and `to_ms` hold the start and end of the period, and `readings_count` the number of readings used.
+
+How far back you can go depends on how long your plan keeps readings. A period that needs a bigger plan stays in the list with the plan's name beside it, for example **Available on Starter**.
+
+If the period contains no readings, the step fails. Add an error branch, as described under [Error handling](#error-handling).
 
 ### How enriched data is structured
 
