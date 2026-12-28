@@ -100,6 +100,8 @@ The distinction worth holding onto is between the automations the assistant *wri
 
 The assistant builds saved workflows for monitoring, calculations, decisions, and alarms. To add an equipment action, use the visual editor’s **Execute Command** node and select a saved device command. Review its parameters and feedback before deploying that rule. Directly running a saved command from chat is a separate operation.
 
+Some rules are edited only in the rule editor: rules with **Active hours**, rules that start from a trigger or a schedule, and rules that [calculate a value over time](../rules-engine/node-reference.md#calculate-a-value-over-time). If you ask Kilo AI to change one of them, it leaves the rule as it is and sends you to the editor, so none of these settings get lost.
+
 And nothing here replaces the manual route: the device's **Commands & States** tab and a dashboard [Control widget](../dashboards/adding-widgets/control-widget.md) are still there for one-tap operation.
 
 ## Creating a saved trigger

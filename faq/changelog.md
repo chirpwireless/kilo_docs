@@ -36,6 +36,8 @@ For example, every morning at 7, before your team arrives, Kilo looks at the lat
 
 <figure><img src="../.gitbook/assets/kilo-rule-set-time.jpg" alt="The Kilo window for choosing when a rule starts: every day at 07:00, with the next three start times"><figcaption><p>Choose the days and the time. Kilo shows when the rule will start next.</p></figcaption></figure>
 
+[→ Start a rule at a set time](../kilo-iot-server/rules-engine/triggers.md)
+
 ***
 
 **Fewer false alarms: use the average of a day instead of one measurement**
@@ -45,6 +47,8 @@ In Kilo, a rule decides when you get an alarm, for example when the cold room is
 You can also use the lowest or highest value, or the sum, for example to add up the water used in a day. Your existing rules do not change by themselves. You can keep one as a fast alarm for emergencies and add a second one for the daily average. How long the period can be depends on your paid plan.
 
 <figure><img src="../.gitbook/assets/kilo-rule-day-average.jpg" alt="A Kilo rule open in the editor, set to use the average of the last 24 hours of a sensor"><figcaption><p>This rule uses the average of the last 24 hours.</p></figcaption></figure>
+
+[→ Calculate an average in a rule](../kilo-iot-server/rules-engine/node-reference.md)
 
 ***
 
@@ -56,6 +60,8 @@ If the sensor reports the same leak several times in a row, you still get one al
 
 <figure><img src="../.gitbook/assets/kilo-alarm-list.jpg" alt="The Alarm page in Kilo with a list of alarms and the time of each one"><figcaption><p>The Alarm page shows what happened and when.</p></figcaption></figure>
 
+[→ Rules Engine](../kilo-iot-server/rules-engine/README.md)
+
 ***
 
 **See at a glance which devices stopped sending measurements**
@@ -66,6 +72,8 @@ Press **Silent** to see only the devices that used to send measurements and then
 
 <figure><img src="../.gitbook/assets/kilo-devices-silent-no-data.jpg" alt="The Devices page in Kilo with the Silent and No data buttons next to the search field"><figcaption><p>The two new buttons are next to the search field.</p></figcaption></figure>
 
+[→ Devices](../kilo-iot-server/devices/README.md)
+
 ***
 
 **Show only some of your devices, for example everything in one building**
@@ -75,6 +83,8 @@ If you have many devices, the full list is long. In Kilo you can put everything 
 You can also show only the devices of one product model, for example when you want to replace all sensors of an old type, or only one connection type, for example all devices that use long-range radio (LoRaWAN). And if you know only the ID number of a device and not its name, type the number into the search field.
 
 <figure><img src="../.gitbook/assets/kilo-devices-add-filter.jpg" alt="The Devices page in Kilo with the Add filter menu open: Application, Model and Connection"><figcaption><p>Press Add filter and choose what to show.</p></figcaption></figure>
+
+[→ Devices](../kilo-iot-server/devices/README.md)
 
 ***
 
@@ -90,6 +100,8 @@ If the device has not been in contact for a while, you see the message "Device i
 
 <figure><img src="../.gitbook/assets/kilo-command-status.jpg" alt="A device in Kilo after a command was sent: a green Delivered message and a list of earlier commands"><figcaption><p>The result of the last command is at the top, earlier ones are in the list.</p></figcaption></figure>
 
+[→ Executing Commands](../kilo-iot-server/devices/commands/executing-commands.md)
+
 ***
 
 **Extra protection against someone taking over your organization**
@@ -100,6 +112,8 @@ The change can be made only in the settings: Kilo AI, the chat assistant inside 
 
 <figure><img src="../.gitbook/assets/kilo-organization-owner.jpg" alt="The Organization settings page in Kilo with the name of the organization and its owner"><figcaption><p>The owner is changed in the organization settings.</p></figcaption></figure>
 
+[→ Organization Settings](../kilo-iot-server/account/organization-settings.md)
+
 ***
 
 **You can now delete your account or your organization yourself**
@@ -109,6 +123,8 @@ Until now, only some customers could do this. Now everyone can. Deleting your ac
 The deletion happens seven days later. Kilo shows you the exact date, and until then you can stop it. On that date the data is erased for good. If you deleted an organization, its paid plan ends too, and there are no further charges.
 
 <figure><img src="../.gitbook/assets/delete-organization.jpg" alt="The Delete organization window in Kilo showing the deletion date and what will be erased"><figcaption><p>You see the exact date, and you can stop the deletion until then.</p></figcaption></figure>
+
+[→ Deleting your account](../kilo-iot-server/settings/profile-settings.md)
 
 ***
 

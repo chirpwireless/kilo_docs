@@ -27,7 +27,7 @@ Kilo's web app asks for your cookie consent in a banner the first time you open 
 
 Not completely, on its own. Cancelling a subscription, deleting a conversation, closing your account and asking for your data to be erased are different actions:
 
-* **Delete my account** in [Profile Settings](../kilo-iot-server/settings/profile-settings.md) sends a deletion request that the team handles; it is not immediate.
+* **Delete my account** in [Profile Settings](../kilo-iot-server/settings/profile-settings.md) schedules the deletion of your account and of the organizations that belong only to you. It happens seven days later, and you can cancel it until then.
 * Closing an account does not yet delete every conversation and record across all systems automatically.
 * Backups expire on their own schedule, and deleted data must be kept out of use and must not come back if a backup is restored.
 

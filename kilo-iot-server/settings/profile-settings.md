@@ -52,4 +52,18 @@ Your choice applies to the browser you are using. Repeat it in each browser wher
 
 ## Deleting Your Account
 
-At the bottom of the profile page, click **Delete my account**. A confirmation dialog asks: "Are you sure you want to delete your account?" Click **Yes, delete profile** to submit the request. This sends a deletion request to the support team — you will see a confirmation: "Your request has been submitted." Account deletion is handled by the team and is not immediate. Once your account is deleted, any session still open on another device stops working within about a minute.
+You can delete your account yourself, and you have seven days to change your mind.
+
+1. At the bottom of the page, click **Delete my account**. Kilo shows the exact date your account will be deleted and lists the organizations that belong only to you, because they are deleted with it.
+2. Type **DELETE** and click **Schedule deletion**.
+3. Sign in again to confirm that it is really you. Kilo then brings you back and schedules the deletion.
+
+If you own an organization that has other members, Kilo asks you to transfer the ownership or delete that organization first.
+
+**Changed your mind?** Sign in before the date and click **Restore account**. Until then this is the only screen you see, while your devices, rules and alarms keep working as usual.
+
+**On the date,** your account and the organizations that belong only to you are erased for good, including their devices, readings, rules, alarms, files and AI chats. You also lose access to organizations you were invited to, and your API keys stop working. Subscriptions are canceled without a refund. The data is not exported, so save anything you want to keep first.
+
+Some records stay for legal and security reasons, such as billing records and the [Audit Trail](../reports/audit-trail.md), and backups expire on their own schedule. Camera data in Lens is not covered yet; ask for its removal through [Get Help](../help/get-help.md).
+
+To delete an organization and keep your account, see [Deleting an Organization](../account/organization-settings.md#deleting-an-organization).

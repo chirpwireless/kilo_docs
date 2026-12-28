@@ -56,7 +56,7 @@ Clearing can request resolution of associated trigger alarms through connected r
 
 ## Can an active trigger run a rule again?
 
-Yes. Further readings can signal the same active occurrence again. Connected rules may run again, subject to execution-rate limits and their active hours. A device command in the rule may therefore be sent more than once.
+Yes. Further readings can signal the same active occurrence again. Connected rules run again if their active hours allow it. A device command in the rule may therefore be sent more than once, but the same **Execute Command** step sends at most one command every 10 seconds.
 
 This is separate from alarm notification intervals, which belong to the alarm definition. Trigger duration controls how long a condition must qualify; it is not an interval between rule executions or notifications.
 
