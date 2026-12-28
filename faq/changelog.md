@@ -58,7 +58,7 @@ Imagine a water leak sensor. It reports "dry", and two seconds later it reports 
 
 If the sensor reports the same leak several times in a row, you still get one alarm, not one for every report.
 
-[→ Rules Engine](../kilo-iot-server/rules-engine/README.md)
+Learn more: [Rules Engine](../kilo-iot-server/rules-engine/README.md)
 
 ***
 
@@ -108,7 +108,7 @@ Everything your company has in Kilo, such as devices, measurements and alarms, i
 
 The change can be made only in the settings: Kilo AI, the chat assistant inside Kilo, cannot do it for you.
 
-[→ Organization Settings](../kilo-iot-server/account/organization-settings.md)
+Learn more: [Organization Settings](../kilo-iot-server/account/organization-settings.md)
 
 ***
 
