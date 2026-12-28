@@ -58,8 +58,6 @@ Imagine a water leak sensor. It reports "dry", and two seconds later it reports 
 
 If the sensor reports the same leak several times in a row, you still get one alarm, not one for every report.
 
-<figure><img src="../.gitbook/assets/kilo-alarm-list.jpg" alt="The Alarm page in Kilo with a list of alarms and the time of each one"><figcaption><p>The Alarm page shows what happened and when.</p></figcaption></figure>
-
 [→ Rules Engine](../kilo-iot-server/rules-engine/README.md)
 
 ***
@@ -70,7 +68,7 @@ The Devices page in Kilo lists all the sensors and other equipment you connected
 
 Press **Silent** to see only the devices that used to send measurements and then stopped. Perhaps the battery is empty. Press **No data** to see only the devices from which Kilo has no measurements yet. Perhaps the installation is not finished. The number on each button tells you how many devices are in that group.
 
-<figure><img src="../.gitbook/assets/kilo-devices-silent-no-data.jpg" alt="The Devices page in Kilo with the Silent and No data buttons next to the search field"><figcaption><p>The two new buttons are next to the search field.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/kilo-devices-silent-no-data.jpg" alt="The Devices page in Kilo with the No data button pressed: the list shows only the two devices that have not sent any data yet"><figcaption><p>No data is pressed, so the list shows only the devices that have not sent anything yet.</p></figcaption></figure>
 
 [→ Devices](../kilo-iot-server/devices/README.md)
 
@@ -82,7 +80,7 @@ If you have many devices, the full list is long. In Kilo you can put everything 
 
 You can also show only the devices of one product model, for example when you want to replace all sensors of an old type, or only one connection type, for example all devices that use long-range radio (LoRaWAN). And if you know only the ID number of a device and not its name, type the number into the search field.
 
-<figure><img src="../.gitbook/assets/kilo-devices-add-filter.jpg" alt="The Devices page in Kilo with the Add filter menu open: Application, Model and Connection"><figcaption><p>Press Add filter and choose what to show.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/kilo-devices-add-filter.jpg" alt="The Devices page in Kilo showing only the three devices of the application Building A"><figcaption><p>Only the devices of Building A are shown.</p></figcaption></figure>
 
 [→ Devices](../kilo-iot-server/devices/README.md)
 
@@ -109,8 +107,6 @@ If the device has not been in contact for a while, you see the message "Device i
 Everything your company has in Kilo, such as devices, measurements and alarms, is kept together in one place called an organization. One person is its owner and can make a colleague the new owner. Until now, that needed only a few clicks, so somebody could have done it at the owner's unlocked computer. Now Kilo asks the owner to sign in again first.
 
 The change can be made only in the settings: Kilo AI, the chat assistant inside Kilo, cannot do it for you.
-
-<figure><img src="../.gitbook/assets/kilo-organization-owner.jpg" alt="The Organization settings page in Kilo with the name of the organization and its owner"><figcaption><p>The owner is changed in the organization settings.</p></figcaption></figure>
 
 [→ Organization Settings](../kilo-iot-server/account/organization-settings.md)
 
