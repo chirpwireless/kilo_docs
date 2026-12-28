@@ -24,7 +24,7 @@ Kilo is an online service that collects measurements from your devices, such as 
 * **Easy-to-understand messages** — When you switch on a pump from Kilo, you now see in plain words what happened to your command, instead of a technical code. Kilo also warns you if the device is offline.
 * **Extra protection for your organization** — Your organization in Kilo holds all your devices, data and settings. Before its ownership can go to another person, Kilo now asks the current owner to sign in again.
 * **You can now delete your account yourself** — You can delete your own account. The owner can also delete the whole organization, meaning everything your company has in Kilo. In both cases you have seven days to stop the deletion. When an organization is deleted, all its data is erased and its paid plan ends.
-* **Smaller improvements** — The chat assistant in Kilo finds your sensors by name, measurements shown inside the 3D picture of a large building are easier to read, and when you invite a colleague you see what they will have access to.
+* **Smaller improvements** — The chat assistant in Kilo can now find your sensors by name, measurements shown inside the 3D picture of a large building are easier to read, and when you invite a colleague you see what they will have access to.
 
 ***
 
