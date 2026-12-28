@@ -12,10 +12,15 @@
  * followed by the email body in Markdown.
  *
  * Safety: every image and link must resolve before anything is created; the test copy goes out
- * first; a campaign that has already started, finished or been scheduled is never touched again.
+ * first and TEST_WAIT_MINUTES pass before the real send (delete the draft in listmonk or cancel the
+ * workflow run to stop it); a campaign that has already started, finished or been scheduled is never
+ * touched again. While it sends, the share of returned emails is watched: above MAX_BOUNCE_SHARE the
+ * campaign is paused, because Amazon SES reviews the whole account at 5% and the platform's alarm
+ * emails go through the same account.
  *
  * Env: LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND (Kilo|Chirp), TEST_EMAILS (comma list),
- *      FILES (newline list of changed mailing/*.md paths), DRY_RUN=1 to validate only.
+ *      FILES (newline list of changed mailing/*.md paths), DRY_RUN=1 to validate only,
+ *      TEST_WAIT_MINUTES (default 20), WATCH_MINUTES (default 340), POLL_SECONDS (default 60).
  */
 
 import { readFile } from 'node:fs/promises';
@@ -23,6 +28,11 @@ import path from 'node:path';
 import process from 'node:process';
 
 const { LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND, TEST_EMAILS = '', FILES = '', DRY_RUN } = process.env;
+const TEST_WAIT_MINUTES = Number(process.env.TEST_WAIT_MINUTES ?? 20);
+const WATCH_MINUTES = Number(process.env.WATCH_MINUTES ?? 340);
+const POLL_SECONDS = Number(process.env.POLL_SECONDS ?? 60);
+const MAX_BOUNCE_SHARE = 0.04;
+const MIN_SENT_TO_JUDGE = 300;
 const DONE_STATES = new Set(['running', 'finished', 'scheduled', 'paused', 'cancelled']);
 
 const fail = (msg) => {
@@ -83,6 +93,28 @@ const api = async (method, route, body) => {
   return json.data;
 };
 
+const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+
+/** Follows a running campaign and pauses it when too many emails come back. */
+const watch = async (id, name) => {
+  const deadline = Date.now() + WATCH_MINUTES * 60_000;
+  let printed = '';
+  while (Date.now() < deadline) {
+    await sleep(POLL_SECONDS);
+    const { status, sent = 0, to_send: toSend = 0, bounces = 0 } = await api('GET', `/api/campaigns/${id}`);
+    const line = `  ${name}: ${status}, ${sent} of ${toSend} sent, ${bounces} returned`;
+    if (line !== printed) console.log((printed = line));
+
+    if (sent >= MIN_SENT_TO_JUDGE && bounces / sent > MAX_BOUNCE_SHARE) {
+      if (status === 'running') await api('PUT', `/api/campaigns/${id}/status`, { status: 'paused' });
+      throw new Error(`paused: ${bounces} of ${sent} emails came back, more than ${MAX_BOUNCE_SHARE * 100}%`);
+    }
+    if (status === 'finished') return;
+    if (status !== 'running') throw new Error(`${name} is ${status}; ${sent} of ${toSend} were sent`);
+  }
+  console.log(`• ${name} is still sending after ${WATCH_MINUTES} minutes; the watch ends here, sending goes on.`);
+};
+
 const processFile = async (file) => {
   const version = path.basename(file, '.md');
   const { meta, body } = parseFrontMatter(await readFile(file, 'utf8'));
@@ -139,8 +171,15 @@ const processFile = async (file) => {
     await api('PUT', `/api/campaigns/${campaign.id}/status`, { status: 'scheduled' });
     console.log(`✓ scheduled for ${sendAt.toISOString()}`);
   } else {
+    if (testTo.length && TEST_WAIT_MINUTES > 0) {
+      console.log(`• look at the test copy; sending starts in ${TEST_WAIT_MINUTES} minutes`);
+      await sleep(TEST_WAIT_MINUTES * 60);
+      const now = await api('GET', `/api/campaigns/${campaign.id}`);
+      if (now.status !== 'draft') throw new Error(`stopped: the campaign is ${now.status}, not a draft any more`);
+    }
     await api('PUT', `/api/campaigns/${campaign.id}/status`, { status: 'running' });
     console.log('✓ sending now');
+    await watch(campaign.id, name);
   }
 };
 
