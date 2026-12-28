@@ -34,9 +34,9 @@ The command is sent to the device and the platform begins tracking it according 
 
 ## When a device is offline
 
-The States view disables **Execute** when the device's last-seen time is more than 30 minutes ago. The banner shows when it was last seen. This is separate from reception diagnostics, which uses the configured reporting interval: a healthy hourly device can therefore show as offline for interactive commands between reports.
+When a device has been silent for three of its sending intervals, the States view shows a **Device is offline** warning with the time it was last seen. A sensor that reports once an hour is therefore not called offline between two reports. The warning does not block anything: you can still select **Execute**, but the device may not receive the command until it reconnects.
 
-If no last-seen time is available, this banner does not establish reachability. Check the connection and fresh telemetry. After sending, review **Recent executions** for delivery or verification results before deciding whether to send again.
+If no last-seen time is available, the missing warning does not establish reachability. Check the connection and fresh telemetry. After sending, review **Recent executions** for delivery or verification results before deciding whether to send again.
 
 ## Recent executions
 

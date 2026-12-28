@@ -18,7 +18,9 @@ Open **Devices** in the main menu.
 
 - **Add device** (top right) starts the registration flow for a new device. See [Registering Devices](registering-devices.md).
 - **Metrics** opens the shared metric catalog. See [Metrics](metric-templates.md).
-- **Search by name** filters the list as you type.
+- **Search** finds a device by its name, EUI or device ID as you type.
+- **Silent** shows only the devices that used to send data and then stopped: nothing has arrived for three of the device's sending intervals. **No data** shows only the devices that have no readings yet. The number on each button is the number of such devices.
+- **Add filter** narrows the list by **Application** (the group a device belongs to), **Model** or **Connection**. The filters are part of the page address, so you can copy the link and send it to a colleague in your organization.
 - The **Device name** and **Creation date** headers sort the table. The **Status** column shows when each device last reported; the time and the dot update on their own while the page is open, so you do not need to refresh.
 - **Edit** opens the device editor (see [Emulated Devices](emulated-devices.md#what-does-each-tab-of-the-device-editor-show) for a tour of its tabs), **Clone** creates a copy, and **Delete** removes the device after a confirmation.
 
