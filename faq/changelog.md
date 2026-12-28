@@ -16,14 +16,14 @@ Kilo is an online service that collects measurements from your devices, such as 
 
 #### What's in This Release
 
-* **Check a measurement at a set time, for example every morning at 7** — Kilo can now look at a measurement at the time you choose, such as the cold room temperature every morning at 7, and send you an alarm if it is too high.
-* **Fewer false alarms: use the average of a day instead of one measurement** — Someone opens the cold room door and the temperature jumps for a minute. You can now tell Kilo to look at the average of the last 24 hours, so a short jump does not cause an alarm.
-* **Get the alarm even if a sensor sends two measurements within seconds** — Until now, Kilo could skip a measurement that came less than 10 seconds after the previous one. Now it checks every measurement, so a sudden water leak is not missed.
-* **See at a glance which devices stopped sending measurements** — The list of your devices has two new buttons. "Silent" shows devices that stopped sending measurements, for example because the battery is empty. "No data" shows devices that have not sent any yet.
-* **Show only some of your devices, for example everything in one building** — If you group your devices in Kilo, for example one group per building, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
-* **Easy-to-understand messages when you control a device from Kilo** — When you switch on a pump from Kilo, you now see in plain words what happened to your command, instead of a technical code. Kilo also warns you if the device is offline.
-* **Extra protection against someone taking over your organization** — Your organization in Kilo holds all your devices, data and settings. Before its ownership can go to another person, Kilo now asks the current owner to sign in again.
-* **You can now delete your account or your organization yourself** — You can delete your own account. The owner can also delete the whole organization, meaning everything your company has in Kilo. In both cases you have seven days to stop the deletion. When an organization is deleted, all its data is erased and its paid plan ends.
+* **Check a measurement at a set time** — Kilo can now look at a measurement at the time you choose, such as the cold room temperature every morning at 7, and send you an alarm if it is too high.
+* **Fewer false alarms** — Someone opens the cold room door and the temperature jumps for a minute. You can now tell Kilo to look at the average of the last 24 hours, so a short jump does not cause an alarm.
+* **Get the alarm even for quick changes** — Until now, Kilo could skip a measurement that came less than 10 seconds after the previous one. Now it checks every measurement, so a sudden water leak is not missed.
+* **See at a glance which devices went silent** — The list of your devices has two new buttons. "Silent" shows devices that stopped sending measurements, for example because the battery is empty. "No data" shows devices that have not sent any yet.
+* **Show only some of your devices** — If you group your devices in Kilo, for example one group per building, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
+* **Easy-to-understand messages** — When you switch on a pump from Kilo, you now see in plain words what happened to your command, instead of a technical code. Kilo also warns you if the device is offline.
+* **Extra protection for your organization** — Your organization in Kilo holds all your devices, data and settings. Before its ownership can go to another person, Kilo now asks the current owner to sign in again.
+* **You can now delete your account yourself** — You can delete your own account. The owner can also delete the whole organization, meaning everything your company has in Kilo. In both cases you have seven days to stop the deletion. When an organization is deleted, all its data is erased and its paid plan ends.
 * **Smaller improvements** — The chat assistant in Kilo finds your sensors by name, measurements shown inside the 3D picture of a large building are easier to read, and when you invite a colleague you see what they will have access to.
 
 ***
