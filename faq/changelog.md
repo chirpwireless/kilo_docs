@@ -10,7 +10,7 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.13.0.jpg" alt="Kilo IoT Server 3.13.0 release banner"><figcaption></figcaption></figure>
 
-Kilo is an online service that collects measurements from your devices, such as temperature sensors and water leak sensors, and sends you an alarm when something is wrong. With version 3.13.0 you can have a measurement checked at a time you choose, get fewer false alarms, and quickly see which devices stopped sending measurements.
+Release 3.13.0 helps you notice problems sooner and get fewer false alarms. Your rules can now start at a set time, such as every morning at 7, and use the average of a whole day instead of a single measurement. The Devices page now shows you which devices stopped sending data. And your organization is better protected: it can no longer be handed over to someone else without signing in again.
 
 ***
 
