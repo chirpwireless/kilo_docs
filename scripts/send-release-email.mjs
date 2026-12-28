@@ -12,15 +12,17 @@
  * followed by the email body in Markdown.
  *
  * Safety: every image and link must resolve before anything is created; the test copy goes out
- * first and TEST_WAIT_MINUTES pass before the real send (delete the draft in listmonk or cancel the
- * workflow run to stop it; once it is sending, only pausing the campaign in listmonk stops it); a campaign that has already started, finished or been scheduled is never
+ * first and the real send starts as soon as somebody has checked it: a commit status
+ * "release-email/<version>" on the merge commit, success = send, failure = stop. Without it nothing
+ * goes out after CHECK_MINUTES. Once it is sending, only pausing the campaign in listmonk stops it; a campaign that has already started, finished or been scheduled is never
  * touched again. While it sends, the share of returned emails is watched: above MAX_BOUNCE_SHARE the
  * campaign is paused, because Amazon SES reviews the whole account at 5% and the platform's alarm
  * emails go through the same account.
  *
  * Env: LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND (Kilo|Chirp), TEST_EMAILS (comma list),
  *      FILES (newline list of changed mailing/*.md paths), DRY_RUN=1 to validate only,
- *      TEST_WAIT_MINUTES (default 20), WATCH_MINUTES (default 320), POLL_SECONDS (default 60),
+ *      CHECK_MINUTES (default 20), CHECK_POLL_SECONDS (default 10), GITHUB_TOKEN, GITHUB_REPOSITORY and
+ *      GITHUB_SHA to read the check, WATCH_MINUTES (default 320), POLL_SECONDS (default 60),
  *      WATCH_ONLY=1 to go on watching a campaign that is already sending; it never starts one.
  */
 
@@ -29,7 +31,9 @@ import path from 'node:path';
 import process from 'node:process';
 
 const { LISTMONK_URL, LISTMONK_USER, LISTMONK_TOKEN, BRAND, TEST_EMAILS = '', FILES = '', DRY_RUN, WATCH_ONLY } = process.env;
-const TEST_WAIT_MINUTES = Number(process.env.TEST_WAIT_MINUTES ?? 20);
+const { GITHUB_API_URL = 'https://api.github.com', GITHUB_REPOSITORY, GITHUB_SHA, GITHUB_TOKEN } = process.env;
+const CHECK_MINUTES = Number(process.env.CHECK_MINUTES ?? 20);
+const CHECK_POLL_SECONDS = Number(process.env.CHECK_POLL_SECONDS ?? 10);
 const WATCH_MINUTES = Number(process.env.WATCH_MINUTES ?? 320);
 const POLL_SECONDS = Number(process.env.POLL_SECONDS ?? 60);
 const MAX_BOUNCE_SHARE = 0.04;
@@ -96,6 +100,36 @@ const api = async (method, route, body) => {
 };
 
 const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+
+/** The newest verdict on the test copy given after it was sent; an older one belongs to an earlier copy. */
+const readCheck = async (context, since) => {
+  const res = await fetch(`${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/statuses?per_page=100`, {
+    headers: { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' },
+  });
+  if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+  return (await res.json()).find((s) => s.context === context && new Date(s.created_at) >= since);
+};
+
+/** Returns once the test copy is approved; throws when it is rejected or nobody checked it in time. */
+const waitForCheck = async (version, since) => {
+  const context = `release-email/${version}`;
+  const deadline = Date.now() + CHECK_MINUTES * 60_000;
+  let lastError = '';
+  console.log(`• waiting for the check "${context}" on ${GITHUB_SHA}, at most ${CHECK_MINUTES} minutes`);
+  while (Date.now() < deadline) {
+    let check;
+    try {
+      check = await readCheck(context, since);
+      lastError = '';
+    } catch (e) {
+      lastError = `; last problem: ${e.message}`;
+    }
+    if (check?.state === 'success') return;
+    if (check?.state === 'failure' || check?.state === 'error') throw new Error(`stopped: the test copy was rejected (${check.description || 'no reason given'})`);
+    await sleep(CHECK_POLL_SECONDS);
+  }
+  throw new Error(`nothing sent: the test copy was not approved within ${CHECK_MINUTES} minutes${lastError}`);
+};
 
 /** Follows a running campaign and pauses it when too many emails come back. */
 const watch = async (id, name) => {
@@ -179,6 +213,7 @@ const processFile = async (file) => {
   const campaign = existing ? await api('PUT', `/api/campaigns/${existing.id}`, payload) : await api('POST', '/api/campaigns', payload);
   console.log(`✓ ${existing ? 'updated' : 'created'} campaign "${name}" (id ${campaign.id})`);
 
+  const testSentAt = new Date(Math.floor(Date.now() / 1000) * 1000);
   const testTo = TEST_EMAILS.split(',').map((s) => s.trim()).filter(Boolean);
   if (testTo.length) {
     await api('POST', `/api/campaigns/${campaign.id}/test`, { ...payload, template_id: campaign.template_id, subscribers: testTo });
@@ -192,12 +227,9 @@ const processFile = async (file) => {
     await api('PUT', `/api/campaigns/${campaign.id}/status`, { status: 'scheduled' });
     console.log(`✓ scheduled for ${sendAt.toISOString()}`);
   } else {
-    if (testTo.length && TEST_WAIT_MINUTES > 0) {
-      console.log(`• look at the test copy; sending starts in ${TEST_WAIT_MINUTES} minutes`);
-      await sleep(TEST_WAIT_MINUTES * 60);
-      const now = await api('GET', `/api/campaigns/${campaign.id}`);
-      if (now.status !== 'draft') throw new Error(`stopped: the campaign is ${now.status}, not a draft any more`);
-    }
+    await waitForCheck(version, testSentAt);
+    const now = await api('GET', `/api/campaigns/${campaign.id}`);
+    if (now.status !== 'draft') throw new Error(`stopped: the campaign is ${now.status}, not a draft any more`);
     await api('PUT', `/api/campaigns/${campaign.id}/status`, { status: 'running' });
     console.log('✓ sending now');
     await watch(campaign.id, name);
@@ -205,7 +237,7 @@ const processFile = async (file) => {
 };
 
 const main = async () => {
-  if (!DRY_RUN) for (const k of ['LISTMONK_URL', 'LISTMONK_USER', 'LISTMONK_TOKEN', 'BRAND']) if (!process.env[k]) throw new Error(`${k} is not set`);
+  if (!DRY_RUN) for (const k of ['LISTMONK_URL', 'LISTMONK_USER', 'LISTMONK_TOKEN', 'BRAND', ...(WATCH_ONLY ? [] : ['GITHUB_REPOSITORY', 'GITHUB_SHA', 'GITHUB_TOKEN'])]) if (!process.env[k]) throw new Error(`${k} is not set`);
   const files = FILES.split('\n').map((f) => f.trim()).filter((f) => /^mailing\/[^/]+\.md$/.test(f) && !/README\.md$/i.test(f));
   if (!files.length) return console.log('No release email files changed.');
   for (const f of files) {

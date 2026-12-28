@@ -10,6 +10,10 @@ concurrency:
   group: release-email
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  statuses: read
+
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -41,6 +45,7 @@ jobs:
           LISTMONK_URL: ${{ vars.LISTMONK_URL }}
           BRAND: ${{ vars.LISTMONK_BRAND }}
           TEST_EMAILS: ${{ vars.LISTMONK_TEST_EMAILS }}
+          GITHUB_TOKEN: ${{ github.token }}
           LISTMONK_USER: release-email
           LISTMONK_TOKEN: ${{ secrets.LISTMONK_TOKEN }}
         run: node scripts/send-release-email.mjs
