@@ -98,7 +98,7 @@ The `rekey` block of `values.yaml` controls the pre-upgrade hook. The procedure 
 
 - BSSCI sessions survive a service center restart or crash, so base stations resume instead of starting over. A base station that starts a new session discards its state, and the downlinks it held are queued again.
 - A base station may complete its own operations out of order. Stations that sent the next uplink before completing the previous one used to be disconnected on every such overlap.
-- Every private key download and every key reveal is written to the [Audit Log](audit-log-and-errors-center.md) before the secret is handed out.
+- Every private key download is written to the [Audit Log](audit-log-and-errors-center.md) before the secret is handed out.
 - The `protocol.roaming.cache_*` and `enable_audit_trail` settings now take effect, and every reception is judged against the tenant of the base station that received it.
 - A downlink result (`dlDataRes`) reaches only the Application Center that queued the downlink, not every Application Center of the tenant. Results of downlinks queued over gRPC or MQTT stay on those channels. A downlink queued before the upgrade whose records name no Application Center, or several, is reported to none; the upgrade preflight lists them (migration 000184).
 - An Application Center's `queId` is unique only among the in-flight downlinks of its own organization, so another organization's use of the same id no longer causes an `EEXIST` refusal (migration 000172).
