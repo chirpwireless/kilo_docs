@@ -61,7 +61,7 @@ Kilo AI is the chat assistant inside Kilo. You can ask it which sensor you need,
 
 Now it searches our store and shows you the sensors that fit, each with a photo, a short description and a link. The ones that fit best are marked **Recommended**.
 
-For example, ask "Which sensor can I buy to measure temperature and humidity in a server room?" Kilo AI explains the differences, and you open the product with one click.
+For example, ask "Which sensor can I buy to measure temperature and humidity in a server room?" Kilo AI explains the differences, and you open the product with one click. The product texts come from our store, so some of them are in German.
 
 <figure><img src="../.gitbook/assets/kilo-ai-sensor-to-buy.jpg" alt="Kilo AI answers which sensor to buy for a server room: a short comparison and a product card marked Recommended, with photo, description and the link Open in catalog"><figcaption><p>Kilo AI compares sensors for a server room. This one is marked as recommended, and the link opens it in the store.</p></figcaption></figure>
 

@@ -81,8 +81,8 @@ For Certification, the **Client Certificate** and **Private Key** files form the
 
    | Field | Required | Details |
    |-------|----------|---------|
-   | **Name** | Yes | Operational label, for example `Plant 3 Mosquitto` or `North America Broker Cluster`. |
-   | **Broker URL** | Yes | Full URL with scheme and port, for example `mqtts://broker.facility.example.com:8883`. The line below it, **Supported ports: …**, lists the ports Kilo will connect to; the list comes from the platform, and a URL on any other port cannot be saved. |
+   | **Name** | Yes | Operational label, for example `Warehouse broker`. |
+   | **Broker URL** | Yes | Full URL with scheme and port, for example `mqtts://iot.example.com:8883`. The line below it, **Supported ports: …**, lists the ports Kilo will connect to; the list comes from the platform, and a URL on any other port cannot be saved. |
 
 5. In **Transport**, set the encryption and the topics. Switching **Encrypt the connection (TLS)** on adds **CA Certificate** and **Server name (SNI)** to the form.
 
