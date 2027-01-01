@@ -11,7 +11,7 @@ Create a key with the required scopes in [Settings → API Keys](../settings/api
 ## How requests authenticate
 
 - **`X-API-Key`** — your API key (format `kilo_<key>`). Send it on every request.
-- **`X-Organization-Id`** — the organization the request acts in. It must match the organization the key was created in. This header is required by the authentication gateway. If an operation also uses an `organizationId` query parameter, it does not replace the header.
+- **`X-Organization-Id`** — the organization the request acts in. It must match the organization the key was created in. This header is required by the authentication gateway. A request for any other organization is refused with `403`, even if the owner of the key is a member there. The list of all organizations of a person is not available with an API key. If an operation also uses an `organizationId` query parameter, it does not replace the header.
 
 All requests are over TLS.
 

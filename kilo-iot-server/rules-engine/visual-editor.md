@@ -121,7 +121,7 @@ The three-dot menu (⋮) provides:
 
 ### Action buttons
 
-- **Save** — Manually save the current state. Creates a new version. Disabled when there are no unsaved changes.
+- **Save** — Manually save the current state. Creates a new version. Disabled when there are no unsaved changes. Save also checks the expressions: if one can never run, for example because it reads the hour from a plain number, Kilo opens the node, names the expression and explains what to change. Autosave keeps an unfinished draft without this check, but **Build** refuses it too, so such a rule cannot be started.
 - **Build** — Opens the build sidebar to validate and create a build artifact. See [Builds, Artifacts, and Deployment](builds-artifacts-and-deployment.md).
 
 ### Tabs

@@ -8,9 +8,7 @@ External MQTT connects Kilo IoT Server to an MQTT broker you already operate. A 
 
 Choose this option when equipment already publishes to an existing broker. Have its address and authentication details ready, and ensure it is reachable from Kilo. Then [route the messages](topics-and-device-routing.md) to registered devices and readings. [Cloud MQTT](cloud-mqtt.md) is the alternative when Kilo should provide the broker connection.
 
-{% hint style="info" %}
-If **External MQTT** is not offered when you add an MQTT connector, it is not enabled for your account. [Contact support](../../help/get-help.md) to ask for it, or use [Cloud MQTT](cloud-mqtt.md) instead.
-{% endhint %}
+External MQTT is available to every organization. Readings travel from your broker to Kilo, and [commands](../../devices/commands/creating-commands.md) travel the other way: Kilo publishes them to your broker, which passes them to the device.
 
 ## When Should I Use External MQTT?
 
@@ -22,7 +20,7 @@ For deployments without an existing broker, [Cloud MQTT](cloud-mqtt.md) is the l
 
 ## Does My MQTT Broker Need to Be Reachable From the Internet?
 
-Kilo IoT Server connects out to your broker, so the broker must be reachable from the public internet via DDNS, port forwarding, or a dedicated public IP. A broker accessible only on a private VLAN is not reachable from the platform's cloud control plane.
+Kilo IoT Server connects out to your broker, so the broker must be reachable from the public internet via DDNS, port forwarding, or a dedicated public IP. Kilo does not connect to private network addresses, such as `192.168.x.x` or `10.x.x.x`. A broker accessible only on a private VLAN is not reachable from the platform's cloud control plane.
 
 The standard production pattern is a public IP or DDNS hostname for the broker, with firewall rules controlling which sources can connect.
 
@@ -39,8 +37,10 @@ Encryption is its own setting, separate from how you sign in. That matters in pr
 | **Server name (SNI)** | Appears once encryption is on. Set it when the broker serves several hostnames behind one address, or when its certificate names a host other than the one in the URL. |
 | **MQTT version** | **Default (5.0)**, **3.1**, **3.1.1** or **5.0**. Pick **3.1.1** or **3.1** for older brokers and gateways that do not speak version 5. |
 | **Topics to read** | The topics Kilo subscribes to on your broker. **Leave empty to read the whole broker**, or narrow it to the branches you actually need so a busy broker does not flood the platform with traffic you will never route. |
+| **Client ID** | The name Kilo uses when it signs in to your broker. **Leave empty** and the platform assigns one. Fill it in only when your broker accepts a fixed list of client IDs, and use an ID that no other program uses on the same broker. |
+| **Persistent session** | Off by default. When it is on, your broker keeps messages for Kilo while the connection is down and delivers them afterward. Messages with QoS 0, messages over the connection limit and messages for a previous topic filter are still lost. Your broker must support persistent sessions. |
 
-Below the **Broker URL** field, **Supported ports** lists the ports the platform will connect to. A URL on any other port is flagged and cannot be saved, so a firewall-friendly port is worth choosing before you build the broker side.
+Below the **Broker URL** field, **Supported ports** lists the ports the platform will connect to: 1883, 8883 and 8884. A URL on any other port is flagged and cannot be saved, so a firewall-friendly port is worth choosing before you build the broker side.
 
 If you change the address, server name, CA certificate or encryption on a connector that stores a secret, Kilo asks you to enter the credentials again. A stored secret is only kept while the connection it protects is unchanged. Two red messages in the form tell you when this applies:
 
@@ -75,7 +75,7 @@ For Certification, the **Client Certificate** and **Private Key** files form the
 2. Select **Add connector**. A small dialog asks for the **Connector type**. Choose **External MQTT** and select **Add**. **Cancel** closes the dialog.
 3. The **Add external MQTT connector** form opens.
 
-<figure><img src="../../../.gitbook/assets/kilo-mqtt-external-form.jpg" alt="The Add external MQTT connector form with Name, Broker URL, a Transport section with the TLS switch, MQTT version and Topics to read, and the Anonymous, Basic, Certification and JWT Token tabs"><figcaption><p>The form with encryption off. Authentication defaults to Anonymous, and Add connector stays disabled until the form is valid.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kilo-external-mqtt-empty-form.jpg" alt="The empty Add external MQTT connector form with Name, Broker URL, a Transport section with the TLS switch, MQTT version, Topics to read, Client ID and Persistent session, and the Anonymous, Basic, Certification and JWT Token tabs"><figcaption><p>The form with encryption off. Authentication defaults to Anonymous, and Add connector stays disabled until the form is valid.</p></figcaption></figure>
 
 4. Fill in the top of the form:
 
@@ -86,7 +86,7 @@ For Certification, the **Client Certificate** and **Private Key** files form the
 
 5. In **Transport**, set the encryption and the topics. Switching **Encrypt the connection (TLS)** on adds **CA Certificate** and **Server name (SNI)** to the form.
 
-<figure><img src="../../../.gitbook/assets/kilo-mqtt-external-form-tls.jpg" alt="The same form after switching on Encrypt the connection (TLS), which adds a CA Certificate upload button and a Server name (SNI) field"><figcaption><p>With encryption on, the form adds CA Certificate and Server name (SNI) next to the MQTT version and Topics to read controls.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kilo-external-mqtt-warehouse.jpg" alt="The Add external MQTT connector form filled in for a warehouse broker, with encryption on, a CA Certificate button, a Server name field, the topic warehouse, Client ID, Persistent session and the Basic sign-in tab"><figcaption><p>With encryption on, the form adds CA Certificate and Server name (SNI). Client ID and Persistent session can stay as they are.</p></figcaption></figure>
 
 6. Choose the authentication tab: **Anonymous**, **Basic**, **Certification**, or **JWT Token**, and complete its fields. The tab text explains the choice; for example **Anonymous** says *No authentication required. The broker must accept anonymous connections.*
 7. Select **Add connector**. The button stays disabled until the name, the Broker URL on a supported port and the credentials of the chosen method are filled in, and while a red message is showing. **Cancel** closes the form without saving. **Test connection** sits between the two buttons but is disabled for now and shows **Coming soon** when you hover it, so you confirm the connection by [publishing a test message](#how-do-i-verify-that-the-mqtt-connection-works) instead.
@@ -109,6 +109,16 @@ End-to-end reachability is confirmed only by an actual publish landing in the pl
 1. Publish a test message to your broker on any topic the connector subscribes to.
 2. Open the **Connectors** list in Kilo, or the connector's **Diagnostics** tab.
 3. Confirm **Last data received** updates within a few seconds, or that the message appears under **Incoming**.
+
+Once a device uses the connector, its **Connection** tab also shows the state of the connection to your broker:
+
+| Message | What to do |
+|---|---|
+| **Broker connected** | Nothing. Kilo is signed in to your broker. |
+| **Kilo can't reach your broker** | Check the broker URL, the firewall and the port. |
+| **Your broker rejected Kilo's login** | Check the username, password, client ID and certificates in the connector settings. |
+| **Your broker refused the subscription** | Allow this login to subscribe to the connector's topic filter on your broker. |
+| **The broker address points to a private network** | Use a public broker address. |
 
 A simple one-shot test from a host that can reach the broker:
 

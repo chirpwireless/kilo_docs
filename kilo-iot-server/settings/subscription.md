@@ -67,6 +67,8 @@ Current subscribers paying **by card** see a **Manage my subscription** button. 
 - View invoices and payment history
 - Cancel or modify your subscription
 
+**What happens when I cancel?** You can use the plan until the end of the period you paid for. The Subscription page shows the date: **Renewal canceled. Your plan stays active until** and the day. If you resume the plan in the portal, the line disappears.
+
 Organizations billed **by invoice** manage things differently: their invoices live on an **Invoices** page inside Kilo rather than in the Stripe portal, and plan changes are applied in place instead of going through checkout. See [Billing and Invoices](billing-and-invoices.md).
 
 ## SMS Credits

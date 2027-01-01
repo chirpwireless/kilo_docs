@@ -101,6 +101,8 @@ Revoke rather than regenerate when the sharing arrangement is over: the audit cl
 
 When someone opens the link, the platform asks for the password: **"Password required"** — **"This dashboard is protected. Enter the password to continue."** After entering the correct password, the dashboard loads full screen with live data.
 
+Visitors see the same sensor values as you, including the values placed in a [3D building](adding-widgets/digital-building-twin/README.md) or on a picture such as a floor plan. They can read only the sensors that are on this dashboard. Other sensors of the same device, the device page and the device list stay closed.
+
 Messages a visitor may encounter:
 
 | Message | What it means |
@@ -135,5 +137,3 @@ Reach for the share link by default. Reach for Share to TV when the screen is fi
 - [Adding Widgets](adding-widgets.md) — Choose what a visitor will actually see.
 - [Control Widget](adding-widgets/control-widget.md) — What a Control link lets a visitor operate.
 - [API Keys](../settings/api-keys.md) — Create the scoped key that Share to TV uses.
-</content>
-</invoke>

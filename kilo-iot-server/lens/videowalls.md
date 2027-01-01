@@ -26,7 +26,7 @@ The grouping can also follow a task rather than geography. A transport operator 
 4. Open the new wall from the sidebar. Select the three-dot button in the top right and choose **Edit**. The header shows **Editing** in place of the live indicator.
 5. Select **Add feeds**. The **Add Feeds** drawer (**Select cameras to add to this wall**) opens. Type in the search box to filter. Tick each camera, or use **Select all** to tick everything in the current filtered list and **Clear all** to untick. The counter reads *N* **cameras selected**. A camera already on the wall is labeled **on wall** and cannot be added twice. **No cameras found** appears when nothing matches; **Something went wrong. Please try again.** appears if the list failed to load.
 6. Select **Add** *N* **Feeds** to place the selected cameras on the wall. The button stays disabled until at least one camera is ticked. **Cancel** closes the drawer.
-7. Drag panels into position and resize them from their corners. Give a busy entrance more space or align cameras for comparison.
+7. Drag panels into position and resize them from their corners. Give a busy entrance more space or align cameras for comparison. To replace a camera, remove its panel and add the new one: it takes the first free place.
 8. Select **Save** to keep the composition and layout. **Cancel** discards the current editing changes. **Save** is disabled while the save is running.
 
 A wall with no panels shows **No feeds configured. Enter edit mode to add camera feeds.** The name, folder, and description are set when you create the wall and cannot be changed afterward. To use a different name or folder, create a new wall and delete the old one. The gear icon beside **Add videowall** (tooltip **Videowall settings**) opens **Manage videowalls**, which only creates and deletes folders; see below.
@@ -35,6 +35,10 @@ Reopen **Edit** to add more feeds or remove a panel with its delete control. Sav
 
 
 <figure><img src="../../.gitbook/assets/kilo-lens-videowall-edit.jpg" alt="A camera panel being dragged into position on a Kilo Lens videowall"><figcaption><p>In Edit mode, move and resize panels to arrange the cameras for the monitoring task.</p></figcaption></figure>
+
+## Does a videowall look the same on a smaller screen?
+
+On a laptop, the wall keeps the arrangement you made on a large screen. The panels become smaller, and no camera covers another. On a tablet or a phone, the panels move below each other so they stay readable. An arrangement you change on a laptop also applies on the large screen.
 
 ## How do I monitor cameras on a videowall?
 
