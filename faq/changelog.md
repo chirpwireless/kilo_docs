@@ -16,14 +16,14 @@ Release 3.14.0 makes it easier to connect the equipment you already have. If you
 
 #### What's in This Release
 
-* **Connect your own MQTT broker** — Many machines and sensors send their measurements to a server called an MQTT broker. If your company already has one, Kilo can now read the measurements from it. You do not have to change anything on your equipment.
-* **Alarms now say how often they repeat** — An alarm can send you the same message again and again until somebody takes care of the problem. The message now says how often it repeats and how to stop it. And when you switch an alarm off, it stops repeating.
+* **Connect your own MQTT broker** — Many machines and sensors send their measurements to a server called an MQTT broker. If your company already has one that can be reached over the internet, Kilo can now read the measurements from it. You do not have to change anything on your equipment.
+* **Alarms now say how often they repeat** — Some alarms send you a reminder, for example every hour, until you mark them as resolved. Until now, a reminder looked as if Kilo had sent the same message twice by mistake. Now each message says how often it repeats and how to stop it. Reminders also stop when you turn the alarm off on the Alarm page. Before, they went on.
 * **Ask Kilo AI which sensor to buy** — Tell Kilo AI, the chat assistant in Kilo, what you want to measure, for example the temperature in a server room. It shows you sensors that fit, with a photo and a link to our store.
-* **Guests see sensor values in your 3D building** — You can share a screen from Kilo with somebody who has no account. If the screen shows your building in 3D, your guest now sees the sensor values in it too. Before, they could be missing.
-* **Mistakes in a rule are found before it runs** — A rule decides when you get an alarm. It can contain a small formula, such as "only after 10 in the evening". If the formula cannot work, Kilo now tells you when you press Save and shows you how to write it.
+* **Guests see sensor values in your 3D building** — In Kilo you can send somebody a link to one of your dashboards, protected by a password, for example to a tenant who has no Kilo account. If this dashboard shows your building in 3D, the tenant now sees the sensor values in it too. Before, the values could be missing.
+* **Mistakes in a rule are found before it runs** — For some rules you write a short formula, for example so that the alarm comes only after 10 in the evening. If the formula has a mistake because of which it can never work, Kilo now tells you when you press Save and explains what is wrong. Before, you got no warning, and the alarm never came.
 * **Cameras on a videowall no longer overlap** — A videowall shows several cameras side by side on one screen. On a laptop, one camera could cover another. Now you always see all of them.
 * **See how long a canceled plan still works** — If you cancel your paid plan, the Subscription page now shows the day until which you can use it. So you know that the cancellation worked.
-* **Smaller improvements** — A new command for a device works from the first second, a key for other programs opens only the organization it was made for, and one very busy MQTT connection can no longer slow down the others.
+* **Smaller improvements** — If you set up a new command for a device in Kilo, for example to switch on a pump, you can now use it right away. Before, it could get lost within the first few seconds. We also improved the protection of your sign-in and of API keys, the access keys for other programs.
 
 ***
 
@@ -85,7 +85,7 @@ Learn more: [Sharing dashboards](../kilo-iot-server/dashboards/sharing-dashboard
 
 In Kilo you can write rules. A rule is an instruction such as "if the cold store is too warm, send me an alarm". Some rules contain a small formula, for example to send the alarm only after 10 in the evening.
 
-Until now, Kilo also saved a formula that could never work. The rule looked fine, but the alarm did not come. Now Kilo checks the formula when you press **Save**. If it cannot work, the rule is not started, and you see what is wrong and often the correct way to write it.
+Until now, Kilo also saved a formula that could never work. The rule looked fine, but the alarm did not come. Now Kilo checks the formula when you press **Save**. If it can never work, you see what is wrong and often the correct way to write it. Your draft is kept, and you can start the rule as soon as the formula is right.
 
 <figure><img src="../.gitbook/assets/kilo-rule-formula-hint.jpg" alt="The rule editor in Kilo after pressing Save: a red message says that the formula for the time of day cannot run and shows the correct way to write it"><figcaption><p>This formula should allow the alarm only after 10 in the evening. Kilo shows how to write it correctly.</p></figcaption></figure>
 
@@ -117,7 +117,7 @@ Learn more: [Subscription](../kilo-iot-server/settings/subscription.md)
 
 * In Kilo you can create commands for a device, for example "Switch on the pump". A new command now works as soon as you have saved it. Before, if you used it within the first few seconds, it could get lost.
 * For people who connect other programs to Kilo: an API key, the password for such a program, now opens only the organization it was created for. A program can no longer use it to ask for a list of all your organizations.
-* For very busy installations: Kilo now reads about 160 small messages per second from one Cloud MQTT connection and skips the rest. So one connection that sends too much cannot slow down your other devices. If you send more, use several connections.
+* Some customers send measurements through Cloud MQTT, a server that Kilo provides. If a device gets stuck there and sends far too many messages, more than about 160 per second, Kilo skips the extra ones. So it cannot slow down your other devices. Normal installations stay far below this.
 * We improved the protection of your sign-in. You do not need to do anything.
 
 </details>
