@@ -29,7 +29,7 @@ Kilo IoT Server classifies alarms across five priority tiers:
 For each severity level, the modal provides:
 
 - **One-time notification** — Toggle On to send a single notification when the alarm fires. No subsequent repeats. Toggle Off to use a recurring interval.
-- **Repeat interval** — When one-time is Off, configure the re-send frequency: a numeric value and a unit (Hours or Days). The alarm notification repeats at this interval until the event is resolved.
+- **Repeat interval** — When one-time is Off, configure the re-send frequency: a numeric value and a unit (Hours or Days). The alarm notification repeats at this interval until the event is resolved or the alarm is switched off. Each message says how often it repeats, for example *"This alarm repeats every hour until someone marks it as resolved."*
 
 ## Per-alarm overrides
 

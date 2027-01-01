@@ -38,6 +38,10 @@ Override the global repeat policy for this specific alarm.
 | **Interval** | Number + unit (Hours or Days). Controls how frequently notifications re-send while the alarm remains active. |
 | **One-time notification** | Toggle. When On, one notification is sent and no repeats follow. A contextual message appears confirming: *"[Severity] notifications are sent once. You can change it below."* — where [Severity] matches the severity level selected for this alarm definition. |
 
+**How do I know that an alarm will repeat?** The message of a repeating alarm ends with a sentence such as *"This alarm repeats every hour until someone marks it as resolved."* A message without this sentence is sent once.
+
+**How do I stop the repeats?** Open the alarm in the **Inbox** and select **Mark as resolved**. Switching the alarm off under **Alarm definitions** also stops them. If you switch it on again while the event is still unresolved, the repeats continue.
+
 ### Escalation chain
 
 Multi-step escalation for unresolved alarms. The first step is **Immediate** and cannot be removed. Additional steps fire after configurable delays if the alarm remains unresolved.

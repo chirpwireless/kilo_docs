@@ -65,7 +65,16 @@ You can then add a temperature chart and a latest-value display in the editor. A
 
 * **Alarms** — Ask it to create an alarm definition with severity and an escalation chain, and it sets up the recipients, channels, and steps. It can also resolve an alarm event (with your confirmation) when you tell it the situation is handled.
 * **Team** — It can invite a user and assign a role, so onboarding a new operator or contractor is a sentence rather than a sequence of screens.
-* **Hardware** — Ask what sensor fits a goal and it recommends compatible options drawn from the partner catalog and current references, so you're choosing from real, fitting hardware rather than a generic list.
+
+## Ask which sensor to buy
+
+Tell Kilo AI what you want to measure and where. It searches the Kilo store and answers with a short comparison and a card for each product that fits: photo, description and the link **Open in catalog**. The products that fit best are marked **Recommended**.
+
+> *"Which sensor can I buy to measure temperature and humidity in a server room?"*
+
+<figure><img src="../../.gitbook/assets/kilo-ai-sensor-to-buy.jpg" alt="Kilo AI answers which sensor to buy for a server room: a short comparison and a product card marked Recommended"><figcaption><p>The answer compares the sensors, and each card opens the product in the store.</p></figcaption></figure>
+
+Add what matters for your place, for example *"for a freezer at −25 °C"*. Product names and descriptions come from the store and can be in German.
 
 ## Run a device command
 

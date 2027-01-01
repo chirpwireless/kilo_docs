@@ -47,7 +47,7 @@ For the hardware/edge-gateway side of the integration — Modbus, BACnet, OPC-UA
    | **Name** | Yes | Display name for this connector |
    | **Broker URL** | Yes | Full URL with scheme and port. The broker must be network-reachable from the platform — a broker accessible only on an isolated local network will not connect. Accepted schemes: `mqtt://`, `mqtts://`, `tcp://`, `ssl://`. Example: `mqtts://broker.facility.example.com:8883` |
 
-5. In **Transport**, decide how the connection is secured and what to read. **Encrypt the connection (TLS)** switches on automatically for `mqtts://` and `ssl://` addresses and adds **CA Certificate** and **Server name (SNI)**. **MQTT version** defaults to 5.0, and **Topics to read** stays empty to read the whole broker. The [External MQTT guide](mqtt/external-mqtt.md#how-do-i-set-mqtt-encryption-server-name-version-and-topic-filter) explains each control.
+5. In **Transport**, decide how the connection is secured and what to read. **Encrypt the connection (TLS)** switches on automatically for `mqtts://` and `ssl://` addresses and adds **CA Certificate** and **Server name (SNI)**. **MQTT version** defaults to 5.0, and **Topics to read** stays empty to read the whole broker. **Client ID** and **Persistent session** are optional. The [External MQTT guide](mqtt/external-mqtt.md#how-do-i-set-mqtt-encryption-server-name-version-and-topic-filter) explains each control.
 6. Choose an **authentication method** from the tabs:
 
    | Method | What to fill in |

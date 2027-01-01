@@ -181,6 +181,22 @@ vars.value > 80 ? "critical" : vars.value > 50 ? "warning" : "normal"
 | `list.map(x, expr)` | Transforms each element | `[1, 2, 3].map(x, x * 10)` → `[10, 20, 30]` |
 | `list.exists_one(x, expr)` | True if exactly one element satisfies | `[10, 25, 40].exists_one(t, t > 30)` → `true` |
 
+### Time of day
+
+`vars.timestamp` is the time of the reading as a number (Unix seconds). Turn it into a time with `timestamp()` before you ask for the hour, and name your time zone:
+
+| What you need | Expression |
+|---|---|
+| The hour, 0 to 23 | `timestamp(vars.timestamp).getHours("Europe/Berlin")` |
+| Only after 10 in the evening | `timestamp(vars.timestamp).getHours("Europe/Berlin") >= 22` |
+| The second of the day (UTC) | `int(vars.timestamp) % 86400` |
+
+`vars.timestamp.getHours("Europe/Berlin")` without `timestamp()` cannot run. Kilo refuses it when you select **Save** or **Build** and shows the correct form.
+
+<figure><img src="../../.gitbook/assets/kilo-rule-formula-hint.jpg" alt="The rule editor after pressing Save: a red message says that the formula for the time of day cannot run and shows the correct way to write it"><figcaption><p>The message names the formula that cannot run and shows how to write it.</p></figcaption></figure>
+
+To limit a whole rule to certain hours, you do not need a formula: use **Active hours** in the [settings of the rule](creating-rules.md) instead.
+
 ### Intermediate variables with cel.bind
 
 Use `cel.bind()` to define a temporary variable inside an expression, avoiding redundant computation:

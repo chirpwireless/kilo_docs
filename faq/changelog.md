@@ -6,6 +6,124 @@ description: Kilo IoT Server changelog with Scale Log release notes for each ver
 
 <details>
 
+<summary>Scale Log. Release 3.14.0</summary>
+
+<figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.14.0.jpg" alt="Kilo IoT Server 3.14.0 release banner"><figcaption></figcaption></figure>
+
+Release 3.14.0 makes it easier to connect the equipment you already have. If your machines and sensors send their measurements to a server of your own, Kilo can now read them from there. Alarm messages now tell you how often they will repeat and how to stop them. And when you need another sensor, you can ask Kilo AI which one to buy.
+
+***
+
+#### What's in This Release
+
+* **Connect your own MQTT broker** — Many machines and sensors send their measurements to a server called an MQTT broker. If your company already has one, Kilo can now read the measurements from it. You do not have to change anything on your equipment.
+* **Alarms now say how often they repeat** — An alarm can send you the same message again and again until somebody takes care of the problem. The message now says how often it repeats and how to stop it. And when you switch an alarm off, it stops repeating.
+* **Ask Kilo AI which sensor to buy** — Tell Kilo AI, the chat assistant in Kilo, what you want to measure, for example the temperature in a server room. It shows you sensors that fit, with a photo and a link to our store.
+* **Guests see sensor values in your 3D building** — You can share a screen from Kilo with somebody who has no account. If the screen shows your building in 3D, your guest now sees the sensor values in it too. Before, they could be missing.
+* **Mistakes in a rule are found before it runs** — A rule decides when you get an alarm. It can contain a small formula, such as "only after 10 in the evening". If the formula cannot work, Kilo now tells you when you press Save and shows you how to write it.
+* **Cameras on a videowall no longer overlap** — A videowall shows several cameras side by side on one screen. On a laptop, one camera could cover another. Now you always see all of them.
+* **See how long a canceled plan still works** — If you cancel your paid plan, the Subscription page now shows the day until which you can use it. So you know that the cancellation worked.
+* **Smaller improvements** — A new command for a device works from the first second, a key for other programs opens only the organization it was made for, and one very busy MQTT connection can no longer slow down the others.
+
+***
+
+**Connect your own MQTT broker, for example the one in your warehouse**
+
+MQTT is a common way for machines and sensors to send their measurements. They send them to a server called a broker, and other programs read them from there. Many companies already have such a server, for example in a factory or a warehouse.
+
+Until now, only some customers could connect their own broker to Kilo. Now everyone can. Enter the address of your broker and the sign-in details, and Kilo reads the measurements from it. Your equipment stays as it is, and the programs that already use the broker continue to work.
+
+For example, the temperature sensors in your warehouse already send to your broker. Connect it once, add the sensors in Kilo, and you can see them on your screens and get alarms. It also works in the other direction: when you press a button in Kilo to switch on a pump, Kilo sends the command to your broker.
+
+Kilo must be able to reach your broker over the internet. You can connect up to 10 brokers.
+
+<figure><img src="../.gitbook/assets/kilo-external-mqtt-warehouse.jpg" alt="The Add external MQTT connector window in Kilo, filled in for a warehouse broker: name, broker address, encryption switched on and the topic warehouse"><figcaption><p>The address of your broker, what Kilo should read, and how it signs in.</p></figcaption></figure>
+
+[→ Connect your own MQTT broker](../kilo-iot-server/connectors/mqtt/external-mqtt.md)
+
+***
+
+**Alarms now say how often they repeat, for example every hour**
+
+You can set an alarm in Kilo so that it reminds you until somebody takes care of the problem. Until now, the reminder looked exactly like the first message. It was easy to think that Kilo had sent it twice by mistake.
+
+Now each message ends with a sentence such as "This alarm repeats every hour until someone marks it as resolved." So you know why you got the message again, and what to do: open the alarm in Kilo and press **Mark as resolved**.
+
+Switching an alarm off now also stops its reminders. Before, an alarm that had already started went on sending messages.
+
+Learn more: [Repeating alarms](../kilo-iot-server/alarm/notification-rules.md#custom-notification-interval)
+
+***
+
+**Ask Kilo AI which sensor to buy, for example for a server room**
+
+Kilo AI is the chat assistant inside Kilo. You can ask it which sensor you need, but until now it often found nothing or answered "No answer came. Please ask again."
+
+Now it searches our store and shows you the sensors that fit, each with a photo, a short description and a link. The ones that fit best are marked **Recommended**.
+
+For example, ask "Which sensor can I buy to measure temperature and humidity in a server room?" Kilo AI explains the differences, and you open the product with one click.
+
+<figure><img src="../.gitbook/assets/kilo-ai-sensor-to-buy.jpg" alt="Kilo AI answers which sensor to buy for a server room: a short comparison and a product card marked Recommended"><figcaption><p>Kilo AI compares sensors for a server room and marks the best ones.</p></figcaption></figure>
+
+[→ Ask Kilo AI which sensor to buy](../kilo-iot-server/ai-assistant/building-with-ai.md)
+
+***
+
+**Guests see sensor values in your 3D building when you share a dashboard**
+
+A dashboard is a screen in Kilo on which you put together your charts and values. You can send a link to it to somebody who has no Kilo account, for example a tenant or a service company. They open it with a password that you choose.
+
+A dashboard can also show your building in 3D, with the sensor values in the rooms. Until now, guests could see the building but no values, unless the same sensors were also shown somewhere else on the dashboard. Now they see the same values as you. This also works for values that you placed on a picture, such as a floor plan.
+
+Guests still see only what is on the shared dashboard, nothing else from your account.
+
+Learn more: [Sharing dashboards](../kilo-iot-server/dashboards/sharing-dashboards.md)
+
+***
+
+**Mistakes in a rule are found before it runs, with a hint how to fix them**
+
+In Kilo you can write rules. A rule is an instruction such as "if the cold store is too warm, send me an alarm". Some rules contain a small formula, for example to send the alarm only after 10 in the evening.
+
+Until now, Kilo also saved a formula that could never work. The rule looked fine, but the alarm did not come. Now Kilo checks the formula when you press **Save**. If it cannot work, the rule is not started, and you see what is wrong and often the correct way to write it.
+
+<figure><img src="../.gitbook/assets/kilo-rule-formula-hint.jpg" alt="The rule editor in Kilo after pressing Save: a red message says that the formula for the time of day cannot run and shows the correct way to write it"><figcaption><p>This formula should allow the alarm only after 10 in the evening. Kilo shows how to write it correctly.</p></figcaption></figure>
+
+[→ Use the time of day in a rule](../kilo-iot-server/rules-engine/cel-reference.md)
+
+***
+
+**Cameras on a videowall no longer overlap in a smaller window**
+
+If you connected cameras to Kilo, you can put several of them side by side on one screen. In Kilo this is called a videowall. When you arranged the cameras on a large screen and then opened the videowall on a laptop, one camera could cover another. Now all cameras stay next to each other. They only become smaller.
+
+You can also take a camera out of the middle and add another one in its place. Before, such a change could not be saved.
+
+Learn more: [Videowalls](../kilo-iot-server/lens/videowalls.md)
+
+***
+
+**See how long a canceled plan still works**
+
+When you cancel a paid plan, you can go on using it until the end of the time you paid for. Until now, the Subscription page said nothing about it, so you could not tell whether the cancellation had worked.
+
+Now you see a line such as "Renewal canceled. Your plan stays active until" with the date. If you change your mind and continue the plan, the line disappears.
+
+Learn more: [Subscription](../kilo-iot-server/settings/subscription.md)
+
+***
+
+**Smaller improvements**
+
+* In Kilo you can create commands for a device, for example "Switch on the pump". A new command now works as soon as you have saved it. Before, if you used it within the first few seconds, it could get lost.
+* For people who connect other programs to Kilo: an API key, the password for such a program, now opens only the organization it was created for. A program can no longer use it to ask for a list of all your organizations.
+* For very busy installations: Kilo now reads about 160 small messages per second from one Cloud MQTT connection and skips the rest. So one connection that sends too much cannot slow down your other devices. If you send more, use several connections.
+* We improved the protection of your sign-in. You do not need to do anything.
+
+</details>
+
+<details>
+
 <summary>Scale Log. Release 3.13.0</summary>
 
 <figure><img src="../.gitbook/assets/Kilo_Scale_Log_Release_3.13.0.jpg" alt="Kilo IoT Server 3.13.0 release banner"><figcaption></figcaption></figure>
