@@ -35,7 +35,7 @@ Encryption is its own setting, separate from how you sign in. That matters in pr
 | **Encrypt the connection (TLS)** | Encrypts everything between Kilo and your broker. Typing an encrypted address such as `mqtts://` or `ssl://` switches it on for you, and the form refuses to save an encrypted address while the switch is off, so the two cannot disagree. With **Certification** authentication the switch is held on, because a client certificate is presented during the encrypted handshake. |
 | **CA Certificate** | Appears once encryption is on. Upload the certificate authority that signed your broker's certificate when it is not a publicly trusted one. After you save, the field reads **CA Certificate — saved** with a remove button, so you can see a certificate is stored without it ever being displayed again. |
 | **Server name (SNI)** | Appears once encryption is on. Set it when the broker serves several hostnames behind one address, or when its certificate names a host other than the one in the URL. |
-| **MQTT version** | **Default (5.0)**, **3.1**, **3.1.1** or **5.0**. Pick **3.1.1** or **3.1** for older brokers and gateways that do not speak version 5. |
+| **MQTT version** | **Default (5.0)**, **3.1**, **3.1.1** or **5.0**. An empty field means the default, 5.0. Pick **3.1.1** or **3.1** for older brokers and gateways that do not speak version 5. |
 | **Topics to read** | The topics Kilo subscribes to on your broker. **Leave empty to read the whole broker**, or narrow it to the branches you actually need so a busy broker does not flood the platform with traffic you will never route. |
 | **Client ID** | The name Kilo uses when it signs in to your broker. **Leave empty** and the platform assigns one. Fill it in only when your broker accepts a fixed list of client IDs, and use an ID that no other program uses on the same broker. |
 | **Persistent session** | Off by default. When it is on, your broker keeps messages for Kilo while the connection is down and delivers them afterward. Messages with QoS 0, messages over the connection limit and messages for a previous topic filter are still lost. Your broker must support persistent sessions. |
@@ -64,7 +64,7 @@ Every method except **Anonymous** shows a **Security** heading above its fields.
 
 For Certification, the **Client Certificate** and **Private Key** files form the client side of an mTLS exchange; the broker must be configured to trust the CA that signed your client certificate and to validate the certificate against it. If your broker's own certificate is not publicly trusted, upload its CA in **Transport** as the **CA Certificate**; with Certification selected, encryption is held on so that field is always available. Upload the private key as a plain key file; the form has no field for a key passphrase.
 
-<figure><img src="../../../.gitbook/assets/connector-external-mqtt-form.jpg" alt="The Add external MQTT connector dialog on the Certification tab, with upload buttons for the client certificate and private key and the CA certificate in the Transport section"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kilo-external-mqtt-certificate.jpg" alt="The Add external MQTT connector form on the Certification tab, with upload buttons for the client certificate and the private key, and the CA Certificate button in the Transport section"><figcaption></figcaption></figure>
 
 ## How do I add an external MQTT connector, step by step?
 

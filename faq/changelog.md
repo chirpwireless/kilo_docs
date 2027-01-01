@@ -63,7 +63,7 @@ Now it searches our store and shows you the sensors that fit, each with a photo,
 
 For example, ask "Which sensor can I buy to measure temperature and humidity in a server room?" Kilo AI explains the differences, and you open the product with one click.
 
-<figure><img src="../.gitbook/assets/kilo-ai-sensor-to-buy.jpg" alt="Kilo AI answers which sensor to buy for a server room: a short comparison and a product card marked Recommended"><figcaption><p>Kilo AI compares sensors for a server room and marks the best ones.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/kilo-ai-sensor-to-buy.jpg" alt="Kilo AI answers which sensor to buy for a server room: a short comparison and a product card marked Recommended, with photo, description and the link Open in catalog"><figcaption><p>Kilo AI compares sensors for a server room. This one is marked as recommended, and the link opens it in the store.</p></figcaption></figure>
 
 [→ Ask Kilo AI which sensor to buy](../kilo-iot-server/ai-assistant/building-with-ai.md)
 
